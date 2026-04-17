@@ -1,0 +1,27 @@
+<% http_head("EXT_STR0250","js/setup.js") %>
+<body class="home setup">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<script>
+var ip_status="<% cat_file("/tmp/ip_status") %>";
+var link_status="<% cat_file("/tmp/link_status") %>";
+var conf_mode="<% cfg_get("wl_conf_mode") %>";
+</script>
+<form id="welcomeForm" action="#" autocomplete="off">
+<div id="content">
+	<div class="container">
+		<div class="main simpleChoiceWrapper">
+			<h1 class="margin_bottom_50">$$ca_genie_help</h1>
+			<div class="column simpleChoice first">
+				<a class="btn wide primary" href="ca_welcome.htm" id="yesBt">$$yes_mark</a>
+			</div>
+			<div class="column simpleChoice">
+				<a class="btn wide primary" href="status.htm" id="noBt">$$ca_conn_manual</a>
+			</div>
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+
+</form>
+</body>
+</html>

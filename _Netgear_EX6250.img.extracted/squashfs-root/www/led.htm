@@ -1,0 +1,44 @@
+<% http_head("EXT_STR0899", "js/led.js") %>
+<body class="wifiCoverage postSetup twoColumns">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+if ( typeof(diff_product) != "undefined" && typeof(host_name) != "undefined" && diff_product == 1) {
+	document.write("<img class='hide' src='img/"+host_name+"/product2.png' />");
+}
+var led_on = "<% cfg_get("led_on") %>";
+</script>
+<div class="container sliderWrap">
+<% cur_menus("led") %>
+<div id="slider">
+	<div class="main clearfix">
+
+	<h1>$$EXT_STR0899</h1>
+	<% form_admin("ledForm", "led.htm", "led") %>
+	<% save_timestamp("led") %>
+		<input type="hidden" name="hid_led_on" id="hid_led_on" value="">
+		<ul>
+			<li><hr /></li>
+			<li class="elementsInline">
+				<label><input type="radio" id="ledOn" name="onoff" value="1" <% radio_checked("led_on", "1") %> />$$on_mark</label>
+				<label><input type="radio" id="ledOff" name="onoff" value="0" <% radio_checked("led_on", "0") %> <% radio_checked("wladv_schedule_enable", "") %> />$$off_mark</label>
+			</li>
+			<li><hr /></li>
+		</ul>
+		<div class="formButtons bottom">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons">
+					<div>
+						<input class="btn primary" type="button" name="save_bt" id="saveBt" value="$$EXT_STR0245">
+						<input class="btn secondary" type="button" name="reset_bt" id="resetBt" value="$$EXT_STR0246">
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div> <!-- end main -->
+<% page_footer() %>
+</div> <!-- end slider -->
+</div> <!-- end container -->
+</body>
+</html>

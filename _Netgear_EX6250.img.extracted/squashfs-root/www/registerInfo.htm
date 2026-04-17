@@ -1,0 +1,230 @@
+<% http_head("EXT_STR0324", "css/datepicker.css", "js/datepicker.js", "js/date.js", "js/register.js") %>
+<script>
+var have_reg_info = "<% cfg_get("have_reg_info") %>";
+</script>
+<body class="setup registration">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+var cur_time = "<% cur_time() %>",
+registerUrl = "<% access_file("/tmp/demo") %>" == "1" ? registerUrl1 : registerUrl2;
+var registerName = "<% cfg_sed_xss("register_email") %>";
+var httpName = "<% cfg_sed_xss("http_username") %>";
+var moduleName = "<% cat_file("/hardware_version") %>";
+var disable_pwd = "<% cfg_get("disable_pwd") %>";
+</script>
+	<% form_admin("registerForm", "registerInfo.htm", "reg_info") %>
+	  <input type="hidden" id="product" name="product" value="" /><!-- should be product name -->
+	  
+	  <!-- following value not need to change now, just using following static value -->
+	  <input type="hidden" name="installQ2" value="0" />
+	  <input type="hidden" name="source" value="SmartWizard Registraiton" />
+	  <input type="hidden" name="returnjsonp" value="on" />
+	  
+	    <div id="content">
+		    <div class="container">
+		    
+		    <p class="instruction">$$EXT_STR0325<a id="learnMore" href="registerInfoNote.htm" class="modal">&nbsp$$EXT_STR0299</a> <a id="skipLink" class="right" href="status.htm">$$EXT_STR0326</a></p>
+		    
+		    <div class="main">
+		
+					<div class="column first">
+						<ul class="formElements">
+							<li>
+								<label for="firstName">$$EXT_STR0327<span class="required">*</span></label>
+								<input type="text" id="firstName" name="first_name" size="" value="<% cfg_sed_xss("first_name") %>" placeholder="" />	
+							</li>
+							<li>
+								<label for="lastName">$$EXT_STR0328<span class="required">*</span></label>
+								<input type="text" id="lastName" name="last_name" size="" value="<% cfg_sed_xss("last_name") %>" placeholder="" />	
+							</li>
+							<li>
+								<label for="email">$$Email<span class="required">*</span></label>
+								<input type="text" id="email" name="email" size="" placeholder="" value="" />	
+							</li>
+						</ul>
+					</div>
+					<div class="column">
+						<ul class="formElements">
+							<li class="hasSelect">
+								<label for="country">$$EXT_STR0330<span class="required">*</span></label>
+								<select id="country" name="country">
+									<option value="AF">$$EXT_STR0337</option>
+									<option value="AL">$$EXT_STR0339</option>
+									<option value="DZ">$$EXT_STR0340</option>
+									<option value="AD">$$EXT_STR0342</option>
+									<option value="AR">$$EXT_STR0347</option>
+									<option value="AM">$$EXT_STR0348</option>
+									<option value="AU">$$coun_au</option>
+									<option value="AT">$$EXT_STR0350</option>
+									<option value="AZ">$$EXT_STR0351</option>
+									<option value="BS">$$EXT_STR0352</option>
+									<option value="BH">$$EXT_STR0353</option>
+									<option value="BD">$$EXT_STR0354</option>
+									<option value="BY">$$EXT_STR0356</option>
+									<option value="BE">$$EXT_STR0357</option>
+									<option value="BA">$$EXT_STR0364</option>
+									<option value="BR">$$EXT_STR0367</option>
+									<option value="BG">$$EXT_STR0370</option>
+									<option value="CA">$$coun_ca</option>
+									<option value="CL">$$EXT_STR0379</option>
+									<option value="CN">$$china</option>
+									<option value="CO">$$EXT_STR0382</option>
+									<option value="CR">$$EXT_STR0387</option>
+									<option value="HR">$$EXT_STR0389</option>
+									<option value="CY">$$EXT_STR0392</option>
+									<option value="CZ">$$EXT_STR0393</option>
+									<option value="DK">$$EXT_STR0394</option>
+									<option value="DO">$$EXT_STR0397</option>
+									<option value="EC">$$EXT_STR0398</option>
+									<option value="EG">$$EXT_STR0399</option>
+									<option value="SV">$$EXT_STR0400</option>
+									<option value="EE">$$EXT_STR0403</option>
+									<option value="FI">$$EXT_STR0408</option>
+									<option value="FR">$$coun_fr</option>
+									<option value="GF">$$EXT_STR0409</option>
+									<option value="PF">$$EXT_STR0410</option>
+									<option value="GE">$$EXT_STR0414</option>
+									<option value="DE">$$EXT_STR0415</option>
+									<option value="GI">$$EXT_STR0417</option>
+									<option value="GR">$$EXT_STR0418</option>
+									<option value="GL">$$EXT_STR0419</option>
+									<option value="GP">$$EXT_STR0421</option>
+									<option value="GU">$$EXT_STR0422</option>
+									<option value="GT">$$EXT_STR0423</option>
+									<option value="GG">$$EXT_STR0424</option>
+									<option value="HN">$$EXT_STR0431</option>
+									<option value="HK">$$EXT_STR0432</option>
+									<option value="HU">$$EXT_STR0433</option>
+									<option value="IS">$$EXT_STR0434</option>
+									<option value="IN">$$india</option>
+									<option value="ID">$$EXT_STR0435</option>
+									<option value="IR">$$EXT_STR0436</option>
+									<option value="IQ">$$EXT_STR0437</option>
+									<option value="IE">$$EXT_STR0438</option>
+									<option value="IL">$$coun_is</option>
+									<option value="IT">$$EXT_STR0440</option>
+									<option value="JM">$$EXT_STR0441</option>
+									<option value="JP">$$coun_jp</option>
+									<option value="JE">$$EXT_STR0442</option>
+									<option value="JO">$$EXT_STR0443</option>
+									<option value="KP">$$EXT_STR0447</option>
+									<option value="KR">$$EXT_STR0448</option>
+									<option value="XK">Kosovo</option>
+									<option value="KW">$$EXT_STR0449</option>
+									<option value="LV">$$EXT_STR0452</option>
+									<option value="LI">$$EXT_STR0457</option>
+									<option value="LT">$$EXT_STR0458</option>
+									<option value="LU">$$EXT_STR0459</option>
+									<option value="MK">$$EXT_STR0461</option>
+									<option value="MY">$$malaysia</option>
+									<option value="MT">$$EXT_STR0466</option>
+									<option value="MQ">$$EXT_STR0468</option>
+									<option value="MU">$$EXT_STR0470</option>
+									<option value="MX">$$coun_mx</option>
+									<option value="MD">$$EXT_STR0473</option>
+									<option value="MC">$$EXT_STR0474</option>
+									<option value="ME">$$EXT_STR0476</option>
+									<option value="MA">$$EXT_STR0478</option>
+									<option value="NL">$$EXT_STR0484</option>
+									<option value="NZ">$$EXT_STR0486</option>
+									<option value="NG">$$EXT_STR0489</option>
+									<option value="NO">$$EXT_STR0493</option>
+									<option value="OM">$$EXT_STR0494</option>
+									<option value="PK">$$EXT_STR0495</option>
+									<option value="PA">$$EXT_STR0498</option>
+									<option value="PE">$$EXT_STR0501</option>
+									<option value="PH">$$EXT_STR0502</option>
+									<option value="PL">$$EXT_STR0504</option>
+									<option value="PT">$$EXT_STR0505</option>
+									<option value="PR">$$EXT_STR0506</option>
+									<option value="QA">$$EXT_STR0507</option>
+									<option value="RE">$$EXT_STR0508</option>
+									<option value="RO">$$EXT_STR0509</option>
+									<option value="RU">$$EXT_STR0510</option>
+									<option value="SM">$$EXT_STR0520</option>
+									<option value="SA">$$EXT_STR0522</option>
+									<option value="RS">$$EXT_STR0524</option>
+									<option value="SG">$$singapore</option>
+									<option value="SK">$$EXT_STR0528</option>
+									<option value="SI">$$EXT_STR0529</option>
+									<option value="ZA">$$EXT_STR0532</option>
+									<option value="ES">$$EXT_STR0535</option>
+									<option value="SE">$$EXT_STR0541</option>
+									<option value="CH">$$EXT_STR0542</option>
+									<option value="TW">$$EXT_STR0544</option>
+									<option value="TH">$$EXT_STR0547</option>
+									<option value="TT">$$EXT_STR0552</option>
+									<option value="TR">$$EXT_STR0554</option>
+									<option value="AE">$$EXT_STR0560</option>
+									<option value="GB">$$EXT_STR0561</option>
+									<option value="UA">$$EXT_STR0559</option>
+									<option value="US" selected>$$coun_us</option>
+									<option value="VI">$$EXT_STR0569</option>
+									<option value="UY">$$EXT_STR0563</option>
+									<option value="VA">$$EXT_STR0430</option>
+									<option value="VE">$$EXT_STR0566</option>
+									<option value="VN">$$EXT_STR0567</option>
+									<option value="ZW">$$EXT_STR0574</option>
+								</select>
+							</li>
+							<li>
+								<label for="purchaseDate">$$EXT_STR0331<span class="required">*</span></label>
+								<input class="synchDateTime datePicker" type="text" value="<% cfg_get("first_use_date") %>" id="purchaseDate" name="purchase_date" readonly />
+							</li>
+							<li>
+								<label for="serialNumber">$$EXT_STR0332<span class="required">*</span></label>
+								<input type="text" id="serialNumber" name="serial_num" value="<% cat_file("/tmp/Seria_Number") %>" placeholder="" disabled="disabled" />	
+							</li>
+							<li class="checkboxRow">
+								<input id="refurbished" type="checkbox" value="refurbished" name="refurbished" />
+								<label for="refurbished"></label>
+								<label class="checkBoxLabel" for="refurbished">$$EXT_STR0333</label>
+							</li>
+						</ul>	
+					</div>
+					<div class="column wide">
+						<ul class="formElements">
+							<li class="checkboxRow">
+								<input type="checkbox" id="bookmark" name="bookmark" value="bookmark" disabled="disabled" onClick="" />
+								<label for="bookmark"></label>
+								<label class="checkBoxLabel" for="bookmark">$$EXT_STR0334</label></li>
+							<li class="checkboxRow">
+								<input type="checkbox" id="sendEmail" name="send_email" value="sendEmail" checked />
+								<label for="sendEmail"></label>
+								<label class="checkBoxLabel" for="sendEmail">$$EXT_STR0335</label>
+								<input type="hidden" name="mailProgram" value="1" />
+							</li>
+							<li class="checkboxRow hide" id="androidInstall">
+								<input type="checkbox" id="install" name="install" value="install" />
+								<label for="install"></label>
+								<label class="checkBoxLabel" for="install">$$EXT_STR0336</label>
+							</li>
+						</ul>
+					</div>
+					
+		    </div> <!-- end main -->
+		  </div> <!-- end container -->
+		  </div>
+		
+			<div id="fixedFooter">
+			  <div class="container">
+			  	<footer>
+			  	  <div class="centerButtons">
+			    	  <div class="processButtons">
+			    		<a id="backStep" class="btn secondary" href="setup_success.htm">$$EXT_STR0247</a>
+			    		<input id="finishBt" name="finish_bt" class="btn primary" type="button" value="$$finish" disabled="disabled" />
+			    	</div>
+			    	</div>		    
+			    </footer>
+			  </div>
+			</div><!-- end fixed footer -->
+			
+		</form>
+<script>
+if (have_reg_info == "1") {
+	$('body').empty();
+}
+</script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+Package: kmod-i2c-gpio-custom
+Version: 3.3.8-2
+Depends: kernel (=3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-core, kmod-i2c-gpio
+Provides: 
+Source: package/i2c-gpio-custom
+Section: kernel
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 1801
+Description:  Kernel module for register a custom i2c-gpio platform device.

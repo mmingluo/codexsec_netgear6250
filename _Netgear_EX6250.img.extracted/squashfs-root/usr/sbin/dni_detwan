@@ -1,0 +1,3 @@
+#!/bin/sh
+
+/usr/sbin/detwan -i $1 -d $2 -k > /dev/console &

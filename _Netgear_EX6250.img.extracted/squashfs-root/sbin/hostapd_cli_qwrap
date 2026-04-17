@@ -1,0 +1,16 @@
+#!/bin/sh
+
+#After wlan up now hostapd_cli wps-hostapd-update-uci disapear.
+#So need to up it when wps is used.
+
+! [ -f /var/run/hostapd_cli-ath0.pid ] && {
+	hostapd_cli -i ath0 -P /var/run/hostapd_cli-ath0.pid -a /lib/wifi/wps-hostapd-update-uci -p /var/run/hostapd-wifi0 -B
+}
+
+! [ -f /var/run/hostapd_cli-ath1.pid ] && {
+	hostapd_cli -i ath1 -P /var/run/hostapd_cli-ath1.pid -a /lib/wifi/wps-hostapd-update-uci -p /var/run/hostapd-wifi1 -B
+}
+
+! [ -f /var/run/hostapd_cli-ath2.pid ] && {
+	hostapd_cli -i ath2 -P /var/run/hostapd_cli-ath2.pid -a /lib/wifi/wps-hostapd-update-uci -p /var/run/hostapd-wifi2 -B
+}

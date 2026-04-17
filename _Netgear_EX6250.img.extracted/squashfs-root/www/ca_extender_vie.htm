@@ -1,0 +1,48 @@
+<% http_head("EXT_STR0250","js/setup.js") %>
+<body class="home setup">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("vieForm", "ca_extender_existing.htm", "ca_vie") %>
+<script>
+var user_name = "<% cfg_get("http_username") %>".split("@");
+var user_name1 = user_name[0];
+var existOption = "<% cfg_get("rootap_link_status_2g") %>";
+var existOption5g = "<% cfg_get("rootap_link_status_5g") %>";
+var existSecurity = "<% cfg_get("wl_exist_security") %>";
+var existSecurity5g = "<% cfg_get("wla_exist_security") %>";
+</script>
+<div id="content">
+        <div class="container">
+                <div class="main vie">
+			<!--
+                        <p id="show_user">Hi <script>document.write(user_name1);</script>,</p>
+			--!>
+			<p>$$good_news</p>
+			<div>
+				<input id="seamlessYes" type="radio" name="seamless_band" checked="" style="margin-left:5px;" value="1" />
+				<label for="seamlessYes" style="color:black;">$$yes_mark</label>
+				<input id="seamlessNo" type="radio" name="seamless_band" style="margin-left:80px;" value="0"/>
+				<label for="seamlessNo" style="color:black;">$$no_mark</label>
+			</div>
+			<p>$$one_wifi_info</p>
+		</div>
+        </div> <!-- end container -->
+</div>
+<div id="fixedFooter">
+        <div class="container">
+                <footer>
+                        <div class="centerButtons">
+                                <div class="processButtons">
+                                        <a class="btn secondary" href="ca_extender_setup.htm" id="backStep">$$EXT_STR0247</a>
+                                        <input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0248">
+                                </div>
+                        </div>
+                </footer>
+        </div>
+</div><!-- end fixed footer -->
+
+</form>
+</body>
+</html>
+
+

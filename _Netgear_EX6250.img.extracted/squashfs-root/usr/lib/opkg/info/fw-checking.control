@@ -1,0 +1,13 @@
+Package: fw-checking
+Version: 1
+Depends: libc, datalib
+Provides: 
+Source: package/fw-checking
+Section: net
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 4411
+Description:  fw-checking

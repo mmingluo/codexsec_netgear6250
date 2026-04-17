@@ -1,0 +1,48 @@
+#!/bin/sh
+
+# this code copy from button_detect for ethernet backhaul GUI WPS button;
+# GUI wps button should run sta wps also on ap mode with ethernet backhaul SPEC;
+
+if [ $(/bin/config get wl_conf_mode) = 0  ];then
+	# WPS is enabled
+	echo "HW_WPS" > /tmp/wps_flag
+	/bin/rm /tmp/link_mac_2g_new
+	/bin/rm /tmp/link_mac_5g_new
+	/bin/rm /tmp/wps_link_2g
+	/bin/rm /tmp/wps_link_5g
+	/bin/killall rm_wps_link
+	/sbin/rm_wps_link &
+	/bin/rm /tmp/wps_success
+
+	# fix ap wps can not run
+	sh /sbin/backhaul_wps_config
+
+	if [ "0" = "1" ]; then
+		echo 1 > /tmp/wps_link_2g
+		wlanconfig ath01 list sta |sed -n '2p'|cut -d " " -f 1 > /tmp/link_mac_2g
+	fi
+	if [ "0" = "1" ]; then
+		echo 1 > /tmp/wps_link_5g
+		wlanconfig ath11 list sta |sed -n '2p'|cut -d " " -f 1 > /tmp/link_mac_5g
+	fi
+	iwpriv ath01 pause_scan 0
+	iwpriv ath11 pause_scan 0
+	echo 0 > /proc/simple_config/diswps
+	if [ -d /var/run/wpa_supplicant-ath01 -o -d /var/run/wpa_supplicant-ath11 ]; then
+		iwpriv ath01 wps_process 1
+		iwpriv ath11 wps_process 1
+		touch /tmp/client_wps_pbc
+	fi
+
+	killall repeater_wps
+	# with ethernet backhaul new spec that backhaul should also run wps process to clone ssid on ap mode
+	# so we should config sta before wps running on ap mode
+	/sbin/repeater_wps &
+
+else
+	echo SW_WPS > /tmp/wps_flag
+	wlan wps --wps_stop >/dev/console
+	wlan wps --pbc_start >/dev/console
+
+fi
+

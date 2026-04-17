@@ -1,0 +1,13 @@
+Package: kmod-atheros-gpio
+Version: 3.3.8+-ar71xx-
+Depends: kernel (=3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides: 
+Source: package/atheros-gpio
+Section: kernel
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 10463
+Description:  Driver for Atheros ar9344 GPIO

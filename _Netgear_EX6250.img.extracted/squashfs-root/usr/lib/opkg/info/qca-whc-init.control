@@ -1,0 +1,13 @@
+Package: qca-whc-init
+Version: 1
+Depends: libc
+Provides: 
+Source: qca/feeds/whc/qca-whc-init
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 1890
+Description:  This Package contains the script helper files for the Whole Home Coverage init scripts

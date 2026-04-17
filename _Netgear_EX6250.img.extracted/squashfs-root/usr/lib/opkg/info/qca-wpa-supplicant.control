@@ -1,0 +1,13 @@
+Package: qca-wpa-supplicant
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi-unified-perf, qsdk-wifi-script, libopenssl, libnl-bf, libcrypto, libssl
+Provides: 
+Source: package/qca-hostap
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 742408
+Description:  WPA Supplicant

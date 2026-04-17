@@ -1,0 +1,13 @@
+#!/bin/sh 
+WPS_LED_ON='/sbin/ledcontrol -n wps -c green -s on'
+WPS_LED_OFF='/sbin/ledcontrol -n wps -c green -s off'
+
+ENABLE_11G=`/bin/config get endis_wl_radio`
+ENABLE_11A=`/bin/config get endis_wla_radio`
+SECURITY_TYPE_11G=`/bin/config get wl_sectype`
+SECURITY_TYPE_11A=`/bin/config get wla_sectype`
+WL_AUTH=`/bin/config get wl_auth`
+WLA_AUTH=`/bin/config get wla_auth`
+[ "${SECURITY_TYPE_11G}" -gt "1" -a "${ENABLE_11G}" -eq "1" -o "${SECURITY_TYPE_11A}" -gt "1" -a "${ENABLE_11A}" -eq "1" ] && eval ${WPS_LED_ON} || eval ${WPS_LED_OFF}
+[ "${WL_AUTH}" -eq "2" -a "${WLA_AUTH}" -eq "2" ] && [ "${SECURITY_TYPE_11G}" -eq "2" -a "${SECURITY_TYPE_11A}" -eq "2" ] && eval ${WPS_LED_OFF}
+

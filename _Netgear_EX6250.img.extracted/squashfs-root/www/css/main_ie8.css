@@ -1,0 +1,1509 @@
+/* Only for IE8 */
+/* screen for 980px */
+.ie8 .currentConnection div,
+.ie8 .currentConnection div > div:first-child + div > div > div:first-child,
+.ie8 .currentConnection.accesspoint > div > div:first-child + div > div > div:first-child,
+.ie8 .currentConnection.accesspoint > div > div:first-child + div > div > div:first-child + div,
+.ie8 .connectionState.extender > div,
+.ie8 .connectionState.extender > div > div:first-child ,
+.ie8 .connectionState.extender > div > div:first-child + div,
+.ie8 .connectionState.extender > div > div:first-child  + div + div,
+.ie8 .connectionState.accesspoint > div,
+.ie8 .connectionState.accesspoint > div > div:first-child ,
+.ie8 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child + div,
+.ie8 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child + div + div + div,
+.ie8 .connectionState.extender.orange.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div,
+.ie8 .connectionState.extender.orange.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div,
+.ie8 .connectionState.extender.red.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div,
+.ie8 .connectionState.extender.red.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div,
+.ie8 .wirelessOutputPower > div:first-child,
+.ie8 .wirelessOutputPower > div:first-child + div > div {
+  background-image: none;
+}
+
+.ie8 .currentConnection > div  > div:first-child + div.green > div > div:first-child + div > div,
+.ie8 .currentConnection > div  > div:first-child + div.orange > div > div:first-child + div > div,
+.ie8 .currentConnection > div  > div:first-child + div.red > div > div:first-child + div > div,
+.ie8 .currentConnection > div  > div:first-child + div.gray > div > div:first-child + div > img {
+  display: none;
+}
+.ie8 .connectionState img,
+.ie8 .wirelessOutputPower img{
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.ie8 .connectionState.extender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div > img{
+  display: none;
+}
+.ie8 .connectionState.extender.orange.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div > img:first-child,
+.ie8 .connectionState.extender.orange.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div > img:first-child + img,
+.ie8 .connectionState.extender.red.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div > img:first-child + img + img,
+.ie8 .connectionState.extender.red.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div > img:first-child + img + img + img{
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+.ie8 .connectionState > div,
+.ie8 .connectionState > div > div:first-child + div > div {
+  top: 0;
+  left: 0;
+  position: absolute;
+}
+.ie8 .connectionState.green > div,
+.ie8 .connectionState.orange > div,
+.ie8 .connectionState.red > div,
+.ie8 .connectionState.gray > div {
+  background-color:transparent; 
+}
+.ie8 .connectionState.green {
+  background-color: #449b45;
+}
+.ie8 .connectionState.orange{
+  background-color: #f79320;
+}
+.ie8 .connectionState.red{
+  background-color: #ed2024;
+}
+.ie8 .connectionState.gray{
+  background-color: #BEB7B5;
+}
+.ie8 .connectionState.accesspoint > div {
+  left: 0;
+}
+.ie8 .connectionState.accesspoint > div > div:first-child{
+  margin-right: 85px;
+}
+
+.ie8 .w980 #fixedHeader #logo {
+   margin-left: 50px;
+}
+.ie8 .w980 .twoColumns header {
+    padding-left: 10%;
+  }
+.ie8 .w980  #navButton {
+    display: block;
+    position: fixed;
+    top: 20px;
+    left: 3%;
+    z-index: 999;
+  }
+
+.ie8 .w980.statusScreen h1 {
+    width: 80%;
+    margin: 12px auto;
+    padding-left: 40px;
+    position: relative;
+  }
+.ie8 .w980.statusScreen h1 i {
+    position: absolute;
+    left: 0;
+  }
+.ie8 .w980.twoColumns .main,
+.ie8 .w980.twoColumns .sidebar,
+.ie8 .w980.twoColumns .promo {
+    float: none;
+    width: 100%;
+    margin: 0;
+    position: relative;
+  }
+.ie8 .w980.postSetup #slider .main {
+    padding: 0 3%;
+  }
+.ie8 .w980.twoColumns .main,
+.ie8 .w980.twoColumns .promo {
+    margin-bottom: 40px;
+  }
+.ie8 .w980.twoColumns .main {
+    padding: 10px 0;
+  }
+.ie8 .w980.twoColumns .main .sectionWrap {
+    width: 100%;
+    padding: 10px 0;
+  }
+.ie8 .w980.twoColumns .main .sectionWrap.tabletOnly {
+    padding: 10px 3% 30px;
+  }
+.ie8 .w980 .sliderWrap {
+    width: 100%;
+    overflow: hidden;
+  }
+.ie8 .w980  #slider {
+    width: 100%;
+    position: relative;
+    z-index: 9;
+    -webkit-transition: all ease-out 500ms;
+       -moz-transition: all ease-out 500ms;
+         -o-transition: all ease-out 500ms;
+            transition: all ease-out 500ms;
+    background-color: #fff;
+  }
+.ie8 .w980.twoColumns .main .sectionWrap,
+.ie8 .w980.twoColumns .promo {
+    width: 80%;
+    margin: 0 auto;
+  }
+.ie8 .w980 .promo > div {
+    float:  left;
+    width: 50%;
+    padding: 30px;
+  }
+.ie8 .w980 .promo img {
+    display: block;
+    float: left;
+  }
+.ie8 .w980 .promo .textWrap {
+    margin-left: 160px;
+  }
+.ie8 .w980 .mainNavWrap {
+    width: 36%;
+    margin-right: 2%;
+    position: fixed;
+    z-index: 9;
+    top: 90px;
+    left: 2%;
+  }
+.ie8 .w980 .mainNavWrap:after{
+        display: block;
+        content:"";
+        position: absolute;
+        z-index: -1;
+        -webkit-box-shadow: 0 0 20px rgba(0,0,0,0.7);
+                box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        bottom:0px;
+        left:10%;
+        right:10%;
+        width:80%;
+        height:30px;
+        -moz-border-radius:100%;
+             border-radius:100%;
+  }
+.ie8 .w980 .mainNav {
+    width: 100%;
+    background: #fff;
+    margin: 0;
+  }
+.ie8 .w980 .mainNav li {
+    padding-left: 3%;
+  }
+.ie8 .w980  .mainNav li:last-child {
+    border: none;
+  }
+.ie8 .w980.login {
+    padding-top: 40px;
+  }
+
+.ie8 .w980  .loginbox {
+    margin: 0;
+    padding: 0 20px;
+  }
+.ie8 .w980.login .main {
+    width: 70%;
+    margin: 50px 15%;
+    position: relative;
+  }
+.ie8 .w980  .footer {
+    height: 100px;
+    background-size: 100% 180px;
+  }
+	
+/* screen for 800px */
+.ie8 .w800  #fancyFooter {
+    position: relative;
+  }
+.ie8 .w800 #fancyFooter .footerNav {
+    margin: 40px 0 0 10%;
+  }
+.ie8 .w800 #fancyFooter .search {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    margin-left: -90px;
+  }
+/* screen for 768px */
+.ie8 .w768 .connectionState {
+    float: left;
+    margin-left: 10px;
+  }
+.ie8 .w768 .connectionState.accesspoint {
+    float: none;
+    margin: 0;
+  }
+
+.ie8 .w768 .container {
+      max-width: 768px;
+      margin: 0;
+    }
+.ie8 .w768 .statusScreen h1 {
+      margin: 12px 3%;
+      padding-left: 40px;
+      position: relative;
+    }
+.ie8 .w768 .updateInfo{
+      margin: 12px 3%;
+    }
+.ie8 .w768.twoColumns .main .sectionWrap {
+      width: 100%;
+      padding: 10px 0;
+    }
+.ie8 .w768.twoColumns .main .sectionWrap.tabletOnly {
+      padding: 10px 3% 30px;
+    }
+.ie8 .w768.twoColumns .promo {
+      width: 100%;
+    }
+.ie8 .w768 .promo > div {
+      float:  left;
+      width: 50%;
+      padding: 30px;
+    }
+.ie8 .w768 .promo img {
+      display: block;
+      float: left;
+    }
+.ie8 .w768 .promo .textWrap {
+      margin-left: 160px;
+    }
+.ie8 .w768 .mainNavWrap {
+    width: 36%;
+    margin-right: 2%;
+    position: fixed;
+    z-index: 9;
+    top: 90px;
+    left: 2%;
+  }
+.ie8 .w768 .mainNavWrap:after{
+        display: block;
+        content:"";
+        position: absolute;
+        z-index: -1;
+        -webkit-box-shadow: 0 0 20px rgba(0,0,0,0.7);
+                box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        bottom:0px;
+        left:10%;
+        right:10%;
+        width:80%;
+        height:30px;
+        -moz-border-radius:100%;
+             border-radius:100%;
+  }
+.ie8 .w768 .mainNav {
+    width: 100%;
+    background: #fff;
+    margin: 0;
+  }
+.ie8 .w768 .mainNav li {
+    padding-left: 3%;
+  }
+.ie8 .w768 .mainNav li:last-child {
+    border: none;
+  }
+.ie8 .w768 .tableControl .refreshBtn span {
+    display: none;
+  }
+.ie8 .w768 .tableControl .refreshBtn i {
+    display: inline-block;
+    vertical-align: top;
+    width: 16px;
+  }
+.ie8 .w768 .availableNetworks th:first-child {
+        width: 60%;
+  }
+.ie8 .w768 .availableNetworks th:first-child  + th,
+.ie8 .w768 .availableNetworks td:first-child  + td {
+        width: 40%;
+        border-right: none;
+  }
+.ie8 .w768 .availableNetworks th:first-child  + th + th,
+.ie8 .w768 .availableNetworks td:first-child  + td + td {
+        display: none;
+  }
+.ie8 .w768.setup.success .column,
+.ie8 .w768.setup.success .column.first {
+    width: 100%;
+    margin: 0;
+  }
+.ie8 .w768 .networkStatus > div {
+    float: left;
+    margin-left: 7%;
+  }
+.ie8 .w768 .tabletOnly.withBottomShadow {
+      background: #fff;
+      background-image: -webkit-linear-gradient(top,  #fff 0%, #fff 80%, #f1f1f1 100%);
+      background-image:    -moz-linear-gradient(top,  #fff 0%, #fff 80%, #f1f1f1 100%);
+      background-image:     -ms-linear-gradient(top,  #fff 0%, #fff 80%, #f1f1f1 100%);
+      background-image:      -o-linear-gradient(top,  #fff 0%, #fff 80%, #f1f1f1 100%);
+      background-image:         linear-gradient(top,  #fff 0%, #fff 80%, #f1f1f1 100%);
+      margin-bottom: 50px;
+      position: relative;
+    }
+.ie8 .w768 .tabletOnly.withBottomShadow:before {
+      display: block;
+        content:"";
+        position: absolute;
+        z-index: -1;
+        -webkit-box-shadow: 0 0 20px rgba(0,0,0,0.7);
+                box-shadow: 0 0 20px rgba(0,0,0,0.7);
+        bottom:0px;
+        left:10%;
+        right:10%;
+        width:80%;
+        height:40px;
+        -moz-border-radius:100%;
+        border-radius:100%;
+    }
+/* screen for 650px */
+.ie8 .w650  #byline {
+    float: left;
+    clear: left;
+    line-height: 1.4;
+    font-size: 0.8rem;
+  }
+.ie8 .w650 #language {
+        font-size: 0.8rem;
+        width: 80px;
+	min-width: 80px;
+  }
+/* screen for 640px */
+.ie8 .w640 footer {
+    padding: 10px 20px;
+  }
+.ie8 .w640 #fancyFooter .footerNav {
+
+    margin: 40px 0 0;
+  }
+.ie8 .w640 .promo > div {
+    float:  none;
+    width: 100%;
+    padding: 0  3%;
+  }
+.ie8 .w640 .promo h3 {
+    margin-top: 0;
+  }
+.ie8 .w640 .simpleChoiceWrapper h1 {
+    margin: 0 0 20px 0;
+  }
+.ie8 .w640 .simpleChoiceWrapper {
+    padding: 20px 2%;
+  }
+.ie8 .w640 .simpleChoiceWrapper .column,
+.ie8 .w640 .main .column {
+        float: none;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 50px 0;
+    border: none;
+  }
+.ie8 .w640 .simpleChoice .btn,
+.ie8 .w640 .singleBtn .btn {
+    width: 100%;
+    margin: 0;
+  }
+.ie8 .w640.wps.postSetup #wpsBt {
+        width: 100%;
+        margin: 60px 0;
+  }
+.ie8 .w640 a.setupLater {
+        float: right;
+        margin: 0;
+  }
+.ie8 .w640.wps div.wpsMain{
+    width: 100%;
+    margin: 0;
+  }
+.ie8 .w640.wps p.instruction {
+    margin: 20px auto;
+  }
+.ie8 .w640 .selectDays li > div{
+    width: 100%;
+  }
+.ie8 .w640 .selectDays .timeSelection {
+    margin-left: 0;
+  }
+.ie8 .w640 .selectDays .timeSelection label {
+    margin-right: 10px;
+  }
+/* screen for 600px */
+.ie8 .w600 footer {
+    padding: 0;
+  }
+.ie8 .w600 #fancyFooter .container {
+    min-height: 350px;
+    padding-top: 150px  ;
+    background: #6e2585 url('../img/fancyFooter.png') no-repeat left top;
+    background-size: 100% auto;
+  }
+.ie8 .w600 #fancyFooter footer {
+    height: 300px;
+  }
+.ie8 .w600 #fancyFooter .footerNav {
+    margin: 0 0 0 5%;
+  }
+.ie8 .w600 #fancyFooter .footerNav li {
+    float: none;
+    list-style: none outside none;
+    padding: 0;
+    margin-bottom: 20px;
+  }
+.ie8 .w600 #fancyFooter .search {
+    position: absolute;
+    bottom: auto;
+    top:  90px;
+    left: 5%;
+    margin-left: 0;
+    width: 90%;
+  }
+.ie8 .w600 .currentConnection.extender {
+    width: 276px;
+    height: 108px;
+    margin: 0 auto 30px;
+  }
+.ie8 .w600 .currentConnection.extender > div > div:first-child{
+    width: 72px;
+    height: 100px;
+    background-image: none;
+  }
+.ie8 .w600 .currentConnection.extender > div > div:first-child + div{
+    width: 174px;
+    height: 100px;
+    background-image: none;
+  }
+.ie8 .w600 .currentConnection.extender > div  > div:first-child + div > div > div:first-child {
+    width: 55px;
+    height: 100px;
+    margin: 0;
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    margin: 0;
+    background-image: none;
+  }
+.ie8 .w600 .currentConnection.extender > div  > div:first-child  > div > div:first-child{
+    width: 33px;
+    height: 73px;
+    margin: 0 0 0 10px;
+    background-image: none;
+  }
+.ie8 .w600 .currentConnection > div  > div:first-child + div.green > div > div:first-child + div,
+.ie8 .w600 .currentConnection > div  > div:first-child + div.orange > div > div:first-child + div,
+.ie8 .w600 .currentConnection > div  > div:first-child + div.red > div > div:first-child + div{
+    width: 75px;
+    height: 13px;
+    margin: 45px 0 0 95px;
+    background-image: none;
+  }
+
+.ie8 .w600 .currentConnection  > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 90px;
+        height: 13px;
+        margin: 45px 0 0 95px;
+        font-size: 10px;
+        color: #FFFFFF;
+  }
+.ie8 .w600 .currentConnection.extender > div  > div:first-child > div > div:first-child + div{
+    top: -15px;
+    left: 3px;
+    position: absolute;
+    background-image: none;
+  }
+.ie8 .w600 .currentConnection.extender > div  > div:first-child > div > div:first-child + div + div{
+    top: 80px;
+    left: 5px;
+    position: absolute;
+  }
+.ie8 .w600 .currentConnection.extender > div  > div:first-child + div > div > div:first-child + div + div{
+    top: 90px;
+    left: -20px;
+    position: absolute;
+  }
+.ie8 .w600 .currentConnection.accesspoint{
+    height: 104px;
+    width: 267px;
+    margin: 0 auto 30px;
+  }
+.ie8 .w600 .currentConnection.accesspoint > div > div:first-child{
+  width: 54px;
+  background-image: none;
+}
+.ie8 .w600 .currentConnection.accesspoint > div > div:first-child + div{
+  width: 213px;
+  background-image: none;
+}
+.ie8 .w600 .currentConnection.accesspoint > div > div:first-child + div > div > div:first-child  {
+    width: 55px;
+    height: 100px;
+    position: absolute;
+    top: -15px;
+    left: -10px;
+    margin: 0;
+  }
+.ie8 .w600 .currentConnection.accesspoint > div  > div:first-child > div > div:first-child + div{
+    top: 70px;
+    left: -10px;
+    position: absolute;
+  }
+.ie8 .w600 .currentConnection.accesspoint > div  > div:first-child + div > div > div:first-child + div + div + div{
+    top: 95px;
+    left: -10px;
+    position: absolute;
+  }
+.ie8 .w600 .currentConnection.accesspoint > div  > div:first-child + div.green > div > div:first-child + div {
+    width: 75px;
+    height: 13px;
+    margin: 45px 0 0 125px;
+    text-indent: -9999px;
+  }
+
+.ie8 .w600 .currentConnection.accesspoint > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 90px;
+        height: 13px;
+        font-size: 10px;
+        color: #FFFFFF;
+	margin: 45px 0 0 125px;
+  }
+.ie8 .w600 .backupSettingsOptions li,
+.ie8 .w600 .firmwareUpdateOptions li {
+    width: 100%;
+    margin: 0 0 20px 0;
+  }
+/* screen for 540px */
+.ie8 .w540 .mainNavWrap {
+    width: 100%;
+    position: fixed;
+    z-index: 99;
+    top: 80px;
+    left: 0;
+    display: none;
+  }
+.ie8 .w540 .formButtons.top {
+    display: none;
+  }
+.ie8 .w540 .formButtons.bottom {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    z-index: 9;
+    overflow: hidden;
+    margin: 0;
+  }
+.ie8 .w540 .formButtons.bottom:after{
+        content:"";
+        position:absolute;
+        z-index:-1;
+        -webkit-box-shadow: 0 0 15px rgba(0,0,0,0.4);
+                box-shadow: 0 0 15px rgba(0,0,0,0.4);
+        bottom: 65px;
+        left:0;
+        right:0;
+        width:100%;
+        height:30px;
+        -moz-border-radius: 100%;
+             border-radius: 100%;
+  }
+.ie8 .w540 .formButtons.bottom {
+    border-top: 1px solid #f5f5f5;
+  }
+.ie8 .w540 .mobileFooter {
+    height: 65px;
+    padding: 15px 0;
+  }
+.ie8 .w540 .mobileCenterButtons {
+        float:left;
+        width: 100%;
+        position:relative;
+        left:50%;
+        overflow:visible;
+  }
+.ie8 .w540 .mobileCenterButtons > div {
+        float: left;
+        position:relative;
+        right: 150px;
+        width: 300px;
+  }
+.ie8 .w540 .mobileCenterButtons.singleButton > div {
+        width: 225px;
+  }
+.ie8 .w540 .mobileCenterButtons > div input {
+    width: 145px;
+    margin: 0;
+  }
+.ie8 .w540 .mobileCenterButtons > div .secondary {
+    margin-right: 10px;
+  }
+.ie8 .w540 .wirelessOutputPower {
+    height: 155px;
+  }
+.ie8 .w540 .wirelessOutputPower .formElements {
+     margin: 12px 0;
+     padding: 80px 0 0;
+  }
+.ie8 .w540 .wirelessOutputPower > div:first-child + div > div{
+    width: 38px;
+    height: 70px;
+    background-image: none;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+.ie8 .w540 .wirelessOutputPower li:first-child span {
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+    position: relative;
+    top: -50px;
+    left: 60px;
+  }
+.ie8 .w540 .wirelessOutputPower li label {
+    display: block;
+    font-size: 12px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+.ie8 .w540 .wirelessOutputPower li {
+    width: 25%;
+  }
+.ie8 .w540 .wirelessOutputPower li:first-child {
+    width: 0%;
+  }
+.ie8 .w540 .fastLane #fancyFooter {
+    padding-bottom: 65px;
+  }
+.ie8 .w540 .fastLaneIllustration {
+    width: 300px;
+    margin: 10px auto 0;
+    height: 110px;
+    background: transparent url('../img/fastLaneSpriteSmall.png') no-repeat left top;
+  }
+.ie8 .w540 .fastLaneIllustration.basic {
+    background-position: left top;
+    margin-bottom: 20px;
+  }
+.ie8 .w540 .fastLaneIllustration.twogig {
+    background-position: left -240px;
+    margin-bottom: 20px;
+  }
+.ie8 .w540 .fastLaneIllustration.fivegig {
+    background-position: left -120px;
+  }
+.ie8 .w540 .fastLaneOptions label {
+    width: 80%;
+  }
+  /* wifi settings page */
+.ie8 .w540.postSetup .sectionWrap h3 {
+    margin: 7px 0 0;
+  }
+.ie8 .w540  #wifiSettingsForm .ipAddressInput label {
+      display: block;
+  }
+.ie8 .w540  #wifiSettingsForm .ipAddressInput .num {
+      display: inline-block;
+      width: 20%;
+  }
+.ie8 .w540 .devicesList {
+    display: block;
+    padding-bottom: 0;
+    width: 100%;
+    border: none;
+  }
+.ie8 .w540 .devicesList thead {
+    display: none;
+  }
+.ie8 .w540 .devicesList tbody,
+.ie8 .w540 .devicesList tr,
+.ie8 .w540 .devicesList th,
+.ie8 .w540 .devicesList td {
+    border: none;
+    display: block;
+    padding: 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+.ie8 .w540 .devicesList td {
+        width: 100% !important;
+        max-width: 480px;
+        border-right: none;
+        position: relative;
+        margin-bottom: 5px;
+        vertical-align: top;
+	float: left;
+  }
+.ie8 .w540 .devicesList tr:nth-child(2n+1) td {
+      background: none;
+  }
+.ie8 .w540 .devicesList th:first-child + th,
+.ie8 .w540 .devicesList td:first-child + td {
+      border: none;
+  }
+.ie8 .w540 .devicesList tr {
+    margin-bottom: 20px;
+  }
+.ie8 .w540 .devicesList .tdLabel {
+    display: inline-block;
+    font-weight: bold;
+    margin-left: 0;
+    margin-right: 10px;
+    float: left;
+  }
+.ie8 .w540 .devicesList td [disabled] {
+      display: inline-block;
+  }
+.ie8 .w540 .devicesList .dnintg-edit {
+    position: relative;
+    top: 0;
+  }
+.ie8 .w540 .manualNetworkInput {
+    border: none;
+  }
+
+
+  /* password settings page */
+.ie8 .w540 .pwdSettingsOptions,
+.ie8 .w540 .recoveryPwdOptions{
+      width: 100%;
+  }
+
+  /*  guest networks */
+.ie8 .w540 .devicesList .mobileOnly {
+    display: block;
+  }
+.ie8 .w540 .devicesList .dnintg-cancel {
+    position: relative;
+    top: 0;
+  }
+.ie8 .w540 .modalBox.form {
+    width: 90%;
+    left: 5%;
+    padding: 15px;
+  }
+.ie8 .w540 .modalBox.form .formButtons {
+    position: static;
+    width: 100%;
+  }
+.ie8 .w540 .connectedFolders tr,
+.ie8 .w540 .boxButtons .btn{
+   margin-left: 10px;
+}
+
+/* screen for 525px */
+.ie8 .w525 .processButtons .btn {
+    width: 180px;
+  }
+/* screen for 480px */
+.ie8 .w480  #logo {
+      width: 50%;
+    }
+.ie8 .w480 #fixedHeader #logo,
+.ie8 .w480 #fixedHeader #byline {
+      margin-left: 10px;
+    }
+
+.ie8 .w480 #language,
+.ie8 .w480 .languageSelect {
+      margin: 24px 0 0;
+    }
+.ie8 .w480.twoColumns header {
+      padding-left: 10%;
+    }
+.ie8 .w480 #navButton {
+      display: block;
+      position: fixed;
+      top: 20px;
+      left: 3%;
+    }
+.ie8 .w480 h1 {
+      margin-left: 0;
+    }
+.ie8 .w480 #content {
+      margin-bottom: 50px;
+    }
+.ie8 .w480 .instruction {
+      font-size: 13px;
+      margin: 15px 3%;
+    }
+.ie8 .w480 .skipReg {
+      display: block;
+      float: none;
+      margin-top: 10px;
+    }
+.ie8 .w480 .largeScreenOnly,
+.ie8 .w480 .availableNetworks td:first-child + td + td + td {
+      display: none;
+    }
+.ie8 .w480 .activWrap {
+        border: none;
+        border-top: 1px solid #e8e6e5;
+        padding-top: 10px;
+        border-radius: 0;
+  }
+.ie8 .w480 .availableNetworks {
+    display: block;
+    padding-bottom: 0;
+    width: 100%;
+  }
+.ie8 .w480 .availableNetworks thead {
+    display: none;
+  }
+.ie8 .w480 .availableNetworks td {
+    float: left;
+  }
+.ie8 .w480 .availableNetworks tbody,
+.ie8 .w480 .availableNetworks tr,
+.ie8 .w480 .availableNetworks th,
+.ie8 .w480 .availableNetworks td {
+    border: none;
+    display: block;
+    padding: 0;
+    text-align: left;
+    white-space: nowrap;
+  }
+.ie8 .w480 .availableNetworks th,
+.ie8 .w480 .availableNetworks td {
+        width: 100% !important;
+        max-width: 480px;
+        border-right: none;
+        position: relative;
+  }
+.ie8 .w480 .availableNetworks tr:nth-child(2n+1) td {
+      background: none;
+  }
+.ie8 .w480 .availableNetworks th:first-child + th,
+.ie8 .w480 .availableNetworks td:first-child + td {
+      border: none;
+  }
+.ie8 .w480 .availableNetworks tr {
+    margin-bottom: 10px;
+  }
+.ie8 .w480 .availableNetworks td input{
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 2px;
+  }
+.ie8 .w480 .availableNetworks .phoneLabel {
+    display: inline-block;
+    font-weight: bold;
+    margin-left: 30px;
+  }
+.ie8 .w480 .availableNetworks .phoneLabel:after {
+    content: ":";
+    margin-right: 10px;
+  }
+.ie8 .w480 .manualSelect {
+    padding: 15px 0;
+  }
+.ie8 .w480 .manualSelect input[type="radio"] {
+      margin-right: 12px;
+  }
+.ie8 .w480 .hideOnMobile td {
+    display: none;
+  }
+.ie8 .w480 .availableNetworks .moreLink {
+    display: block;
+    padding: 5px 0;
+  }
+.ie8 .w480 .manualNetworkInput {
+    margin-top: 20px;
+    padding: 0 0 20px 0;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+  }
+.ie8 .w480.enterPwd .main {
+    width: 100%;
+    margin: 20px 0;
+  }
+.ie8 .w480 .networkInput {
+    border: none;
+    margin-top: 10px;
+    padding: 0 0 10px;
+  }
+.ie8 .w480 #securitySettings h2,
+.ie8 .w480 #accessPointSettings h2 {
+    margin: 10px 0 0 20px;
+  }
+.ie8 .w480 .connectionState {
+    margin-left: 0;
+  }
+.ie8 .w480 .networkStatus > div {
+    float: none;
+    margin-left: 3%;
+  }
+.ie8 .w480 .connectionState {
+    width: 312px;
+    height: 187px;
+    font-size: 11px;
+    float: left;
+  }
+
+.ie8 .w480 .connectionState.extender > div > div:first-child {
+  width: 92px;
+  height: 174px;
+  margin: 10px 0 0 155px;
+}
+.ie8 .w480 .connectionState.extender > div > div:first-child + div{
+  width: 180px;
+  height: 102px;
+  top: 45px;
+}
+.ie8 .w480 .connectionState.extender > div > div:first-child  + div + div{
+  width: 48px;
+  height: 16px;
+  position: absolute;
+  top: 85px;
+  left: 178px;
+}
+
+.ie8 .w480 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child {
+  width: 95px;
+  height: 33px;
+  margin: 20px 0 0 15px;
+  display: block;
+}
+.ie8 .w480 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child + div{
+  width: 37px;
+  height: 37px;
+  margin: 15px 0 0 5px;
+}
+.ie8 .w480 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child + div + div {
+  width: 95px;
+  height: 33px;
+  margin: 5px 0 0 15px;
+}
+.ie8 .w480 .connectionState.extender.green > div > div:first-child  + div > div > div:first-child + div + div + div {
+  width: 37px;
+  height: 37px;
+  margin: 5px 0 0 5px;
+}
+.ie8 .w480 .connectionState.extender.gray > div > div:first-child  + div > div > div:first-child + div + div + div + div {
+  width: 105px;
+  height: 33px;
+  margin: 10px 0 0 5px;
+  display: block;
+}
+.ie8 .w480 .connectionState.extender.gray > div > div:first-child  + div > div > div:first-child + div + div + div + div + div {
+  width: 160px;
+  height: 33px;
+  margin: 10px 0 0 5px;
+  display: block;
+}
+.ie8 .w480 .connectionState.extender.orange > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div,
+.ie8 .w480 .connectionState.extender.red > div > div:first-child  + div > div > div:first-child  + div + div + div + div + div + div + div{
+  width: 95px;
+  height: 33px;
+  margin: 20px 0 0 5px;
+  display: block;
+}
+.ie8 .w480 .connectionState.extender.orange > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div ,
+.ie8 .w480 .connectionState.extender.red > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div  {
+  width: 70px;
+  height: 35px;
+  margin: 15px 0 0 0;
+  display: block;
+}
+.ie8 .w480 .connectionState.extender.orange.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div + div,
+.ie8 .w480 .connectionState.extender.red.closerRouter > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div + div  ,
+.ie8 .w480 .connectionState.extender.orange.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div + div + div,
+.ie8 .w480 .connectionState.extender.red.closerExtender > div > div:first-child  + div > div > div:first-child + div + div + div + div + div + div + div + div + div + div {
+  width: 160px;
+  height: 33px;
+  margin: 10px 0 0 5px;
+  font-style: italic;
+  display: block;
+}
+.ie8 .w480 .state {
+   position: absolute;
+   top: 0px;
+   left: 0px;
+ }
+.ie8 .w480 .connectionState.accesspoint {
+   left: -90px;
+}
+.ie8 .w480 .connectionState.accesspoint > div {
+    width: 269px;
+    height: 170px;
+    margin: 0;
+    float: none;
+    background-repeat: no-repeat;
+  }
+
+.ie8 .w480 .connectionState.accesspoint > div > div:first-child {
+    width: 92px;
+    height: 170px;
+    float: none;
+    margin-left: 155px;
+  }
+.ie8 .w480 .processButtons .btn.connectAgain {
+      width: 180px;
+  }
+.ie8 .w480 .modalBox {
+    width: 300px;
+    margin: 100px 0 0 -150px;
+  }
+.ie8 .w480.postSetup .sectionWrap h2 i {
+    width: 20px;
+    height: 40px;
+    top: 0;
+    right: -20%;
+  }
+.ie8 .w480.postSetup .sectionWrap h2 .dnintg-expanded {
+    background-position: -178px -40px;
+  }
+.ie8 .w480.postSetup .sectionWrap h2 .dnintg-collapsed {
+    background-position: -130px -40px;
+  }
+.ie8 .w480 .sectionWrap.buttonWrap select {
+    width: 60%;
+  }
+.ie8 .w480 .sectionWrap.buttonWrap label {
+    margin-left: 0;
+  }
+.ie8 .w480.postSetup .sectionWrap h2 {
+    margin: 0 0 15px;
+    width: 80%;
+  }
+.ie8 .w480 .advancedWrap a,
+.ie8 .w480 .advancedWrap select {
+      float: none;
+  }
+.ie8 .w480 .advancedWrap a {
+    display: block;
+    text-align: right;
+    margin-bottom: 10px;
+  }
+.ie8 .w480 .advancedWrap select {
+    width: 100%;
+  }
+.ie8 .w480.postSetup .sectionWrap .column {
+    margin: 0;
+    width: 100%;
+    border: none;
+  }
+.ie8 .w480 .selectDays li {
+    border-bottom: 1px solid #f0f0f0;
+  }
+.ie8 .w480  #asOn,
+.ie8 .w480  #asOff {
+    margin: 10px 10px 10px 0;
+  }
+.ie8 .w480.login {
+                padding-top: 40px;
+                min-width: 360px;
+        }
+.ie8 .w480.login.bg {
+                background-image: none;
+        }
+.ie8 .w480 .loginbox {
+                margin: 0;
+                padding: 0 20px;
+        }
+.ie8 .w480.login .main {
+                width: 90%;
+                margin: 50px 5%;
+                position: relative;
+                padding: 0;
+        }
+.ie8 .w480.login .btn.wide {
+	width: 300px;
+	line-height: 42px;
+	font-size: 20px;
+}
+.ie8 .w480  #extend_setup_title {
+                font-size: 0.8rem;
+                height: 14px;
+                position: relative;
+                text-align: left;
+        }
+
+.ie8 .w480.login .formTable td:first-child + td{
+                width: 40px;
+        }
+
+.ie8 .w480 .footer {
+          height: 80px;
+          background-size: 100% 150px;
+        }
+.ie8 .w400 .processButtons .btn {
+    width: 120px;
+  }
+.ie8 .w400.statusScreen .processButtons .btn {
+    width: 200px;
+  }
+
+
+.ie8 .w350 #fixedHeader #byline {
+    width: 155px;
+}
+.ie8 .w350.login {
+    min-width: 300px;
+    width: 100%;
+}
+.ie8 .w350 .loginbox {
+    width: 90%;
+    margin: 0;
+    padding: 0 10px;
+}
+.ie8 .w350.login .btn.wide {
+    width: 100%;
+    line-height: 32px;
+    font-size: 15px;
+}
+.ie8 .w280.statusScreen H1 {
+    width: 100%;
+    margin-left: 0;
+}
+.ie8 .w280 #fixedHeader #logo {
+    margin-left: 20px;
+}
+.ie8 .w280 #fixedHeader #byline {
+    width: 85px;
+    font-size: 12px;
+    margin-left: 20px;
+}
+.ie8 .w280 .currentConnection.extender {
+    width: 200px;
+    height: 78px;
+    margin: 0 auto 21px;
+  }
+.ie8 .w280 .currentConnection.extender > div > div:first-child{
+    width: 55px;
+    height: 72px;
+    background-image: none;
+  }
+.ie8 .w280 .currentConnection.extender > div > div:first-child + div{
+    width: 145px;
+    height: 72px;
+    background-image: none;
+  }
+.ie8 .w280 .currentConnection.extender > div  > div:first-child + div > div > div:first-child {
+    width: 39px;
+    height: 72px;
+    margin: 0;
+    position: absolute;
+    top: -10px;
+    left: 0;
+    margin: 0 0 0 5px;
+    background-image: none;
+  }
+.ie8 .w280 .currentConnection.extender > div  > div:first-child  > div > div:first-child{
+    width: 24px;
+    height: 52px;
+    margin: 0 0 0 2px;
+    background-image: none;
+  }
+.ie8 .w280 .currentConnection > div  > div:first-child + div.green > div > div:first-child + div,
+.ie8 .w280 .currentConnection > div  > div:first-child + div.orange > div > div:first-child + div,
+.ie8 .w280 .currentConnection > div  > div:first-child + div.red > div > div:first-child + div{
+    width: 54px;
+    height: 9px;
+    margin: 32px 0 0 72px;
+    background-image: none;
+  }
+
+.ie8 .w280 .currentConnection  > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 64px;
+        height: 9px;
+        margin: 32px 0 0 80px;
+        font-size: 7px;
+        color: #FFFFFF;
+  }
+.ie8 .w280 .currentConnection.extender > div  > div:first-child > div > div:first-child + div{
+    top: -10px;
+    left: 0;
+    position: absolute;
+    background-image: none;
+  }
+.ie8 .w280 .currentConnection.extender > div  > div:first-child > div > div:first-child + div + div{
+    top: 58px;
+    left: 1px;
+    position: absolute;
+  }
+.ie8 .w280 .currentConnection.extender > div  > div:first-child + div > div > div:first-child + div + div{
+    top: 64px;
+    left: -14px;
+    position: absolute;
+  }
+.ie8 .w280 .currentConnection.accesspoint{
+    height: 75px;
+    width: 120px;
+    margin: 0 auto 22px;
+  }
+.ie8 .w280 .currentConnection.accesspoint > div > div:first-child{
+  width: 39px;
+  background-image: none;
+}
+.ie8 .w280 .currentConnection.accesspoint > div > div:first-child + div{
+  width: 153px;
+  background-image: none;
+}
+.ie8 .w280 .currentConnection.accesspoint > div > div:first-child + div > div > div:first-child  {
+    width: 39px;
+    height: 72px;
+    position: absolute;
+    top: -10px;
+    left: -7px;
+    margin: 0;
+  }
+.ie8 .w280 .currentConnection.accesspoint > div  > div:first-child > div > div:first-child + div{
+    top: 50px;
+    left: -7px;
+    position: absolute;
+  }
+.ie8 .w280 .currentConnection.accesspoint > div  > div:first-child + div > div > div:first-child + div + div + div{
+    top: 68px;
+    left: -7px;
+    position: absolute;
+  }
+.ie8 .w280 .currentConnection.accesspoint > div  > div:first-child + div.green > div > div:first-child + div {
+    width: 54px;
+    height: 9px;
+    margin: 32px 0 0 90px;
+    text-indent: -9999px;
+  }
+
+.ie8 .w280 .currentConnection.accesspoint > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 65px;
+        height: 9px;
+        font-size: 7px;
+        color: #FFFFFF;
+	margin: 32px 0 0 90px;
+  }
+.ie8 .w280 .mobileCenterButtons > div {
+        float: left;
+        position:relative;
+        right: 55%;
+        width: 100%;
+  }
+.ie8 .w280 .mobileCenterButtons.singleButton > div {
+        width: 75%;
+  }
+.ie8 .w280 .mobileCenterButtons > div input {
+    width: 45%;
+    margin: 0;
+  }
+.ie8 .w280 .mobileCenterButtons > div .secondary {
+    margin-right: 5px;
+  }
+.ie8 .w280 .processButtons .btn {
+   width: 90px;
+}
+.ie8 .w280.login {
+   min-width: 200px;
+   width: 100%;
+}
+.ie8 .w280.login .main {
+   width: 96%;
+   margin: 50px 2%;
+}
+.ie8 .w280 .loginbox,
+.ie8 .w280.login .logo,
+.ie8 .w280.login .btn.wide{
+   width: 200px;
+   line-height: 22px;
+   font-size: 10px;
+}
+.ie8 .w280 .modalBox {
+  width: 200px;
+  margin: 100px 0 0 -100px;
+}
+.ie8 .w280 .boxButtons .btn{
+  width: 90px;
+  margin-left: 5px;
+}
+
+/* screen for 180px */
+.ie8 .w180.statusScreen H1 {
+    width: 100%;
+    margin-left: 0;
+    font-size: 15px;
+}
+.ie8 .w180 #language {
+    width: 70px;
+    font-size: 10px;
+    min-width: 70px;
+}
+.ie8 .w180 #fixedHeader #logo {
+    margin-left: 20px;
+}
+.ie8 .w180 #fixedHeader #byline {
+    width: 58px;
+    font-size: 10px;
+    margin-left: 20px;
+}
+.ie8 .w180 .currentConnection div {
+    font-size: 6px;
+}
+.ie8 .w180 .currentConnection.extender {
+    width: 160px;
+    height: 62px;
+    margin: 0 auto 19px;
+  }
+.ie8 .w180 .currentConnection.extender > div > div:first-child{
+    width: 44px;
+    height: 58px;
+    background-image: none;
+  }
+.ie8 .w180 .currentConnection.extender > div > div:first-child + div{
+    width: 116px;
+    height: 58px;
+    background-image: none;
+  }
+.ie8 .w180 .currentConnection.extender > div  > div:first-child + div > div > div:first-child {
+    width: 31px;
+    height: 58px;
+    margin: 0;
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    background-image: none;
+  }
+.ie8 .w180 .currentConnection.extender > div  > div:first-child  > div > div:first-child{
+    width: 20px;
+    height: 42px;
+    margin: 0 0 0 2px;
+    background-image: none;
+  }
+.ie8 .w180 .currentConnection > div  > div:first-child + div.green > div > div:first-child + div,
+.ie8 .w180 .currentConnection > div  > div:first-child + div.orange > div > div:first-child + div,
+.ie8 .w180 .currentConnection > div  > div:first-child + div.red > div > div:first-child + div{
+    width: 43px;
+    height: 7px;
+    margin: 25px 0 0 65px;
+    background-image: none;
+  }
+
+.ie8 .w180 .currentConnection  > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 51px;
+        height: 7px;
+        margin: 25px 0 0 64px;
+        font-size: 6px;
+        color: #FFFFFF;
+  }
+.ie8 .w180 .currentConnection.extender > div  > div:first-child > div > div:first-child + div{
+    top: -8px;
+    left: 0;
+    position: absolute;
+    background-image: none;
+  }
+.ie8 .w180 .currentConnection.extender > div  > div:first-child > div > div:first-child + div + div{
+    top: 46px;
+    left: 1px;
+    position: absolute;
+  }
+.ie8 .w180 .currentConnection.extender > div  > div:first-child + div > div > div:first-child + div + div{
+    top: 51px;
+    left: -11px;
+    position: absolute;
+  }
+.ie8 .w180 .currentConnection.accesspoint{
+    height: 60px;
+    width: 153px;
+    margin: 0 auto 17px;
+  }
+.ie8 .w180 .currentConnection.accesspoint > div > div:first-child{
+  width: 31px;
+  background-image: none;
+}
+.ie8 .w180 .currentConnection.accesspoint > div > div:first-child + div{
+  width: 122px;
+  background-image: none;
+}
+.ie8 .w180 .currentConnection.accesspoint > div > div:first-child + div > div > div:first-child  {
+    width: 31px;
+    height: 58px;
+    position: absolute;
+    top: -8px;
+    left: -6px;
+    margin: 0;
+  }
+.ie8 .w180 .currentConnection.accesspoint > div  > div:first-child > div > div:first-child + div{
+    top: 40px;
+    left: -6px;
+    position: absolute;
+  }
+.ie8 .w180 .currentConnection.accesspoint > div  > div:first-child + div > div > div:first-child + div + div + div{
+    top: 54px;
+    left: -6px;
+    position: absolute;
+  }
+.ie8 .w180 .currentConnection.accesspoint > div  > div:first-child + div.green > div > div:first-child + div {
+    width: 43px;
+    height: 7px;
+    margin: 25px 0 0 72px;
+    text-indent: -9999px;
+  }
+
+.ie8 .w180 .currentConnection.accesspoint > div  > div:first-child + div.gray > div > div:first-child + div > div{
+        text-indent: 0;
+        width: 52px;
+        height: 7px;
+        font-size: 5px;
+        color: #FFFFFF;
+	margin: 25px 0 0 72px;
+  }
+.ie8 .w280 .promo .textWrap {
+      margin-left: 10px;
+      width: 140px;
+}
+.ie8 .w280 .mobileCenterButtons > div {
+        float: left;
+        position:relative;
+        right: 95px;
+        width: 180px;
+  }
+.ie8 .w280 .mobileCenterButtons.singleButton > div {
+        width: 135px;
+  }
+.ie8 .w280 .mobileCenterButtons > div input {
+    width: 85px;
+    margin: 0;
+  }
+.ie8 .w180 .mobileCenterButtons > div .secondary {
+    margin-right: 5px;
+  }
+.ie8 .w280 .boxButtons .btn{
+  width: 63px;
+  margin-left: 2px;
+  font-size: 12px;
+  padding: 5px 5px;
+}
+.ie8 .hold,
+.ie8 .reboot .bg {
+	display: none;
+	margin: 0;
+	padding: 0;
+}
+.ie8 .roundedProcess img {
+	margin: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+}
+.ie8 .roundedProcess > div:first-child,
+.ie8 .roundedProcess .per0 > img:first-child,
+.ie8 .roundedProcess .per11 > img:first-child + img,
+.ie8 .roundedProcess .per22 > img:first-child + img + img,
+.ie8 .roundedProcess .per33 > img:first-child + img + img + img,
+.ie8 .roundedProcess .per44 > img:first-child + img + img + img + img,
+.ie8 .roundedProcess .per55 > img:first-child + img + img + img + img + img,
+.ie8 .roundedProcess  .per66 > img:first-child + img + img + img + img + img + img,
+.ie8 .roundedProcess  .per77 > img:first-child + img + img + img + img + img + img + img,
+.ie8 .roundedProcess  .per88 > img:first-child + img + img + img + img + img + img + img + img,
+.ie8 .roundedProcess .per100 > img:first-child + img + img + img + img + img + img + img + img + img{
+	display: inline-block;
+}
+.ie8 .wps input.btn {
+  float: left;
+  position: relative;
+  margin-left: 5px;
+}

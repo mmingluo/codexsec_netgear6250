@@ -1,0 +1,13 @@
+Package: dni-ntpclient
+Version: 4
+Depends: libc, datalib
+Provides: 
+Source: package/dni-ntpclient
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 13073
+Description:  The CGI interface

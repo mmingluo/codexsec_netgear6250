@@ -1,0 +1,123 @@
+<% http_head("EXT_STR0666", "js/connectDevices.js") %>
+<body class="connectDevices postSetup twoColumns <% status_icon("0") %>">
+<div id="fixedtop"></div>
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+var ts = "<% cfg_get("wifi_devices") %>";
+var wps_progress_status="<% wps_process_status() %>";
+var accessCtrlOn = "<% cfg_get("wl_acl_enable") %>";
+var link_status = "<% cat_file("/tmp/link_status") %>";
+var link_status_5g = "<% cat_file("/tmp/link_status_5g") %>";
+var confMode = "<% cfg_get("wl_conf_mode") %>";
+</script>
+
+<div class="container sliderWrap" id="wifiSettingsDiv">
+<% cur_menus("connectedDevice") %>
+<div id="slider">
+	<div class="main clearfix">
+
+	<h1>$$EXT_STR0666</h1>
+
+        <% form_admin("connectDevicesForm", "connectDevices.htm", "wifi_devices") %>
+	<% save_timestamp("wifi_devices", "wlacl_ctl") %>
+
+	<input type="hidden" name="devTotalNum" id="devTotalNum" value="0" />
+	<input type="hidden" name="accessCtrlToggle" id="accessCtrlToggle" value="0" />
+
+	<div class="clearfix" id="connectedDevices">
+		<div class="sectionDetails connectedDevices">
+
+			<div class="tableControl">
+				<h3>$$wifi_extender</h3>
+			</div>
+			<table class="devicesList repeatDevices roundCorners" id="tableSort0">
+				<thead>
+					<tr>
+						<th>$$lan_mark_ip</th>
+						<th>$$network_name</th>
+						<th>$$qos_mac</th>
+						<script>
+							if( have_virtual_mac != 0 && confMode == 2 && (link_status == 1 || link_status_5g == 1))
+								document.write("<th>$$virtual_macaddr</th>");
+						</script>
+					</tr>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+
+			<div class="tableControl">
+				<h3>$$wired_devices</h3>
+			</div>
+			<table class="devicesList wiredDevices roundCorners" id="tableSort1">
+				<thead>
+					<tr>
+						<th>$$lan_mark_ip</th>
+						<th>$$lan_mark_name</th>
+						<th>$$qos_mac</th>
+						<script>
+							if( have_virtual_mac != 0 && confMode == 2 && (link_status == 1 || link_status_5g == 1))
+								document.write('<th class="vmac_th">$$virtual_macaddr</th>');
+						</script>
+					</tr>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+
+			<div class="tableControl" id="err_tag">
+				<h3>$$EXT_STR0604</h3>
+				<a id="refreshBt" class="btn roundCorners refreshBtn" onclick="$.refreshAttachedDevices();"><i class="dnintg-refresh"></i><span id="refreshBt2">$$refresh_mark</span></a>
+			</div>
+			<div class="checkboxRow">
+				<input type="checkbox" id="accessControl" value="1" name="access_control" />
+				<label for="accessControl"></label>
+				<label class="checkBoxLabel" for="accessControl">$$enable_ac</label>
+			</div>
+			<div id="wifiDevicesDiv">
+			<table class="devicesList wifiDevices roundCorners" id="tableSort2">
+				<thead>
+					<tr>
+						<th>$$lan_mark_ip</th>
+						<th>$$lan_mark_name</th>
+						<th>$$qos_mac</th>
+						<script>
+							if( have_virtual_mac != 0 && confMode == 2 && (link_status == 1 || link_status_5g == 1))
+								document.write('<th class="vmac_th">$$virtual_macaddr</th>');
+						</script>
+						<th class="channel_th">$$info_mark_chan</th>
+						<th class="signal_th">$$info_signal_strength</th>
+						<th class="rate_th">$$info_link_rate</th>
+						<th id="deny_mark">$$deny_mark</th>
+					</tr>
+				</thead>
+				<tbody>
+				</tbody>
+			</table>
+			</div>
+			<div id="err_msg"></div>
+		</div>
+	</div><!-- end connected devices -->
+
+	<div class="sectionWrap last buttonWrap clearfix">
+		<div class="formButtons bottom">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons">
+					<div>
+						<input class="btn primary" type="button" id="saveBt" name="save_bt" value="$$EXT_STR0245" disabled />
+						<input class="btn secondary" type="button" id="resetBt" name="reset_bt" value="$$EXT_STR0246" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>
+
+</div> <!-- end main -->
+</div>
+<% page_footer() %>
+</div> <!-- end container -->
+
+</body>
+</html>

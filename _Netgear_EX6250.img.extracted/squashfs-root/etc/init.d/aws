@@ -1,0 +1,230 @@
+#!/bin/sh
+# Copyright (C) 2006 OpenWrt.org 
+rae_partion=$(part_dev rae)
+panic_partion=$(part_dev oopsdump)
+RAE_DIR=/tmp/router-analytics
+START=99
+
+if [ "x$(/bin/config get RA_stage)" = "x" ];then
+       /bin/config set RA_stage=prod
+       /bin/config commit
+fi
+
+flash_type=$(/usr/sbin/mtdinfo $rae_partion | grep Type | awk '{print $2}')
+if [ "x$flash_type" = "xnand" -o "x$flash_type" = "xubi" ];then
+    nand_flash=1
+    echo nand > /tmp/flash_type
+else
+    nand_flash=0
+    echo Not nand > /tmp/flash_type
+fi
+
+correct_time()
+{
+    export TZ=$(/bin/config get time_zone)
+	#if DUT not get ntp time, if current time is less than firmware build time, will  use firmware release time
+    local date=`cat /firmware_time`
+    local mon=`echo $date |awk '{print $2}'`
+    local day=`echo $date |awk '{print $3}'`
+    [ "$(echo $mon |wc -L)" = "1" ] && mon="0$mon"
+    [ "$(echo $day |wc -L)" = "1" ] && day="0$day"
+    local time=`echo $date |awk '{print $4}'`
+    local hour=`echo $time |awk  -F ':' '{print $1}'`
+    local min=`echo $time |awk -F ':' '{print $2}'`
+    local second=`echo $time |awk -F ':' '{print $3}'`
+    local year=`echo $date |awk '{print $6}'`
+    case "$mon" in
+        Jan) mon="01";;
+        Feb) mon="02";;
+        Mar) mon="03";;
+        Apr) mon="04";;
+        May) mon="05";;
+        Jun) mon="06";;
+        Jul) mon="07";;
+        Aug) mon="08";;
+        Sep) mon="09";;
+        Oct) mon="10";;
+        Nov) mon="11";;
+        Dec) mon="12";;
+    esac
+
+    current_second_count=$(date +%s)
+    build_second_count=$(date -d "$year-$mon-$day $hour:$min:$second" +%s)
+    
+
+    [ $current_second_count -lt $build_second_count ] && date -s "$year-$mon-$day $hour:$min:$second"
+}
+
+#only run on base, MR2.x  use /tmp/orbi_type judge the orbi type
+start() {
+	local enable_ra=`/bin/config get agree_collect_TC`
+	killall -9  aws-iot 2> /dev/null
+	rm -f /var/run/aws_iot.pid
+
+    dos2unix $RAE_DIR/RAE_Policy.json
+
+    correct_time
+
+	if [ "$enable_ra" != "1" ]; then
+		/usr/sbin/aws-iot -t 86400 -o eventtype4
+		/bin/config set aws_start_flag=2
+		/bin/config commit
+	else
+		/usr/sbin/aws-iot
+		/bin/config set aws_start_flag=1
+		/bin/config commit
+	fi
+}
+
+stop() 
+{
+	killall -9 aws-iot
+	rm /var/run/aws_iot.pid
+}
+
+restart()
+{
+	stop
+	start
+}
+
+update()
+{
+	cd $RAE_DIR
+	FILES="policy_version rae_version RAE_Policy.json /usr/sbin/aws-iot /usr/sbin/data_collector /usr/sbin/subscribe_publish_sample"
+	tar -zcf rae.tar.gz $FILES
+    if [ $nand_flash -eq 1 ];then
+        rae_block_count=$(/usr/sbin/mtdinfo $rae_partion | grep eraseblocks | awk -F: '{print $2}' | awk '{print $1}')
+        echo $rae_block_count >> /tmp/flash_type
+        /usr/sbin/flash_erase $rae_partion 0x0 $rae_block_count
+        /usr/sbin/nandwrite -m -p $rae_partion rae.tar.gz
+    else
+        dd if=/dev/zero bs=1024k count=1 |tr "\000" "\377" >1024kdata
+        dd if=rae.tar.gz of=1024kdata
+        mtd erase $rae_partion
+        cat 1024kdata > $rae_partion
+    fi
+
+	rm rae.tar.gz
+	rm 1024kdata
+	echo 1 >$RAE_DIR/status
+}
+
+check()
+{
+	mkdir $RAE_DIR
+	echo 0 >$RAE_DIR/status
+    if [ $nand_flash -eq 1 ];then
+        /usr/sbin/nanddump $rae_partion -f /tmp/rae.tar.gz
+    else
+        dd if=$rae_partion of=/tmp/rae.tar.gz
+    fi
+
+	tar -zxf /tmp/rae.tar.gz -C $RAE_DIR/
+	tar_status=$?
+	if [ -s $RAE_DIR/rae_version -a -s $RAE_DIR/policy_version -a -s $RAE_DIR/usr/sbin/aws-iot -a -s $RAE_DIR/usr/sbin/data_collector -a -s $RAE_DIR/usr/sbin/subscribe_publish_sample -a -s $RAE_DIR/RAE_Policy.json ];then
+		mv $RAE_DIR/usr/sbin/* /usr/sbin/
+		echo 1 >$RAE_DIR/status
+		rm /tmp/rae.tar.gz -rf
+		rm $RAE_DIR/usr -rf
+	fi
+}
+
+boot()
+{
+	#running router analyze
+	#/usr/sbin/router-analyze-daemon &
+	#cp /etc/router_analytics/RAE_Policy.json /tmp/router-analytics/
+
+    correct_time
+
+    /bin/config set time_crash=0
+
+    [ "x$(/bin/config get last_reboot_time)" = "x" ] && /bin/config set last_reboot_time=$(date +%s)
+
+    if [ $nand_flash -eq 1 ];then
+        /usr/sbin/nanddump $panic_partion -f /tmp/crash_aws_log_dump
+        /usr/bin/strings /tmp/crash_aws_log_dump > /tmp/crash_aws_log
+    else
+        /usr/bin/strings $panic_partion > /tmp/crash_aws_log
+    fi
+
+	[ "x$(/bin/config get lastRebootReason)" = "x" ] && /bin/config set lastRebootReason=0
+	/bin/config set eventtype=0
+	/bin/config set kernelreboot_event=0
+	if [ "x$(cat /tmp/crash_aws_log)" != "x" ]; then
+		/bin/config set lastRebootReason=1
+        local UTC_time=`date +%s`
+        /bin/config set time_crash=$UTC_time
+		/sbin/mtd erase $panic_partion
+	fi
+
+	check
+	/bin/config set cpu_flag=1
+	/bin/config set memory_flag=1
+	/bin/config commit
+	if [ "$(cat $RAE_DIR/status)" = "1" ]; then
+        # extender do not need this according to routerInfo item define
+		#/sbin/ping-gateway &
+		start
+	else
+		/usr/sbin/ra_check
+	fi
+}
+
+cpu_test()
+{
+	for in in `seq $1`
+	do 
+		echo -ne "i=0;
+		while true
+		do 
+			i=i+1;
+		done" | /bin/sh &
+
+	done
+}
+
+memory_test()
+{
+	if [ "$1" = 1 ]; then
+		mkdir /tmp/memory
+		mount -t tmpfs -o size=80M tmpfs /tmp/memory
+		dd if=/dev/zero of=/tmp/memory/block
+	else
+		rm /tmp/memory/block
+		umount /tmp/memory
+		rmdir /tmp/memory
+	fi
+}
+
+case "$1" in 
+	"boot")
+		boot
+		;;
+	"start")
+		start
+		;;
+	"stop")
+		stop
+		;;
+	"restart")
+		restart
+		;;
+	"update")
+		update
+		;;
+	"check")
+		check
+		;;
+	"cpu")
+		cpu_test  $2
+		;;
+	"memory")
+		memory_test $2
+		;;
+	*)
+		echo "Unknow command" > /dev/console
+		echo "Usage: $0 boot|start|stop|restart|update" > /dev/console
+		;;
+esac

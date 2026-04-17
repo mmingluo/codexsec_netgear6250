@@ -1,0 +1,39 @@
+﻿<% http_head("Add WPS Client","js/wps.js") %>
+<body class="setup enterExtenderSettings wps">
+<% top_bar() %>
+<% login_timestamp() %>
+     <% form_admin("clientCancelWpsForm", "wps.htm", "stop_wps_status") %>
+     <% save_timestamp("stop_wps_status", "wps") %>
+      <div id="content">    
+        <div class="container">
+     
+        <p class="instruction process">Withn two miniutes, press the WPS button on your router to connect in 2.4GHz. </p>
+	<p class="instruction success hide">Your device has successfully connected to the extender.</p>
+	<p class="instruction failure hide">Your device was not able to connect to the extender.</p>
+         
+        <div class="wpsMain">
+		<label class="timeLabel process" >2:00</label>
+		<div class="wps_bg failure success hide"></div>
+        </div>
+        <!-- end main -->
+      </div>
+      </div>
+      <!-- end container -->
+      <div id="fixedFooter">
+        <div class="container">
+          <footer>
+            <div class="centerButtons">
+              <div class="processButtons">
+              <input class="btn secondary process" id="cancelWpsBtn" value="$$EXT_STR0247" type="button"/>
+              <input id="tryAgainBtn" class="btn primary failure" type="button" value="$$retry_mark" disabled />
+	      <input id="nextBtn" class="btn primary success" type="button" value="$$EXT_STR0248" />
+            </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+      </form>
+      <!-- end fixed footer -->
+  </body>
+  
+  </html>

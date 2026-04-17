@@ -1,0 +1,13 @@
+Package: qca-wpa-cli
+Version: g3d82806-1
+Depends: libc, librt
+Provides: 
+Source: package/qca-hostap
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 39794
+Description:  WPA Supplicant command line interface

@@ -1,0 +1,100 @@
+#!/bin/sh
+
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+NVRAM=/bin/config
+dhcpd_internal=$($NVRAM get enable_dhcpd)
+
+print_dhcpd_conf(){
+        cat <<EOF
+pidfile /var/run/udhcpd.pid
+start $2
+end $3
+interface $1
+remaining yes
+auto_time 5
+lease_file /tmp/udhcpd.leases
+option subnet $4
+option router $5
+option dns $6
+option lease $7
+EOF
+}
+
+update_start_end_ip(){
+        net_mask=$($NVRAM get lan_netmask)
+        net_mask_3rd=$(echo $net_mask | awk -F "." '{print $3}')
+        lan_ip=$($NVRAM get lan_ipaddr)
+        a=$(echo $lan_ip | awk -F "." '{print $1"."$2"."$3}')
+        start_ip_mannual=$($NVRAM get dhcp_start)
+        end_ip_mannual=$($NVRAM get dhcp_end)
+        d=$(echo $start_ip_mannual | awk -F "." '{print $4}')
+        e=$(echo $end_ip_mannual | awk -F "." '{print $4}')
+
+        if [ "$net_mask_3rd" -lt "255" ];then
+                start_real=$d
+                end_real=$e
+        else
+                calIP $($NVRAM get lan_ipaddr) $($NVRAM get lan_netmask)
+                start_ip=$(cat /tmp/start_ip)
+                end_ip=$(cat /tmp/end_ip)
+
+                b=$(echo $start_ip | awk -F "." '{print $4}')
+                c=$(echo $end_ip | awk -F "." '{print $4}')
+                start_real=$b
+                end_real=$c
+                [ "$d" -gt "$b" -a "$d" -lt "$c" ] && start_real=$d
+                [ "$e" -gt "$b" -a "$e" -lt "$c" ] && end_real=$e
+        fi
+        start_ip_new="$a.$start_real"
+        $NVRAM set dhcp_start=$start_ip_new
+        end_ip_new="$a.$end_real"
+        $NVRAM set dhcp_end=$end_ip_new
+}
+
+start_dhcpd() {
+        [ ! -f /tmp/udhcpd.leases ] && touch /tmp/udhcpd.leases
+        #now if DUT ip change ,the dhcpd will change its ip pool
+        start_ip="`$NVRAM get lan_ipaddr|cut -d '.' -f 1-3`.128"
+        end_ip="`$NVRAM get lan_ipaddr|cut -d '.' -f 1-3`.254"
+        routerd=$($NVRAM get lan_gateway)
+        dnsd=$($NVRAM get lan_dns1)
+        if [ "$dhcpd_internal" = "1" ];then
+                start_ip_internal=$($NVRAM get dhcp_start)
+                end_ip_internal=$($NVRAM get dhcp_end)
+                a=$(echo $start_ip | awk -F "." '{print $1"."$2"."$3}')
+                b=$(echo $start_ip_internal | awk -F "." '{print $4}')
+                c=$(echo $end_ip_internal | awk -F "." '{print $4}')
+                start_ip="$a.$b"
+                end_ip="$a.$c"
+                $NVRAM set dhcp_start=$start_ip
+                $NVRAM set dhcp_end=$end_ip
+        fi
+        lan_ip=$($NVRAM get lan_ipaddr)
+        server_lease_time=$($NVRAM get dhcpc_lease_time)
+        [ "x$server_lease_time" = "x" ] && server_lease_time=3600
+        $NVRAM set lan_ipaddr_early=$lan_ip
+        print_dhcpd_conf "br-lan" "$start_ip" "$end_ip" "$($NVRAM get lan_netmask)" "$routerd" "$dnsd" "$server_lease_time" > /tmp/udhcpd.conf
+        /sbin/udhcpd /tmp/udhcpd.conf
+}
+
+# exit when dut is ap mode or use static ip in ext mode
+[ "x$($NVRAM get wl_conf_mode)" != "x2" -o "x$($NVRAM get lan_dhcp)" != "x1" ] && exit
+
+#judge udhcpd process num is 0 , start udhcpd
+udhcpd_num=$(ps -ww | grep "/sbin/udhcpd" | grep -v grep | wc -l)
+iswlan_updown=0
+[ -f /tmp/.wlan_updown_lockfile ] && iswlan_updown=1
+if [ "x$udhcpd_num" = "x0" -a "x$iswlan_updown" = "x0" ]; then
+        [ "x$DEBUG" = "x1" ] && echo "===udhcpd_num=$udhcpd_num==start udhcpd immediately==="  > /dev/console
+        #start udhcpd immediately
+        routerip=$($NVRAM get lan_gateway)
+        if [ "x$routerip" != "x0.0.0.0" -a "x$routerip" != "x" ]; then
+                bridge_mac=$(ifconfig br-lan | grep HWaddr | awk '{print $NF}')
+                eval "ifconfig br-lan:0 $($NVRAM get lan_gateway) up" #set br-lan another ip which is from routeap br-lan
+                echo "udhcpc==========disconnected /usr/sbin/send_arp -i br-lan -t 1 -s $routerip -d $routerip -e $bridge_mac -r $bridge_mac -n 3 ======" >/dev/console
+                /usr/sbin/send_arp -i br-lan -t 1 -s $routerip -d $routerip -e $bridge_mac -r $bridge_mac -n 3 &
+
+        fi
+        start_dhcpd
+fi
+

@@ -1,0 +1,14 @@
+/etc/init.d/dni-debug.init
+/sbin/wireless_log.sh
+/sbin/console_log.sh
+/sbin/mirror.sh
+/sbin/capture_packet.sh
+/lib/modules/3.3.8/mtdoops.ko
+/sbin/debug_save_panic_log
+/sbin/basic_log.sh
+/sbin/enable_collect_console_log.sh
+/sbin/save_collect_console_log.sh
+/sbin/wlandebug.sh
+/sbin/debug_dutinfo.sh
+/sbin/debug_telnetenable.sh
+/sbin/ra_debug_log.sh

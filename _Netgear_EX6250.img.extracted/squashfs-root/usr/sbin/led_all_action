@@ -1,0 +1,34 @@
+#!/bin/sh
+# 7300v2
+
+led_off()
+{
+	#config set led_off=1
+	#echo 1 > /tmp/led_off
+	ledcontrol -n client_link -c amber -s off lockaction
+	ledcontrol -n router_link -c amber -s off lockaction
+	ledcontrol -n arrow_left -c amber -s off lockaction
+	ledcontrol -n arrow_right -c amber -s off lockaction
+	ledcontrol -n wps -c amber -s off lockaction
+	#config commit
+}
+
+led_on()
+{
+    local client_led=`cat /tmp/client_link_color`
+    local router_led=`cat /tmp/router_link_color`
+	#config set led_off=0
+	#echo 0 > /tmp/led_off
+	#config commit
+	sh /sbin/wps_led_on_off
+	[ "$router_led" != "0" ] && ledcontrol -n router_link -c green -s on
+	[ "$client_led" != "0" ] && ledcontrol -n client_link -c green -s on
+	
+}
+
+
+case "$1" in
+        off) led_off ;;
+        *) led_on ;;
+esac
+

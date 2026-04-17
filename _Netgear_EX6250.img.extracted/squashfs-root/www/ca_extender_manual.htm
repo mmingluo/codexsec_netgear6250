@@ -1,0 +1,166 @@
+﻿<% http_head("EXT_STR0310","js/setup.js") %>
+<body class="setup enterExtenderSettings enterPwd">
+    <% top_bar_no_lang() %>
+    <% login_timestamp2() %>
+    <% form_admin("manualSettingsForm", "ca_extender_bgn.htm", "ca_ap_wlan") %>
+    <input type="hidden" name="client2GHzSSID" id="client2GHzSSID" value="" />
+    <input type="hidden" name="root2GHzSSID" id="root2GHzSSID" value="" />
+    <input type="hidden" name="2GHzSecurity" id="2GHzSecurity" value="" />
+    <input type="hidden" name="2GHzChannel" id="2GHzChannel" value="1" />
+    <input type="hidden" name="2GHzMode" id="2GHzMode" value="<% cfg_get("wl_simple_mode") %>" />
+    <input type="hidden" name="2GHzPassword" id="2GHzPassword" value="" />
+    <input type="hidden" name="2GHzEncrLen" id="2GHzEncrLen" value="" />
+    <input type="hidden" name="2GHzKeyNo" id="2GHzKeyNo" value="" />
+    <input type="hidden" name="2GHzAuthType" id="2GHzAuthType" value="" />
+    <input type="hidden" name="2GHzWepPass" id="2GHzWepPass" value="" />
+
+    <input type="hidden" name="client5GHzSSID" id="client5GHzSSID" value="" />
+    <input type="hidden" name="root5GHzSSID" id="root5GHzSSID" value="" />
+    <input type="hidden" name="5GHzSecurity" id="5GHzSecurity" value="" />
+    <input type="hidden" name="5GHzChannel" id="5GHzChannel" value="1" />
+    <input type="hidden" name="5GHzMode" id="5GHzMode" value="<% cfg_get("wla_simple_mode") %>" />
+    <input type="hidden" name="5GHzPassword" id="5GHzPassword" value="" />
+    <input type="hidden" name="5GHzEncrLen" id="5GHzEncrLen" value="" />
+    <input type="hidden" name="5GHzKeyNo" id="5GHzKeyNo" value="" />
+    <input type="hidden" name="5GHzAuthType" id="5GHzAuthType" value="" />
+    <input type="hidden" name="5GHzWepPass" id="5GHzWepPass" value="" />
+    <div id="content">
+        <div class="container">
+
+            <p class="instruction">$$EXT_STR0311</p>
+
+            <div class="main manual">
+                <div class="column first">
+                    <h2>$$EXT_STR0309</h2>
+                    <div class="networkInput roundCorners">
+                        <ul class="formElements">
+                            <li>
+                                <label for="ssidMan">$$network_name_ssid</label>
+                                <input type="text" name="ssid_man" id="ssidMan" class="networkName" value="." maxlength="32" style="color: #FFFFFF" />
+                            </li>
+                            <li class="securityOptionsSelect">
+                                <label for="securityTypeMan">$$ca_15_sec</label>
+                                <select class="manual2GHzSecurity" id="securityTypeMan" name="security_type_man" onChange="$.setMaxLen();">
+                                    <option value="0">$$sec_type</option>
+                                    <option value="1">$$sec_off</option>
+                                    <option value="2">$$sec_wep</option>
+                                    <option value="6">$$sec_wpa2</option>
+                                    <option value="7">$$sec_wpas</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepAuthManual">$$sec_auth:</label>
+                                <select name="wep_auth_manual" id="wepAuthManual">
+                                    <option value="1">$$sec_share</option>
+                                    <option value="2" selected>$$sec_auto</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepEncManual">$$sec_enc:</label>
+                                <select id="wepEncManual" name="wep_enc_manual" class="encrStrSel" onChange="$.selectWepEncrStr(this.id);">
+                                    <option value="5" selected>$$sec_64</option>
+                                    <option value="13">$$sec_128</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepKeyNoManual">$$sec_key:</label>
+                                <select name="wep_key_no_manual" id="wepKeyNoManual">
+                                    <option value="1" selected>$$sec_key1</option>
+                                    <option value="2">$$sec_key2</option>
+                                    <option value="3">$$sec_key3</option>
+                                    <option value="4">$$sec_key4</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="keyManual">$$ca_12a_passphrase</label>
+                                <input type="password" id="keyManual" name="key_manual" class="pwd networkPwd wepPwd" maxlength="26" autocomplete="off" />
+                            </li>
+                            <li class="pwdInput wpa">
+                                <label for="pwdMan">$$ca_12a_passphrase</label>
+                                <input type="password" id="pwdMan" name="pwd_man" class="pwd networkPwd" maxlength="64" autocomplete="off" />
+                            </li>
+                            <li class="pwdInput wepwpa checkboxRow">
+                                <input id="showPwdManual" name="show_pwd_manual" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual"></label>
+                                <label class="checkBoxLabel" for="showPwdManual">$$EXT_STR0315</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="column second">
+                    <h2>$$EXT_STR0312</h2>
+                    <div class="networkInput roundCorners">
+                        <ul class="formElements">
+                            <li>
+                                <label for="ssidMan5g">$$network_name_ssid</label>
+                                <input type="text" name="ssid_man_5g" id="ssidMan5g" class="networkName" value="." maxlength="32" style="color: #FFFFFF" />
+                            </li>
+                            <li class="securityOptionsSelect">
+                                <label for="securityTypeMan5g">$$ca_15_sec</label>
+                                <select class="manual2GHzSecurity" id="securityTypeMan5g" name="security_type_man_5g" onChange="$.setMaxLen5g();">
+                                    <option value="0">$$sec_type</option>
+                                    <option value="1">$$sec_off</option>
+                                    <option value="2">$$sec_wep</option>
+                                    <option value="6">$$sec_wpa2</option>
+                                    <option value="7">$$sec_wpas</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepAuthManual5g">$$sec_auth:</label>
+                                <select name="wep_auth_manual_5g" id="wepAuthManual5g">
+                                    <option value="1">$$sec_share</option>
+                                    <option value="2" selected>$$sec_auto</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepEncManual5g">$$sec_enc:</label>
+                                <select id="wepEncManual5g" name="wep_enc_manual_5g" class="encrStrSel" onChange="$.selectWepEncrStr5g(this.id);">
+                                    <option value="5" selected>$$sec_64</option>
+                                    <option value="13">$$sec_128</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="wepKeyNoManual5g">$$sec_key:</label>
+                                <select name="wep_key_no_manual_5g" id="wepKeyNoManual5g">
+                                    <option value="1" selected>$$sec_key1</option>
+                                    <option value="2">$$sec_key2</option>
+                                    <option value="3">$$sec_key3</option>
+                                    <option value="4">$$sec_key4</option>
+                                </select>
+                            </li>
+                            <li class="pwdInput wep">
+                                <label for="keyManual5g">$$ca_12a_passphrase</label>
+                                <input type="password" id="keyManual5g" name="key_manual_5g" class="pwd networkPwd wepPwd" maxlength="26" autocomplete="off" />
+                            </li>
+                            <li class="pwdInput wpa">
+                                <label for="pwdMan5g">$$ca_12a_passphrase</label>
+                                <input type="password" id="pwdMan5g" name="pwd_man_5g" class="pwd networkPwd" maxlength="64" autocomplete="off" />
+                            </li>
+                            <li class="pwdInput wepwpa checkboxRow">
+                                <input id="showPwdManual5g" name="show_pwd_manual_5g" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual5g"></label>
+                                <label class="checkBoxLabel" for="showPwdManual5g">$$EXT_STR0315</label>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                </div>
+                <!-- end main -->
+            </div>
+        </div>
+        <!-- end container -->
+        <div id="fixedFooter">
+            <div class="container">
+                <footer>
+                <div class="centerButtons">
+                    <div class="processButtons">
+                        <a id="backStep" class="btn secondary" href="ca_extender_setup.htm">$$EXT_STR0247</a>
+                        <input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0248" disabled />
+                    </div>
+                </div>
+                </footer>
+            </div>
+        </div>
+        <!-- end fixed footer -->
+    </form>
+</body>
+
+</html>

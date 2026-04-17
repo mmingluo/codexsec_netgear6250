@@ -1,0 +1,209 @@
+<% http_head("stalist_Status") %>
+<body class="statusScreen twoColumns">
+	<% top_bar() %>
+	<% login_timestamp() %>
+	<img src="img/internet1.png" alt="image" class="hide" />
+	<script>
+		if(host_name == "EX6150v2")
+			document.write('<img src="img/product6150.png" alt="image" class="hide" />');
+		else if(host_name == "EX6100v2")
+			document.write('<img src="img/product6100.png" alt="image" class="hide" />');
+		else
+			document.write('<img src="img/product2.png" alt="image" class="hide" />');
+	</script>
+	<img src="img/iconSprite2x.png" alt="image" class="hide" />
+	<img src="img/currentConnect.png?timestamp=20160412" alt="image" class="hide" />
+	<img src="img/currentConnectionSmallImage.png?timestamp=20160412" alt="image" class="hide" />
+	<img src="img/content/wifiPromo.jpg" alt="image" class="hide" />
+        <img src="img/content/helpPromo.jpg" alt="image" class="hide" />
+        <img src="img/fancyFooter.png" alt="image" class="hide" />
+	<script>
+		var new_sold_board = "<% cfg_get("new_sold_board") %>";
+                var set_simple_TC = "<% cfg_get("set_simple_TC") %>";
+                var agree_collect_TC = "<% cfg_get("agree_collect_TC") %>";
+                if(tnc_request_flag =="1"){
+			if(agree_collect_TC != "1")
+                                location.href="BRS_full_conditions.html";
+                }
+		<% status_icon("5") %>
+		var connectType = "<% cfg_get("wl_conf_mode") %>";
+		var ip_status="<% cat_file("/tmp/ip_status") %>";
+		if ( typeof(diff_product) != "undefined" && typeof(host_name) != "undefined" && diff_product == 1) {
+			document.write("<img class='hide' src='img/"+host_name+"/product2.png' />");
+		}
+
+		var link_status = "<% cat_file("/tmp/link_status") %>";
+		var link_status_5g = "<% cat_file("/tmp/link_status_5g") %>";
+		var fastlane_surfing = "<% cfg_get("fastlane_surfing_type") %>";
+		var furfing_mode_type = "<% cfg_get("furfing_mode_type") %>";
+		var sta_wl_ssid = $.xss_replace("<% cfg_sed_ssid_js("sta_wl_ssid") %>");
+		var sta_wla_ssid = $.xss_replace("<% cfg_sed_ssid_js("sta_wla_ssid") %>");
+		var wl_security = "<% cfg_get("wl_sectype") %>";
+		var wla_security = "<% cfg_get("wla_sectype") %>";
+	</script>
+	<div class="container sliderWrap">
+		<% cur_menus("status") %>
+		<div id="slider">
+			<div class="main clearfix">
+				<% form_admin("statusForm", "status.htm", "notice") %>
+				<h1 class="<% status_icon("0") %> <% status_icon("7") %>">
+					<i class="dnintg-checkmark"></i>
+					<i class="dnintg-greenclock hide"></i>
+					<span class="extender success">$$EXT_STR0584</span>
+					<span class="extender poor">$$EXT_STR0597</span>
+					<span class="extender failed">$$EXT_STR0701</span>
+					<span class="accesspoint success">$$EXT_STR0292</span>
+					<span class="accesspoint failed">$$ap_failure_noip</span>
+					<span class="accesspoint failed unplug hide">$$ap_failure_noplug</span>
+					<span class="normal hide">$$on_acc_schedule</span>
+				</h1>
+				<div class="updateInfo hide">
+					<i class="dnintg-fw-refresh"></i>
+					<span>$$fw_available</span>
+				</div>
+
+				<div class="sectionWrap withBgGradient withBottomShadow clearfix">
+					<div class="parentDiv <% status_icon("0") %>">
+						<div id="cc_router" class="currentConnections connRouter"></div>
+						<div class="currentConnections longLineInStatus "></div>
+						<div id="cc_black_line" class="currentConnections black_line"></div>
+						<div id="cc_black_line" class="currentConnections black_long_line"></div>
+						<div id="cc_internet" class="currentConnections connInternet"></div>
+						<div id="cc_internet" class="currentConnections connInternet2"></div>
+						<div class="productTwo">
+							<img class="sizeTwo" src="img/product2.png" alt="device" />
+						</div>
+						<div id="cc_text_internet" class="connInternet_string">$$internet</div>
+						<div id="cc_text_internet" class="apInternet_string">$$internet</div>
+						<div id="cc_text_router" class="connRouter_string">$$router</div>
+						<div id="cc_text_extender" class="connWifiExtender_string">$$wifi_extender</div>
+						<div id="cc_text_extender" class="accessPoint_string">$$ap_mark</div>
+						<div class="loc1 <% status_icon("8")%>">
+							<div id="cc_location1" class="currentConnections location1 bestRouter_24g"></div>
+							<div id="cc_location1" class="currentConnections location1 goodRouter_24g"></div>
+							<div id="cc_location1" class="currentConnections location1 poorRouter_24g"></div>
+							<div id="cc_location1" class="currentConnections location1 noConnectedRouter_24g"></div>
+							<div id="cc_location1" class="currentConnections location1 disableRouter_24g"></div>	
+						</div>
+						<div class="loc4 <% status_icon("9")%>">
+							<div id="cc_location4" class="currentConnections location4 bestRouter_5g"></div>
+							<div id="cc_location4" class="currentConnections location4 bestRouter_dark"></div>
+							<div id="cc_location4" class="currentConnections location4 goodRouter_5g"></div>
+							<div id="cc_location4" class="currentConnections location4 goodRouter_dark"></div>
+							<div id="cc_location4" class="currentConnections location4 poorRouter_5g"></div>
+							<div id="cc_location4" class="currentConnections location4 poorRouter_dark"></div>
+							<div id="cc_location4" class="currentConnections location4 noConnectedRouter_5g"></div>
+							<div id="cc_location4" class="currentConnections location4 disableRouter_5g"></div>
+						</div>
+						<div class="loc2 <% status_icon("10")%>">
+							<div id="cc_location2" class="currentConnections location2 bestClient_24g"></div>
+							<div id="cc_location2" class="currentConnections location2 noConnectedClient_24g"></div>
+							<div id="cc_location2" class="currentConnections location2 disableClient_24g"></div>
+						</div>
+						<div class="loc3 <% status_icon("11")%>">
+							<div id="cc_location3" class="currentConnections location3 bestClient_5g"></div>
+							<div id="cc_location3" class="currentConnections location3 bestClient_dark"></div>
+							<div id="cc_location3" class="currentConnections location3 noConnectedClient_5g"></div>
+							<div id="cc_location3" class="currentConnections location3 disableClient_5g"></div>
+						</div>
+					</div>
+					<div class="buttonWrap clearfix">
+						<div class="centerButtons">
+							<div class="processButtons">
+								<a class="btn primary" href="ca_welcome.htm" id="smartSetupBt">$$EXT_STR0258</a>
+							</div>
+						</div>
+					</div>
+				</div>	 
+
+				<div class="sectionWrap tabletOnly withBottomShadow clearfix">
+					<ul class="version clearfix">
+						<li>$$router_status_hwversion: <strong><% cat_file("/hardware_version") %></strong></li>
+						<li>$$info_mark_ver: <strong><% cat_file("/firmware_version") %></strong></li>
+					</ul>
+				<div class="networkWrap">
+					<div class="column extender first existing">
+						<h2>$$EXT_STR0586</h2>
+						<ul class='networkStatus'>
+							<li>$$info_signal_strength: <i class="signalStrength <% status_icon("3") %>"></i><strong><% get_txrate() %>Mbps</strong></li>
+							<li class="status_ssid">$$wlan_mark_ssid <strong><script>document.write('<% cfg_sed_ssid_js("sta_wl_ssid") %>');</script></strong></li>
+							<li>$$wlan_mark_chan <strong><% cfg_get("wl_hidden_channel") %></strong></li>
+							<li>$$constatus_head: <strong><% conn_status("/tmp/link_status") %></strong></li>
+						</ul>
+							<script>
+								if (link_status == 0 && link_status_5g == 1)
+									document.write('<li>&nbsp</li>');
+							</script>
+					</div>
+
+					<div class="column extender second existing">
+						<h2>$$EXT_STR0587</h2>
+						<ul class='networkStatus'>
+							<li>$$info_signal_strength: <i class="signalStrength <% status_icon("6") %>"></i><strong><% get_txrate_5g() %>Mbps</strong></li>
+							<li class="status_ssid">$$wlan_mark_ssid <strong><script>document.write('<% cfg_sed_ssid_js("sta_wla_ssid") %>');</script></strong></li>
+							<li>$$wlan_mark_chan <strong><% cfg_get("wla_hidden_channel") %></strong></li>
+							<li>$$constatus_head: <strong><% conn_status("/tmp/link_status_5g") %></strong></li>
+							<script>
+								if (link_status_5g == 0 && link_status == 1)
+									document.write('<li>&nbsp</li>');
+							</script>
+						</ul>
+					</div>
+				</div>
+
+				<div class="networkWrap">
+					<div class="column apmode first">
+						<h2>$$EXT_STR0586</h2>
+						<ul class='networkStatus'>
+							<li>$$conn_type: <strong>$$ethernet</strong></li>
+							<li>$$connect_status_mark: <strong><% conn_status("/tmp/ip_status") %></strong></li>
+						</ul>
+					</div>
+
+					<div class="column apmode second">
+						<h2>$$EXT_STR0587</h2>
+						<ul class='networkStatus'>
+							<li>$$conn_type: <strong>$$ethernet</strong></li>
+							<li>$$connect_status_mark: <strong><% conn_status("/tmp/ip_status") %></strong></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="networkWrap">
+					<div class="column first wifi">
+						<h2><a id="wifi_24g" href="wifiSettings.htm"></a></h2>
+						<ul class='networkStatus'>
+							<li class="status_ssid">$$wlan_mark_ssid <strong><script>document.write("<% cfg_sed_ssid_js("wl_ssid") %>".replace(/ /g, '&nbsp;'));</script></strong></li>
+							<li>$$wlan_mark_chan <strong><% wl_channel("wl_") %></strong></li>
+							<li>$$wlan_mark_reg <strong><% wl_country() %></strong></li>
+							<li>$$wlan_mark_mode <strong><% wl_mode("wl_") %></strong></li>
+							<li>$$wlan_ap: <strong><% on_status("endis_wl_radio") %></strong></li>
+							<li>$$router_status_broadcast:  <strong><% on_status("endis_ssid_broadcast") %></strong></li>
+							<li>WPS: <strong><% wl_wps() %></strong></li>
+							<li>$$ca_15_sec: <strong id="sec_24g"></strong></li>
+						</ul>
+					</div>
+
+					<div class="column second wifi">
+						<h2><a id="wifi_5g" href="wifiSettings.htm"></a></h2>
+						<ul class='networkStatus'>
+							<li class="status_ssid">$$wlan_mark_ssid <strong><script>document.write("<% cfg_sed_ssid_js("wla_ssid") %>".replace(/ /g, '&nbsp;'));</script></strong></li>
+							<li>$$wlan_mark_chan <strong><% wl_channel("wla_") %></strong></li>
+							<li>$$wlan_mark_reg <strong><% wl_country() %></strong></li>
+							<li>$$wlan_mark_mode <strong><% wl_mode("wla_") %></strong></li>
+							<li>$$wlan_ap: <strong><% on_status("endis_wla_radio") %></strong></li>
+							<li>$$router_status_broadcast:  <strong><% on_status("wla_endis_ssid_broadcast") %></strong></li>
+							<li>WPS: <strong><% wla_wps() %></strong></li>
+							<li>$$ca_15_sec: <strong id="sec_5g"></strong></li>
+						</ul>
+					</div>
+				</div>
+				</div>
+			</form>
+		</div> <!-- end main -->
+	</div>
+	<% page_footer() %>    
+</div> <!-- end container -->
+
+</body>
+</html>

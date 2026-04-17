@@ -1,0 +1,5 @@
+board_module_name="EX7300v2series"
+board_band_info="dual-band"
+board_dbdc_mode="extap"
+board_guest_network_support="no"
+board_usb_support="no"

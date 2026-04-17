@@ -1,0 +1,6 @@
+/bin/config default
+sleep 1
+/bin/config set firmware_for_beta=1
+/bin/config commit
+sleep 1
+/sbin/reboot

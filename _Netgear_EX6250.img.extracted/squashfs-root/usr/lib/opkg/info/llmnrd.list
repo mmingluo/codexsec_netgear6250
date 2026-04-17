@@ -1,0 +1,3 @@
+/etc/init.d/llmnrd.init
+/usr/sbin/llmnrd
+/usr/sbin/llmnr-query

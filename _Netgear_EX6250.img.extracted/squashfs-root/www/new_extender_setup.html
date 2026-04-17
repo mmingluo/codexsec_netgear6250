@@ -1,0 +1,160 @@
+﻿<% http_head("new_ext_setup","js/jquery.base64.js","js/jquery.dropkick-1.0.0.js","js/login.js","css/select.css") %>
+<body class="login">
+<% top_bar_no_lang() %>
+<script>
+	if( navigator.platform == "iPhone"){
+		$(document).ready(function() {
+			$(".securityQuestion.placeholder").hide();
+			$("select.securityQuestion").removeClass("securityQuestion");
+			$("select").dropkick();
+			$(".dk_label").html('<div style="color:#B9B2BA;font-weight:100">$$select_a_question</div>');
+			$(".dk_container").addClass("activeElement");
+		});
+	}
+</script>
+<% form_register("newExtendSetupForm", "ca_country.htm", "register") %>    
+      <div id="content">    
+        <div class="container">
+			<div class="main">
+              <table class="formTable">
+		<tr>
+					<td><label id="extend_setup_title">$$EXT_STR0918</label></td>
+		</tr>
+                <tr>
+					<td>
+						<input type="email" class="email" id="newUserName" name="new_username" placeholder="$$user_name" maxlength="320" autocomplete="off" value="$$user_name" style="color: #AAAAAA;" />
+					</td>
+            	</tr>
+            	<tr>
+					<td>
+						<input type="password" class="password" id="newPwd" name="new_pwd" placeholder="$$passwd" autocomplete="off" maxlength="32" />
+					</td>
+					<td>
+						<a class="infoIcon passwd"></a>
+					</td>
+				</tr>
+				<tr id="passwd_hint" style="display:none;">
+					<td nowrap class="top0">
+					<div id="passwd_hint_content" style="max-width:500px;">
+					<ul style="padding-left: 0px;">
+						<li>
+                                                        <span style="white-space:normal;">$$passwd_condition</span>
+                                                </li>
+                                                <li>
+                                                        <ul style="padding-left:35px;">
+                                                                <li>
+                                                                        <img id="pwd_len" src="">
+                                                                        <span>$$password_reset_conditions5_1</span>
+                                                                </li>
+                                                                <li>
+                                                                        <img id="pwd_identical" src="">
+                                                                        <span>$$password_reset_conditions6</span>
+                                                                </li>
+                                                       </ul>
+                                                 </li>
+                                                 <li>
+                                                       <img id="pwd_complex" src="">
+                                                       <span style="white-space: normal;">$$password_reset_tip3</span>
+                                                 </li>
+                                                 <li>
+                                                       <ul style="padding-left:35px;">
+                                                                <li>
+                                                                       <img id="pwd_complex1" src="">
+                                                                       <span>$$password_reset_conditions1</span>
+                                                                </li>
+                                                                <li>
+                                                                       <img id="pwd_complex2" src="">
+                                                                       <span>$$password_reset_conditions2</span>
+                                                                </li>
+                                                                <li>
+                                                                       <img id="pwd_complex3" src="">
+                                                                       <span>$$password_reset_conditions3</span>
+                                                                </li>
+                                                                <li>
+                                                                       <img id="pwd_complex4" src="">
+                                                                       <span>$$password_reset_conditions4</span>
+                                                                </li>
+                                                       </ul>
+                                                </li>
+					</ul>
+					</div>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="password" class="password" id="newPwdVerify" name="verify_pwd" placeholder="$$re_passwd" autocomplete="off" maxlength="32" disabled="disabled" />
+					</td>
+				</tr>
+				<tr>
+					<td class="securityQuestionForm">
+						<div id="securityQuestion1" class="securityQuestion placeholder">$$select_a_question<span class="downArrow"></span></div>
+						<select class="securityQuestion" value="0" name="question1" id="que1">
+							<option value="1">$$quest1_1</option>
+							<option value="2">$$quest1_2</option>
+							<option value="3">$$quest1_3</option>
+							<option value="4">$$quest1_4</option>
+							<option value="5">$$quest1_5</option>
+							<option value="6">$$quest1_6</option>
+							<option value="7">$$quest1_7</option>
+							<option value="8">$$quest1_8</option>
+							<option value="9">$$quest1_9</option>
+						</select>
+					</td>
+					<td>
+						<a class="infoIcon question"></a>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="text" class="answer" name="answer1" id="ans1" placeholder="$$answer" maxlength="64" autocomplete="off" onFocus="this.select();" />
+					</td>
+            			</tr>
+				<tr>
+					<td class="securityQuestionForm">
+						<div id="securityQuestion2" class="securityQuestion placeholder">$$select_a_question<span class="downArrow"></span></div>
+						<select class="securityQuestion" value="0" name="question2" id="que2">
+							<option value="1">$$quest2_1</option>
+							<option value="2">$$quest2_2</option>
+							<option value="3">$$quest2_3</option>
+							<option value="4">$$quest2_4</option>
+							<option value="5">$$quest2_5</option>
+							<option value="6">$$quest2_6</option>
+							<option value="7">$$quest2_7</option>
+							<option value="8">$$quest2_8</option>
+						</select>
+					</td>
+					<td>
+						<a class="infoIcon question"></a>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<input type="text" class="answer" name="answer2" id="ans2" placeholder="$$answer" maxlength="64" autocomplete="off" onFocus="this.select();" />
+					</td>
+            			</tr>
+	              </table>
+            </div>
+          
+        
+        
+        </div>
+        <!-- end main -->
+      </div>
+      <!-- end container -->
+      <div id="fixedFooter">
+        <div class="container">
+          <footer>
+            <div class="centerButtons">
+              <div class="processButtons">
+              <a class="btn secondary" href="login.html" id="backStep">$$EXT_STR0247</a>
+              <input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0248" disabled>
+            </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+      <!-- end fixed footer -->
+    </form>
+  </body>
+  
+  </html>

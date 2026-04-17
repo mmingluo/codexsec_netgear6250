@@ -1,0 +1,88 @@
+<% http_head("EXT_STR0260", "js/wps.js") %>
+<body class="wps postSetup twoColumns">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+var ts = "<% cfg_get("wps") %>";
+var WPSenable = "<% wps_menu() %>";
+var wps_endis_configured = "<% cfg_get("wps_status") %>";
+</script>
+<div class="container sliderWrap">
+<% cur_menus("clientWps") %>    
+<div id="slider">
+	<div class="main clearfix">
+	<% form_admin("clientWpsForm", "wps.htm", "wps") %>
+	<% save_timestamp("wps", "wps_pin") %>
+	<input type="hidden" name="hidden_PIN" id="hidden_PIN" value="" />
+	<h1>$$EXT_STR0260</h1>
+
+	<p>$$wps_note<span class="largeScreenOnly"><a id="learnMore" href="clientWpsNote.htm" class="modal">$$EXT_STR0299</a></span></p>
+	<ul class="formElements wpsChoice">
+		<li class="elementsInline">
+			<label><input type="radio" name="wps_type" id="pbc" value="0" onClick="$.wpsPinShow();" checked />$$wps_push_button</label>
+			<label><input type="radio" name="wps_type" id="pin" value="1" onClick="$.wpsPinShow();" />$$wps_pin</label>
+		</li>
+	</ul>
+	<hr />
+	<div class="simpleChoice" id="wps_note">
+		<p>$$wps_push_note</p>
+		<input type="button" class="btn wide primary" name="wps_bt" id="wpsBt" value="WPS" />
+	</div>
+	<div class="pinChoice" id="pin_note" style="display:none;">
+		<p>$$wps_pin_note</p>
+		<input type="text" name="pin_num" id="pinNum" size="9" maxlength="9" value="" align="left" onFocus="this.select();" onKeyPress="return $.getkey('wps_pin', event)" />
+		
+		<div class="formButtons bottom">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons singleButton">
+					<div>
+						<input type="button" class="btn primary" name="next" id="nextStep" value="$$EXT_STR0248" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	</form>
+	</div> <!-- end main -->
+ <% page_footer() %>
+</div>
+</div> <!-- end container -->
+
+     <% form_admin("clientCancelWpsForm", "wps.htm", "stop_wps_status") %>
+     <% save_timestamp("wps", "stop_wps_status") %>
+     <input type="hidden" name="pinRetry" id="pinRetry" value="" />
+      <div id="content" class="hide">    
+        <div class="container">
+     
+	<p class="instruction process process_wps">$$wps_process</p>
+	<p class="instruction process process_pin hide">$$wps_client_pin&nbsp;<b><span id="showPINNum"></span></b><br />$$wps_connect_status_text1</p>
+	<p class="instruction success hide">$$wps_success<br /><b><span class="wpssuccess red"></span></b></p>
+	<p class="instruction failure hide">$$wps_failed<br /><b><span class="wpsfail red"></span></b></p>
+         
+        <div class="wpsMain">
+		<label class="timeLabel process" >2:00</label>
+		<div class="wps_bg failure success hide"><img src="img/responsive-devices.png" /></div>
+        </div>
+        <!-- end main -->
+      </div>
+      </div>
+      <!-- end container -->
+      <div id="fixedFooter" class="hide">
+        <div class="container">
+          <footer>
+            <div class="centerButtons">
+              <div class="processButtons">
+              <input class="btn secondary process" name="back_bt" id="backBt" value="$$EXT_STR0247" type="button" />
+		<a id="backWpsBt" class="btn secondary failure">$$EXT_STR0247</a>
+		<a id="retryBt" class="btn primary failure">$$retry_mark</a>
+		<a id="nextBt" class="btn primary success">$$EXT_STR0248</a>
+            </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+      </form>
+      <!-- end fixed footer -->
+
+</body>
+</html>

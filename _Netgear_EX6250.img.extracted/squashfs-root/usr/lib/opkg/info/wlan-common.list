@@ -1,0 +1,13 @@
+/etc/hotplug.d/wps/00-wps
+/sbin/update-wifi
+/etc/hotplug.d/wlanlog/00-wlanlog
+/sbin/wlandebug
+/lib/wifi/dniconfig.sh
+/etc/hotplug.d/wps/01-wps-led
+/etc/wifi_config_comp.awk
+/etc/dni-wifi-config
+/sbin/wpsled
+/etc/init.d/wlan-common
+/etc/ath/wifi.conf
+/etc/search-wifi-interfaces.awk
+/sbin/wlan

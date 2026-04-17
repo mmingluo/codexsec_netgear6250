@@ -1,0 +1,13 @@
+Package: kmod-qca-wifi-unified-perf
+Version: 3.3.8+g3d82806-1
+Depends: kernel (=3.3.8-1-54820676a31532249fdcd76f4d2df7cd), libgcc, libc, wireless-tools, librt, iproute2
+Provides: kmod-qca-wifi
+Source: package/qca-wifi
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 2411241
+Description:  QCA Wireless LAN Driver

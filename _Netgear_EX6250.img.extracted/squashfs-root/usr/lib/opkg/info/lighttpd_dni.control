@@ -1,0 +1,13 @@
+Package: lighttpd_dni
+Version: 1.4.55-1
+Depends: libc, libopenssl, libpcre, libpthread
+Provides: 
+Source: package/lighttpd_dni
+Section: net
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: W. Michael Petullo <mike@flyn.org>
+Architecture: ar71xx
+Installed-Size: 183773
+Description:  A flexible and lightweight web server

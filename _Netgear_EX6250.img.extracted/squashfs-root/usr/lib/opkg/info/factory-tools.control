@@ -1,0 +1,13 @@
+Package: factory-tools
+Version: 1
+Depends: libc, datalib
+Provides: 
+Source: package/factory-tools
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 12328
+Description:  This package contains some utility useful for DNI factory to test the product

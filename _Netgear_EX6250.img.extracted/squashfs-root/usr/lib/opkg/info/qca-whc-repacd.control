@@ -1,0 +1,14 @@
+Package: qca-whc-repacd
+Version: g3d82806-1
+Depends: libc, qca-whc-init, qca-ieee1905-init, qca-wsplcd, openssl-util
+Provides: 
+Source: qca/feeds/whc/qca-whc-repacd
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros, Inc.
+Architecture: ar71xx
+Installed-Size: 58514
+Description:  This package installs the Whole Home Coverage Range Extender Placement and
+ Auto-configuration scripts

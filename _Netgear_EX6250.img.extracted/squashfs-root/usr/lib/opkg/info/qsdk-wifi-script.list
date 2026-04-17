@@ -1,0 +1,8 @@
+/lib/wifi/wireless_event
+/lib/wifi/wpa_supplicant.sh
+/usr/lib/stainfo.awk
+/lib/wifi/hostapd.sh
+/usr/lib/stainfo_11ad.awk
+/lib/wifi/wps-supplicant-update-uci
+/lib/wifi/wps-hostapd-update-uci
+/lib/wifi/qcawifi.sh

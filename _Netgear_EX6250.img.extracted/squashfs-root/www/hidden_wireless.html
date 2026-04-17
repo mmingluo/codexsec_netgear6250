@@ -1,0 +1,185 @@
+<% http_header("", "css/hid.css", "js/jquery.min.js", "js/lang.js", "js/init.js") %>
+<% nohelp_header("hidden_wireless.html", "hidden_wlan") %>
+<% login_timestamp() %>
+<table width=100% border=0 cellpadding=0 cellspacing=3>
+<tr><td colSpan=2><h1></h1></td></tr>
+<script>
+var wlan_get_ssid = $.xss_replace("<% cfg_sed_ssid_js("wl_ssid") %>");
+var mode = "<% cfg_get("wl_simple_mode") %>";
+var channel = "<% cfg_get("wl_hidden_channel") %>";
+var enable_ap = "<% cfg_get("wl_conf_mode") %>";
+var wlan_get_country = "<% cfg_get("wl_country") %>";
+var REG_SSID = /[\x20-\x7f]{1,32}/;
+</script>
+<input type="hidden" name="hidden_enable_ap">
+<input type="hidden" name="hidden_ssid">
+<input type="hidden" name="wifiChannel">
+<input type="hidden" name="clientMode">
+
+<table width=100% border=0 cellpadding=0 cellspacing=2>
+<tr>$$hd<input type="checkbox" name="enable_ap" id="enable_ap" value="2">Enable AP Client</td></tr>
+<tr>
+<td nowrap width=35%>$$wlan_mark_ssid</td>
+$$hd<input type="text" id="ESSID" name="ssid" value="" size="20" maxlength="32"></td>
+</tr>
+
+<tr>
+<td nowrap width=35%>$$wlan_mark_chan</td>
+$$hd
+<select name="w_channel" size="1">
+	<script>
+	if(wlan_get_country == 3 || wlan_get_country == 8 || wlan_get_country == 10)
+		document.write('<option value="1" selected>01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option>');
+	else
+		document.write('<option value="1" selected>01</option><option value="2">02</option><option value="3">03</option><option value="4">04</option><option value="5">05</option><option value="6">06</option><option value="7">07</option><option value="8">08</option><option value="9">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option>');
+	</script>
+	</select></td>
+	</tr>
+	<tr>
+	<td nowrap width=35%>$$wlan_mark_mode</td>
+	$$hd
+	<select name="opmode" size="1">
+		<option value="1">$$wlan_mode_54</option>
+		<option value="2">$$wlan_mode_145</option>
+		<option value="3">$$wlan_mode_300</option>
+	</select>
+	</td>
+	</tr>
+	<tr>
+	$$hd2_center
+	<input type='submit' class="apply_bt" value="$$apply_mark" onclick="click_apply()">
+	</td></tr>
+</table>
+</form>
+<script>
+
+function loadvalue()
+{
+	var form=document.forms[0];
+
+	if( enable_ap == 2 )
+		form.enable_ap.checked = true;
+	else
+		form.enable_ap.checked = false;
+
+	form.ssid.value = wlan_get_ssid.replace(/&nbsp;/g, " ");
+	var chan=parseInt(channel,10)-1;
+	if(wlan_get_country == 3 || wlan_get_country == 8 || wlan_get_country == 10)
+	{
+		if(chan > 11)
+			chan = 11;
+	}
+	form.w_channel.value = chan;
+	if(form.w_channel.selectedIndex == -1)
+		form.w_channel.selectedIndex = 0;
+	else
+		form.w_channel.selectedIndex = chan;
+
+	if( mode == '3' || mode == '5' || mode == '6')
+		form.opmode.options[2].selected = true;
+	else if(mode == '2')
+		form.opmode.options[1].selected = true;
+	else
+		form.opmode.options[0].selected = true;
+}
+function click_apply()
+{
+	var form = document.forms[0];
+	if(form.enable_ap.checked == true)
+		form.hidden_enable_ap.value="2";
+	else
+		form.hidden_enable_ap.value="0";
+	var wla1_ssid = document.getElementById("ESSID").value.replace(/\\/g,"\\\\\\\\").replace(/`/g,"\\\\\\`").replace(/"/g,"\\\"");
+	if(wla1_ssid == "")
+	{
+		alert("$$ssid_null");
+		return false;
+	}
+	if ( !REG_SSID.test(wla1_ssid) )
+	{
+		alert(wla1_ssid + "$$ssid_not_allowed");
+		return false;
+	}
+	form.hidden_ssid.value = wla1_ssid;
+
+	var channel=form.w_channel.selectedIndex+1;
+	form.wifiChannel.value = channel;
+
+	if(form.opmode[0].selected == true)
+		form.clientMode.value = 1;
+	else if(form.opmode[1].selected == true)
+		form.clientMode.value = 2;
+	else if(form.opmode[2].selected == true)
+		form.clientMode.value = 3;
+	else
+		form.clientMode.value = 1;
+	if ( session_id != "" )
+		form.action = form.action;
+	return true;
+}
+function getObj(name)
+{
+	if (document.getElementById)
+	{
+		return document.getElementById(name).style;
+	}
+	else if (document.all)
+	{
+		return document.all[name].style;
+	}
+	else if (document.layers)
+	{
+		return document.layers[name];
+	}
+}
+function setChannel(flag,flag2)
+{
+	var cf = document.forms[0];
+	if(flag == 3)
+	{
+		var StartChannel = new Array(2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2,2);
+	}
+	else
+		var StartChannel = new Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,1);
+	var index = getObj("coun_id").selectedIndex;
+	if(flag == 3)
+	{
+		var chIndex = getObj("chan_id").selectedIndex - 1;
+	}
+	else
+		var chIndex = getObj("chan_id").selectedIndex;
+	var currentMode = getObj("mode_id").selectedIndex;
+	var endChannel;
+
+	endChannel = FinishChannel[index];
+
+	if (FinishChannel[index]==14 && getObj("mode_id").selectedIndex!=0)
+		getObj("chan_id").options.length = endChannel - StartChannel[index];
+	else
+		getObj("chan_id").options.length = endChannel - StartChannel[index] + 2;
+
+	if(flag == 3)
+	{
+		getObj("chan_id").options[0].text = "01";
+	}
+	else
+	{
+		getObj("chan_id").options[0].text = "Auto";
+	}
+	getObj("chan_id").options[0].value = 0;
+
+	for (var i = StartChannel[index]; i <= endChannel; i++) {
+		if (i==14 && getObj("mode_id").selectedIndex!=0)
+			continue;
+		getObj("chan_id").options[i - StartChannel[index] + 1].value = i;
+		getObj("chan_id").options[i - StartChannel[index] + 1].text = (i < 10)? "0" + i : i;
+	}
+	if (flag2==1)
+		getObj("chan_id").selectedIndex = (((chIndex > -1) && (chIndex < getObj("chan_id").options.length)) ? chIndex : 0) +1 ;
+	else
+		getObj("chan_id").selectedIndex = (((chIndex > -1) && (chIndex < getObj("chan_id").options.length)) ? chIndex : 0);
+
+}
+</script>
+</body>
+</html>

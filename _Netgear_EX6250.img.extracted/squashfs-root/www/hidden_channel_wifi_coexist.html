@@ -1,0 +1,55 @@
+<% http_header("", "css/hid.css", "js/jquery.min.js", "js/lang.js", "js/init.js") %>
+<% nohelp_header("hidden_channel_wifi_coexist.html", "wifi_channel_coexist") %>
+<% login_timestamp() %>
+<script>
+var wl_disablecoext="<% cfg_get("wl_disablecoext") %>";
+var wl_wifi_restart_tag="<% cfg_get("wl_wifi_restart_tag") %>";
+function loadvalue()
+{
+        var form=document.forms[0];
+        if(wl_disablecoext == 0)
+                form.wifi_coexist[0].checked = true;
+        else
+                form.wifi_coexist[1].checked = true;
+        if(wl_wifi_restart_tag == 1)
+                form.wifi_rest.checked = true;
+        else
+                form.wifi_rest.checked = false;
+}
+function click_apply()
+{
+        var form=document.forms[0];
+        if(form.wifi_coexist[0].checked == true)
+                form.hidd_coexist_flag.value=0;
+        else
+                form.hidd_coexist_flag.value=1;
+        if(form.wifi_rest.checked == true)
+                form.hidd_wifi_restart_flag.value=1;
+        else
+                form.hidd_wifi_restart_flag.value=0;
+
+	if ( session_id != "" )
+		form.action = form.action;
+        form.submit();
+}
+</script>
+<input type="hidden" name="hidd_coexist_flag">
+<input type="hidden" name="hidd_wifi_restart_flag">
+<table>
+<tr><td>$$wifi_coexist_function</td></tr>
+<tr>
+<td><input type=radio name="wifi_coexist" value="0">$$r_enable</td>
+</tr>
+<tr>
+<td><input type=radio name="wifi_coexist" value="1">$$r_disable</td>
+</tr>
+<tr>
+<td><input type=checkbox name="wifi_rest">$$wifi_restart</td>
+</tr>
+<tr>
+<td><input type='button' name="Apply" class="apply_bt" value="$$apply_mark" onClick='click_apply()'></td>
+</tr>
+</table>
+</form>
+</body>
+</html>

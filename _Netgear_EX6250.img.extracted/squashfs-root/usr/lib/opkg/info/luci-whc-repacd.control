@@ -1,0 +1,13 @@
+Package: luci-whc-repacd
+Version: 1
+Depends: libc, luci-whc
+Provides: 
+Source: qca/feeds/whc/qca-whc-luci
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 2337
+Description:  Luci WebUI for Whole Home Coverage RE Placement and Auto-Configuration Daemon

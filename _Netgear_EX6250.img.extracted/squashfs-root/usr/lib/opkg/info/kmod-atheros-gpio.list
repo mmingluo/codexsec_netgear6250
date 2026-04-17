@@ -1,0 +1,3 @@
+/lib/modules/3.3.8/atherosgpio.ko
+/etc/init.d/init-gpio
+/lib/modules/3.3.8/atherosgpio-GPIO20.ko

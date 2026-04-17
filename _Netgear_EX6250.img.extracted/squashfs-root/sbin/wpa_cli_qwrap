@@ -1,0 +1,30 @@
+#!/bin/sh
+run_file=/tmp/wpa_cli_qwrap.pid
+[ -f $run_file ]&&{
+    ps|grep wpa_cli_qwrap|grep `cat $run_file`|grep -v grep && kill `cat $run_file`
+}
+echo $$ >$run_file
+
+#On qwrap, during wps PBC time, wpa_cli will disapear and can't find reason.
+#Use this script to monitor and restart wpa_cli wps-supplicant-update-uci.
+
+while [ 1 ]
+do
+	if ! [ "`ps|grep wpa_cli|grep ath01|grep -v grep`" ]
+	then
+		wpa_cli -p /var/run/wpa_supplicant-ath01 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath01.pid -B
+	fi
+	sleep 1
+
+	if ! [ "`ps|grep wpa_cli|grep ath11|grep -v grep`"  ]
+	then
+		wpa_cli -p /var/run/wpa_supplicant-ath11 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath11.pid -B
+	fi
+	sleep 1
+	
+	if ! [ "`ps|grep wpa_cli|grep ath21|grep -v grep`"  ]
+	then
+		wpa_cli -p /var/run/wpa_supplicant-ath21 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath21.pid -B
+	fi
+	sleep 1
+done

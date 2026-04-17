@@ -1,0 +1,13 @@
+Package: qca-whc-lbd
+Version: g3d82806-1
+Depends: libc, qca-whc-init, libhyficommon, libpthread, jansson, libwifisoncfg, qca-wifison-ext-lib
+Provides: 
+Source: qca/feeds/whc/qca-whc-lbd
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 143418
+Description:  This package installs the Whole Home Coverage Load Balancing daemon

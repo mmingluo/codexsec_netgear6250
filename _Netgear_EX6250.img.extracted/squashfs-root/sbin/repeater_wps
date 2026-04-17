@@ -1,0 +1,79 @@
+#!/bin/sh
+
+CONFIG=/bin/config
+
+# add lock for extender-monitor. should not update DUT VIE during wps running
+#{ /bin/config set wps_running=1; sleep 120; /bin/config set wps_running=0; } &
+/bin/config set wps_running=1
+
+wpa_cli -i ath01 -p /var/run/wpa_supplicant-ath01 wps_cancel
+wpa_cli -i ath11 -p /var/run/wpa_supplicant-ath11 wps_cancel
+killall wpa_cli
+
+eval "/bin/config set old_mdns_joined=$(/bin/config get mdns_joined)"
+eval "/bin/config set old_support_seamless_roaming=$(/bin/config get support_seamless_roaming)"
+/bin/config set mdns_joined=1
+/bin/config set support_seamless_roaming=0 # always support soap sync during wps
+/usr/sbin/updateservice -u &
+
+[ $DEBUG -eq 1 ] && echo "=====set mdns_joined to 1 =====" > /dev/console
+[ $DEBUG -eq 1 ] && echo "=====set old_mdns_joined to $(/bin/config get old_mdns_joined) =====" > /dev/console
+[ $DEBUG -eq 1 ] && echo "=====set old_support_seamless_roaming to $(/bin/config get support_seamless_roaming) =====" > /dev/console
+[ $DEBUG -eq 1 ] && echo "WPS BUTTON PUSHED" > /dev/console
+
+
+link_status_2g=`/bin/cat /tmp/link_status`
+link_status_5g=`/bin/cat /tmp/link_status_5g`
+if [ x"$link_status_2g" != x"1" -a x"$link_status_5g" = x"1" ]; then
+    echo "start" > /tmp/wps_process_state
+    if [ -d /var/run/wpa_supplicant-ath01 ]; then
+        [ -r /var/run/wps-hotplug-ath01.pid ] || {
+            wpa_cli -p /var/run/wpa_supplicant-ath01 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath01.pid -B
+        }
+        wpa_cli -i ath01 -p /var/run/wpa_supplicant-ath01 wps_pbc
+        sleep 20
+    fi
+
+    if [ -f /tmp/client_wps_pbc ]; then
+        if [ -d /var/run/wpa_supplicant-ath11 ]; then
+            [ -r /var/run/wps-hotplug-ath11.pid ] || {
+                wpa_cli -p /var/run/wpa_supplicant-ath11 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath11.pid -B
+            }
+            wpa_cli -i ath11 -p /var/run/wpa_supplicant-ath11 wps_pbc
+        fi
+    fi
+    sleep 30
+    if [ -f /tmp/client_wps_pbc ]; then
+        wlan wps --pbc_start
+    fi
+else
+    echo "start" > /tmp/wps_process_state
+    if [ -d /var/run/wpa_supplicant-ath11 ]; then
+        [ -r /var/run/wps-hotplug-ath11.pid ] || {
+            wpa_cli -p /var/run/wpa_supplicant-ath11 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath11.pid -B
+        }
+        wpa_cli -i ath11 -p /var/run/wpa_supplicant-ath11 wps_pbc
+		if [ "$(/bin/config get wl_conf_mode)" = "0" ];then
+			# NETGEAR (EX7300-54) [Ethernet Backhaul]It take 3 times on average to clone R7800 5G SSID
+			# wps process will be delayed about 20s if we run wps_pbc in the beginning of wpa_supplicant running, it makes 5G wps fail sometimes
+			# temp solution:  wait more time to make 5G wps success on ap mode.
+			sleep 40
+		else
+			sleep 20
+		fi
+    fi
+
+    if [ -f /tmp/client_wps_pbc ]; then
+        if [ -d /var/run/wpa_supplicant-ath01 ]; then
+            [ -r /var/run/wps-hotplug-ath01.pid ] || {
+                wpa_cli -p /var/run/wpa_supplicant-ath01 -a /lib/wifi/wps-supplicant-update-uci -P /var/run/wps-hotplug-ath01.pid -B
+            }
+            wpa_cli -i ath01 -p /var/run/wpa_supplicant-ath01 wps_pbc
+        fi
+    fi
+    sleep 30
+    if [ -f /tmp/client_wps_pbc ]; then
+        wlan wps --pbc_start
+    fi
+fi
+

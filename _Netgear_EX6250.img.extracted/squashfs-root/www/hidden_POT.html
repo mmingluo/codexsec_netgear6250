@@ -1,0 +1,16 @@
+<% http_header("", "css/hid.css", "js/jquery.min.js", "js/lang.js", "js/init.js") %>
+
+<body bgcolor=#FFFFFF>
+<% login_timestamp() %>
+<table>
+<tr>
+	<td nowrap><b>POT : </b></td>
+	<td nowrap> &nbsp;<% cat_file("/tmp/pot_value") %> &nbsp;min</td>
+</tr>
+<tr>
+      <td nowrap><B>Ever connected to Internet (Y/N): </B></td>
+      <td nowrap> &nbsp;<% cat_file("/tmp/POT_netconn") %> &nbsp;</td>
+</tr>
+</table>
+</body>
+</html>

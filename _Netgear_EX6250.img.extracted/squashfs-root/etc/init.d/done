@@ -1,0 +1,150 @@
+#!/bin/sh /etc/rc.common
+# Copyright (C) 2006 OpenWrt.org
+
+START=95
+security_enhancement(){
+	local check_security_flag="0"
+	local passwd_backup=$(/bin/config get http_passwd_backup)
+	local answer1_backup=$(/bin/config get PWD_answer1_backup)
+	local answer2_backup=$(/bin/config get PWD_answer2_backup)
+	local cookie_backup=$(/bin/config get cookie_backup)
+
+	local origin_passwd="`/bin/config get http_passwd`"
+	[ "x$origin_passwd" = "xpassword" ] && /bin/config set must_secure=1
+
+	if [ "x$(/bin/config get blank_state)" = "x1" ]; then
+		if [ "x$(/bin/config get origin_blank_state_flag)" = "x1" ]; then
+			if [ "x$origin_passwd" = "xpassword" -a "x$passwd_backup" != "x" ]; then
+				/bin/config set http_passwd="$passwd_backup"
+				/bin/config set PWD_answer1="$answer1_backup"
+				/bin/config set PWD_answer2="$answer2_backup"
+			fi
+			/bin/config set first_time_login=1
+			/bin/config set have_registered=1
+			echo $cookie_backup >/tmp/cookie
+
+			/bin/config unset http_passwd_backup
+			/bin/config unset PWD_answer1_backup
+			/bin/config unset PWD_answer2_backup
+
+			/bin/config set blank_state="0"
+			/bin/config set origin_blank_state_flag="0" 
+#			/bin/config set flag_use_passwd_digest="1" 
+			check_security_flag="1"
+		else
+			check_security_flag="1"
+		fi
+	else
+		if [ "x$(/bin/config get flag_use_passwd_digest)" != "x1" ]; then
+			check_security_flag="1"
+		fi
+	fi
+
+	local http_passwd=$(/bin/config get http_passwd)
+	local answer1=$(/bin/config get PWD_answer1)
+	local answer2=$(/bin/config get PWD_answer2)
+	if [ "x$check_security_flag" = "x1" ]; then
+		if [ "x$(/usr/sbin/hash-data -c "$http_passwd")" = "x1" ]; then
+			/bin/config set weak_password_check="1"
+		fi
+		if [ "x$http_passwd" != "x$passwd_backup" ]; then
+			/bin/config set http_passwd="$(/usr/sbin/hash-data -e "$http_passwd")"
+			/bin/config set	PWD_answer1="$(/usr/sbin/hash-data -e "$answer1")"
+			/bin/config set	PWD_answer2="$(/usr/sbin/hash-data -e "$answer1")"
+		fi
+		/bin/config set blank_state=0
+		/bin/config set flag_use_passwd_digest="1"
+	fi
+
+	/bin/config commit
+}
+boot() {
+	[ -d /tmp/root ] && {
+		echo "overlayfs mounted"
+	}
+
+	# process user commands
+	[ -f /etc/rc.local ] && {
+		sh /etc/rc.local
+	}
+
+	#extract ookla to /bin/
+	#because this ookla had been compressed by UPX, if you put this ookla into image directly, it will be strip again when install
+	#then, it will crash. 
+	tar xvf bin/ookla.tar -C bin/
+	chmod +x /bin/ookla
+
+	# set bridge_mac config 
+	br_macaddr=$(ifconfig br-lan | grep br-lan | awk '{print $NF}')
+	/bin/config set bridge_mac="$br_macaddr"
+
+
+	# set time
+	/sbin/tz-set
+
+	# enable telnet for alpha FW, should be disable later
+	/usr/sbin/utelnetd -d -i br-lan &
+
+	# fix bug 91641 lan PC can not renew ip when reset default
+	echo -n 3 > /proc/switch_phy
+	#sleep 1
+
+	security_enhancement
+	# set leds to normal state
+	#. /etc/diag.sh
+	#set_state done
+
+    if [ -f /tmp/boot_status  ]; then
+        iptables -D INPUT -t filter -p icmp --icmp-type 8 -s 0/0 -j DROP
+        iptables -D INPUT -t filter -p tcp --dport 443  -j DROP
+        iptables -D INPUT -t filter -p tcp --dport 80 -j DROP
+    fi
+	
+	# thermal
+	if [ "$(/bin/config get factory_mode)" != "1"  ]; then
+			/sbin/thermal.sh start 104 94 60 &
+	fi
+
+	# set leds to green state
+	/sbin/ledcontrol -n power -c green -s on
+
+	# only set handle_dhcp_request=1 when dhcp rebind fail
+	/bin/config set handle_dhcp_request=0
+
+	# check for some sometimes issue
+	sh /usr/sbin/dni-check &
+
+	# should also enable ntpclient when static ip
+	if [ "$(/bin/config get conf_time)" = "0" ]; then
+		killall ntpclient
+		/usr/sbin/ntpclient
+	fi
+
+	# add default gateway and dns server
+	if [ "$(/bin/config get lan_dhcp)" = "0" ]; then
+		echo add default gateway and dns server > /dev/console
+		/sbin/route del default gw 0.0.0.0 dev br-lan
+		dns_server=$(/bin/config get lan_ether_dns1)
+		gateway=$(/bin/config get lan_gateway)
+		/sbin/route add default gw $gateway dev br-lan
+		echo nameserver $dns_server > /tmp/resolv.conf
+	fi
+
+	rm -Rf /tmp/boot_status 
+
+	/usr/sbin/ssdk_sh debug phy set 0x4 0xd 0x7
+	/usr/sbin/ssdk_sh debug phy set 0x4 0xe 03c
+	/usr/sbin/ssdk_sh debug phy set 0x4 0xd 0x4007
+	/usr/sbin/ssdk_sh debug phy set 0x4 0xe 0
+	#sleep 1
+	. /lib/network/RtDebug.sh
+	start_RtDebugMode
+        /bin/config set config_timestamp=1234567890
+
+
+	#set ipaddr6 
+	/bin/config set lan_ipaddr_ipv6=[$(/sbin/ifconfig br-lan | /bin/grep inet6 | /usr/bin/awk '{print $3}' | /bin/sed 's/\(.*\)\/../\1/')]
+	echo "***********************booting finish*******************" > /dev/console
+
+	rm -Rf /tmp/boot_status 
+}

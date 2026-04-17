@@ -1,0 +1,15 @@
+Package: kmod-ebtables
+Version: 3.3.8-1
+Depends: kernel (=3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides: 
+Source: package/kernel
+Section: kernel
+Status: unknown hold not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 17242
+Description:  ebtables is a general, extensible frame/packet identification
+ framework. It provides you to do Ethernet
+ filtering/NAT/brouting on the Ethernet bridge.

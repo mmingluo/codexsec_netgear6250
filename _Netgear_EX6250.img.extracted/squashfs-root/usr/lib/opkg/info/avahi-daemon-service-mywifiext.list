@@ -1,0 +1,2 @@
+/etc/avahi/services/mywifiext.service
+/usr/sbin/mdns_result_maintain

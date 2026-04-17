@@ -1,0 +1,5 @@
+/usr/sbin/updateservice
+/usr/sbin/querier
+/usr/sbin/avahi-daemon
+/etc/init.d/avahi-daemon
+/etc/avahi/avahi-daemon.conf

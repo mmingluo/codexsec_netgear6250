@@ -1,0 +1,12 @@
+#!/bin/sh
+
+CONFIG=/bin/config
+
+if [ $($CONFIG get wl_conf_mode) -eq 2 ];then
+        if [ $(cat /tmp/link_status) -eq 1 -o $(cat /tmp/link_status_5g) -eq 1 ]; then
+				/bin/config set handle_dhcp_request=1
+                echo 1 > /sys/module/umac/parameters/handle_unicast_dhcp_request
+        fi
+fi
+
+

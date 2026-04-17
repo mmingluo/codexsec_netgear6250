@@ -1,0 +1,350 @@
+#!/bin/sh /etc/rc.common
+# Copyright (c) 2013 The Linux Foundation. All rights reserved.
+# Copyright (C) 2006-2011 OpenWrt.org
+
+START=10
+STOP=98
+
+gen_extender_board_config() {
+	while read board_info
+	do
+		local board_name=`echo $board_info | awk -F '=' '{print $1}'`
+		local board_val=`echo $board_info | awk -F '=' '{print $2}' | sed 's/"//g'`
+		/bin/config set "$board_name"="$board_val"
+	done < /etc/extender-global-conf
+	#/bin/config commit
+}
+
+system_config() {
+	local cfg="$1"
+
+	local hostname conloglevel timezone
+
+	config_get hostname "$cfg" hostname 'EX7300v2'
+	echo "$hostname" > /proc/sys/kernel/hostname
+	echo 0 > /proc/sys/kernel/sysrq
+
+	config_get conloglevel "$cfg" conloglevel
+	config_get buffersize "$cfg" buffersize
+	[ -z "$conloglevel" -a -z "$buffersize" ] || dmesg ${conloglevel:+-n $conloglevel} ${buffersize:+-s $buffersize}
+
+	config_get timezone "$cfg" timezone 'UTC'
+	echo "$timezone" > /tmp/TZ
+
+	config_get zonename "$cfg" zonename
+	[ -n "$zonename" ] && [ -f "/usr/share/zoneinfo/$zonename" ] && ln -s "/usr/share/zoneinfo/$zonename" /tmp/localtime
+
+	# apply timezone to kernel
+	date -k
+
+	if [ -x /sbin/syslogd ]; then
+		local args log_ip log_size log_port log_type log_file
+		config_get log_ip "$cfg" log_ip 
+		config_get log_size "$cfg" log_size 16
+		config_get log_port "$cfg" log_port 514
+		config_get log_type "$cfg" log_type circular
+		config_get log_file "$cfg" log_file "/var/log/messages"
+		args="${log_ip:+-L -R ${log_ip}:${log_port}} ${conloglevel:+-l $conloglevel}"
+		if [ "$log_type" = "file" ]; then
+			args="$args -s $log_size -O $log_file -S"
+		else
+			args="$args -C${log_size}"
+		fi
+		service_start /sbin/syslogd $args
+	fi
+	if [ -x /sbin/klogd ]; then
+		config_get klogconloglevel "$cfg" klogconloglevel
+		args="${klogconloglevel:+-c $klogconloglevel}"
+		service_start /sbin/klogd $args
+	fi
+}
+
+apply_uci_config() {
+	sh -c '. /lib/functions.sh; include /lib/config; uci_apply_defaults'
+}
+
+start() {
+	[ -f /proc/mounts ] || /sbin/mount_root
+	[ -f /proc/jffs2_bbc ] && echo "S" > /proc/jffs2_bbc
+	[ -f /proc/net/vlan/config ] && vconfig set_name_type DEV_PLUS_VID_NO_PAD
+
+
+
+	mkdir -p /var/run
+	mkdir -p /var/log
+	mkdir -p /var/lock
+	mkdir -p /var/state
+	mkdir -p /tmp/.uci
+	chmod 0700 /tmp/.uci
+	touch /var/log/wtmp
+	touch /var/log/lastlog
+	touch /tmp/resolv.conf.auto
+	ln -sf /tmp/resolv.conf.auto /tmp/resolv.conf
+	grep -q debugfs /proc/filesystems && mount -t debugfs debugfs /sys/kernel/debug
+	[ "$FAILSAFE" = "true" ] && touch /tmp/.failsafe
+	
+	echo 1 > /tmp/boot_status
+	ifconfig lo up
+
+	# 4X4+4X4
+	# 3X3+4X4
+	# 3X3+3X2
+    board_hw_id="$(/sbin/artmtd -r board_hw_id | cut -c 25-31)"
+    if [ "$board_hw_id" = "4X4+4X4"  ];then
+    	/bin/datalib EX7300v2
+    fi
+    if [ "$board_hw_id" = "3X3+4X4"  ];then
+    	/bin/datalib EX6400v2
+    fi
+    if [ "$board_hw_id" = "3X3+3X3"  ];then
+    	/bin/datalib EX6250
+    fi
+
+#	/bin/datalib
+	/bin/datalib EX7300
+
+	gen_extender_board_config
+
+	/sbin/printhosts
+
+	load_modules /etc/modules.d/*
+
+	# disable wifi under factory_mode
+	if [ "x$(/bin/config get factory_mode)" = "x1" ]; then
+		/bin/config set wl_hw_btn_state="off"
+		# disable wifi coext
+		/bin/config set wl_disablecoext=1
+		/bin/config set wla_disablecoext=1
+		# set channel 6
+		/bin/config set wl_hidden_channel=6
+		/bin/config set wl_channel=6
+		/bin/config set wla_hidden_channel=44
+
+	fi
+
+
+    # generate conf for EX7300/EX6400
+    /sbin/generate_board_conf.sh
+
+	# set new config on old DUT 
+	/usr/sbin/set-new-config.sh
+
+	# Follow NTGR requirement /etc/ssl/certs folder to read-only permission
+	chmod 444 /etc/ssl/certs
+
+	# indicate the system first boot for first log
+	/bin/config set syslog_up_first=0
+
+	# allow wifi modules time to settle
+	#sleep 1
+
+	if [ ! -f /etc/config/wireless ] || [ ! -s /etc/config/wireless ]; then
+		/sbin/wlan detect > /etc/config/wireless
+	fi
+
+	/sbin/sound detect > /tmp/sound.tmp
+	[ -s /tmp/sound.tmp ] && {
+		cat /tmp/sound.tmp >> /etc/config/sound
+	}
+	rm -f /tmp/sound.tmp
+
+	apply_uci_config
+	config_load system
+	config_foreach system_config system
+
+	killall -q hotplug2
+	[ -x /sbin/hotplug2 ] && /sbin/hotplug2 --override --persistent \
+			--set-rules-file /etc/hotplug2.rules \
+			--set-coldplug-cmd /sbin/udevtrigger \
+			--max-children 1 >/dev/null 2>&1 &
+
+	# create /dev/root if it doesn't exist
+	[ -e /dev/root -o -h /dev/root ] || {
+		rootdev=$(awk 'BEGIN { RS=" "; FS="="; } $1 == "root" { print $2 }' < /proc/cmdline)
+		[ -n "$rootdev" ] && ln -s "$rootdev" /dev/root
+	}
+	
+	#copy_devicetables_files
+	[ ! -e /tmp/device_tables/oui.csv ] && mkdir -p /tmp/device_tables
+	[ ! -e /tmp/device_tables/oui.csv ] && cp /etc/oui.csv /tmp/device_tables/
+	[ ! -e /tmp/device_tables/mam.csv ] && cp /etc/mam.csv /tmp/device_tables/
+	[ ! -e /tmp/device_tables/oui36.csv ] && cp /etc/oui36.csv /tmp/device_tables/
+	[ ! -e /tmp/device_tables/UA_String_Match_Table.txt ] && cp /etc/UA_String_Match_Table.txt /tmp/device_tables/
+	[ ! -e /tmp/device_tables/device_type_table.json ] && cp /etc/device_type_table.json /tmp/device_tables/
+	[ ! -e /tmp/device_tables/local_device_table ] && touch /tmp/device_tables/local_device_table
+
+	/sbin/artmtd -r mac | grep "lan mac" | awk '{print $NF}' > /tmp/bridge_mac  # for mdns use
+	#read wpspin from flash to /tmp/wpspin
+	/sbin/artmtd -r wpspin
+	#read serial number from flash to /tmp/Seria_Number
+	/sbin/artmtd -r sn
+	#read wan mac from flash to /tmp/wan_mac
+	/sbin/artmtd -r mac
+	#read language from flash to /tmp/lang_list
+	/sbin/artmtd -r language | cut -f 2 -d ':' -d ' ' > /tmp/lang_list
+	#read hw id from flash to /tmp/board_hw_id
+	/sbin/artmtd -r board_hw_id | cut -f 2 -d ':' > /tmp/hw_id
+	#read model id from flash to /tmp/board_model_id
+	/sbin/artmtd -r board_model_id | cut -f 2 -d ":" > /tmp/model_id
+	#if restore the factory default read region from flash
+	if [ "x$(/bin/config get board_region_default)" = "x1" ]; then
+		region="$(/sbin/artmtd -r region | grep REGION | awk '{print $2}')"
+
+		#when region setting on flash's board data area is RU
+		if [ "$region" = "RU" ];then
+			/bin/config set wla_country="19"
+			/bin/config set wl_country="19"
+			/bin/config set ntp_server="GMT-4"
+			/bin/config set ntpserver_select="GMT-4"
+			/bin/config set ntp_hidden_select="27"
+			/bin/config set time_zone="GMT-4"
+			/bin/config set email_ntpserver="GMT-4"
+			/bin/config set region_flag="DISABLED"
+		fi
+
+		#when region setting on flash's board data area is GR
+		if [ "$region" = "GR" -o "$region" = "WW" -o "$region" = "UK" -o "$region" = "PE" ];then
+			/bin/config set wla_country="4"
+			/bin/config set wl_country="4"
+			/bin/config set ntp_server="GMT-1"
+			/bin/config set ntpserver_select="GMT-1"
+			/bin/config set ntp_hidden_select="19"
+			/bin/config set time_zone="GMT-1"
+			/bin/config set email_ntpserver="GMT-1"
+		fi
+
+		#when region setting on flash's board data area is PR
+		if [ "$region" = "PR" ];then
+			/bin/config set wla_country="11"
+			/bin/config set wl_country="11"
+            /bin/config set wla_hidden_channel="149"
+			/bin/config set ntp_server="GMT-8"
+			/bin/config set ntpserver_select="GMT-8"
+			/bin/config set ntp_hidden_select="33"
+			/bin/config set time_zone="GMT-8"
+			/bin/config set email_ntpserver="GMT-8"
+			/bin/config set region_flag="DISABLED"
+		fi
+
+		#when region setting on flash's board data area is BZ
+		if [ "$region" = "BZ" ];then
+			/bin/config set wla_country="9"
+			/bin/config set wl_country="9"
+			/bin/config set ntp_server="GMT+3"
+			/bin/config set ntpserver_select="GMT+3"
+			/bin/config set ntp_hidden_select="14"
+			/bin/config set time_zone="GMT+3"
+			/bin/config set email_ntpserver="GMT+3"
+		fi
+
+		#when region setting on flash's board data area is IN
+		if [ "$region" = "IN" ];then
+			/bin/config set wla_country="12"
+			/bin/config set wl_country="12"
+			/bin/config set ntp_server="GMT-5:30"
+			/bin/config set ntpserver_select="GMT-5:30"
+			/bin/config set ntp_hidden_select="30"
+			/bin/config set time_zone="GMT-5:30"
+			/bin/config set email_ntpserver="GMT-5:30"
+		fi
+
+		#when region setting on flash's board data area is KO
+		if [ "$region" = "KO" ];then
+			/bin/config set wla_country="7"
+			/bin/config set wl_country="7"
+			/bin/config set ntp_server="GMT-9"
+			/bin/config set ntpserver_select="GMT-9"
+			/bin/config set ntp_hidden_select="35"
+			/bin/config set time_zone="GMT-9"
+			/bin/config set email_ntpserver="GMT-9"
+		fi
+
+		#when region setting on flash's board data area is JP
+		if [ "$region" = "JP" ];then
+			/bin/config set wla_country="6"
+			/bin/config set wl_country="6"
+			/bin/config set ntp_server="GMT-9"
+			/bin/config set ntpserver_select="GMT-9"
+			/bin/config set ntp_hidden_select="35"
+			/bin/config set time_zone="GMT-9"
+			/bin/config set email_ntpserver="GMT-9"
+			/bin/config set region_flag="DISABLED"
+		fi
+
+		#when region setting on flash's board data area is NA
+		if [ "$region" = "NA" ];then
+			/bin/config set wla_country="10"
+			/bin/config set wl_country="10"
+			/bin/config set wla_hidden_channel="153"
+			/bin/config set region_flag="DISABLED"
+			/bin/config set ntp_server="GMT+8"
+			/bin/config set ntpserver_select="GMT+8"
+			/bin/config set ntp_hidden_select="4"
+			/bin/config set time_zone="GMT+8"
+			/bin/config set email_ntpserver="GMT+8"
+		fi
+                
+		#when region setting on flash's board data area is AU
+		if [ "$region" = "AU" ];then
+			/bin/config set wla_country="2"
+			/bin/config set wl_country="2"
+			/bin/config set ntp_server="GMT-10"
+			/bin/config set ntpserver_select="GMT-10"
+			/bin/config set ntp_hidden_select="36"
+			/bin/config set time_zone="GMT-10"
+			/bin/config set email_ntpserver="GMT-10"
+		fi
+                
+		#when region setting on flash's board data area is CA	
+		if [ "$region" = "CA" -o "$region" = "CN" ];then
+			/bin/config set wla_country="3"
+			/bin/config set wl_country="3"
+			/bin/config set ntp_server="GMT+5"
+			/bin/config set ntpserver_select="GMT+5"
+			/bin/config set ntp_hidden_select="10"
+			/bin/config set time_zone="GMT+5"
+			/bin/config set email_ntpserver="GMT+5"
+			/bin/config set region_flag="DISABLED"
+		fi
+
+		/bin/config set board_region_default="0"	
+		commit_flag=1
+	fi
+	if [ "x$(/bin/config get factory_mode)" = "x1" ]; then
+		/bin/config set wla_hidden_channel=44
+
+	fi
+
+	# Wireless security pre-set
+	id_dft="$(/bin/config get default_ssphrase)"
+	if [ "$id_dft" = "1" ]; then
+		/sbin/artmtd -r ssid
+		/sbin/artmtd -r passphrase
+
+		if [ -s /tmp/ssid-setted ] && [ -s /tmp/passphrase-setted ]; then
+			id_set=$(awk '{print $1}' /tmp/ssid-setted)
+			ps_set=$(awk '{print $1}' /tmp/passphrase-setted)
+
+			/bin/config set wl_ssid="$id_set"
+			/bin/config set wla_ssid="$id_set-5G"
+			/bin/config set wl_wpa2_psk="$ps_set"
+			/bin/config set wla_wpa2_psk="$ps_set"
+			/bin/config set wl_sectype="4"
+			/bin/config set wla_sectype="4"
+			/bin/config set wps_status="5"
+			/bin/config set wla_wps_status="5"
+
+			# set SSID of guest netwroks according to Home Router GUI Redesign Specification Rev10 section 6.3
+			/bin/config set wlg1_ssid="NETGEAR-Guest"
+			/bin/config set wla1_ssid="NETGEAR-5G-Guest"
+		fi
+		/bin/config set default_ssphrase="0"	
+		commit_flag=1
+	fi
+	[ "$commit_flag" = "1" ] && /bin/config commit
+}
+
+stop() {
+	service_stop /sbin/klogd
+	service_stop /sbin/syslogd
+}

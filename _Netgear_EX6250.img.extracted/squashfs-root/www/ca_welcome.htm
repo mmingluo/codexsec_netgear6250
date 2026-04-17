@@ -1,0 +1,15 @@
+<% http_head("EXT_STR0250","js/setup.js") %>
+<body class="home setup">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<script>
+var ip_status="<% cat_file("/tmp/ip_status") %>";
+var link_status="<% cat_file("/tmp/link_status") %>";
+var conf_mode="<% cfg_get("wl_conf_mode") %>";
+var gui_region="<% cfg_get("GUI_Region") %>";
+</script>
+<% form_admin("welcomeForm", "ca_extender_setup.htm", "ca_welcome") %>
+<% ca_welcome() %>
+</form>
+</body>
+</html>

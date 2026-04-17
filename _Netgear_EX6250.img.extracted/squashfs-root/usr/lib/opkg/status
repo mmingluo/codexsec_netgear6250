@@ -1,0 +1,1426 @@
+Package: terminfo
+Version: 5.7-5
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: libuci-lua
+Version: g424292.1-1
+Depends: libc, libuci, liblua
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: kmod-stp
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-llc
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: kmod-lib-textsearch
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: kmod-i2c-mux-gpio
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-mux
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: net-scan
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315031
+
+Package: libc
+Version: 0.9.33.2-1
+Depends: libgcc
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: kmod-ebtables
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: opkg
+Version: 618-5
+Depends: libc, zlib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/opkg.conf e2ae2b9177c69ebe1a66b26c161408ac
+Installed-Time: 1630315032
+
+Package: kmod-usb-core
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: kmod-bonding
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: libpthread
+Version: 0.9.33.2-1
+Depends: libgcc
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: ubus
+Version: 2013-01-13-bf566871bd6a633e4504c60c6fc55b2a97305a50
+Depends: libc, libubus, libblobmsg-json, ubusd
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: kmod-bridge
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-stp
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: busybox
+Version: 1.19.4-6
+Depends: libc
+Provides:
+Status: install ok installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: kmod-qca-wifi-unified-perf
+Version: 3.3.8+g3d82806-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), libgcc, libc, wireless-tools, librt, iproute2
+Provides: kmod-qca-wifi
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315056
+
+Package: jq
+Version: 1.3-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: qca-ssdk-shell
+Version: g3d82806-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315033
+
+Package: libubus-lua
+Version: 2013-01-13-bf566871bd6a633e4504c60c6fc55b2a97305a50
+Depends: libc, libubus, liblua
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: libwifisoncfg
+Version: g3d82806-1
+Depends: libc, qca-cfg80211, libhyficommon
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315018
+
+Package: aws-iot-device-sdk
+Version: 1.0-1
+Depends: libc, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: libiwinfo-lua
+Version: 36
+Depends: libc, libiwinfo, liblua, lua
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: luci-whc-lbd-advanced
+Version: 1
+Depends: libc, luci-whc-lbd
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: swconfig
+Version: 10
+Depends: libc, libuci, libnl-tiny
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315056
+
+Package: ebtables
+Version: 2.0.10-4-1
+Depends: libc, kmod-ebtables
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315014
+
+Package: libiwinfo
+Version: 36
+Depends: libc, kmod-qca-wifi-unified-perf
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: radardetect
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315056
+
+Package: libcurl
+Version: 7.70.0-3.2
+Depends: libc, libopenssl, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: openssl-util
+Version: 1.0.2n-1
+Depends: libc, libopenssl, zlib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/ssl/openssl.cnf 7df26c55291b33344dc15e3935dabaf3
+Installed-Time: 1630315032
+
+Package: extender-monitor
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315014
+
+Package: udhcp
+Version: 0.9.8-3
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: avahi-daemon-service-http
+Version: 0.7-12
+Depends: libc, avahi-daemon
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/avahi/services/http.service 3eb630a84581f08f5499a0b8177ed6fd
+Installed-Time: 1630315012
+
+Package: kmod-lib-crc-ccitt
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: kmod-ipt-filter
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-lib-textsearch
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: qca-wpa-supplicant
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi-unified-perf, qsdk-wifi-script, libopenssl, libnl-bf, libcrypto, libssl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315033
+
+Package: dnitoolbox
+Version: 0.1-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315014
+
+Package: qca-hostap
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi-unified-perf, libnl-bf, qsdk-wifi-script, libopenssl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315032
+
+Package: luci-whc-repacd-advanced
+Version: 1
+Depends: libc, luci-whc-repacd
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: qca-whc-lbd
+Version: g3d82806-1
+Depends: libc, qca-whc-init, libhyficommon, libpthread, jansson, libwifisoncfg, qca-wifison-ext-lib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: led-control
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: qca-whc-init
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: lighttpd_dni-mod-cgi
+Version: 1.4.55-1
+Depends: libc, lighttpd_dni
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: kmod-qca-ssdk-hnat
+Version: 3.3.8+g3d82806-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-extra, kmod-ipt-filter, kmod-ipv6, kmod-ppp
+Provides: qca-ssdk
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315033
+
+Package: libhyficommon
+Version: g3d82806-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315018
+
+Package: detcable
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: kmod-ipt-conntrack
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: avahi-daemon-service-mywifiext
+Version: 0.7-12
+Depends: libc, avahi-daemon
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/avahi/services/mywifiext.service 5871c269131ea3fed4bd3c6af1102549
+Installed-Time: 1630315012
+
+Package: kmod-lib-crc16
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: base-files
+Version: 117-unknown
+Depends: libc, netifd, procd, jsonfilter
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/hosts 0eea71665fb6890c06421fd13aa3f849
+ /etc/inittab 517ddcd3176f3fb036d66b9ebea5ed38
+ /etc/group 4a116d818b2f49e14939d581ec786de1
+ /etc/passwd 8a31e6d3e2d67fc7b99f56055e9d802b
+ /etc/shadow 497b070fd6e487f137756e9bce95b636
+ /etc/profile 2729e95cc09e5f2a7ab9daae3d7ba857
+ /etc/shells 725ba6f40dff0612f61ecd3f171bb3e1
+ /etc/sysctl.conf a3be9e2ebb0e4492a9c14d2676f7acd0
+ /etc/rc.local 6f8bfdaf36d3ec4aa9be6e96fa61d32b
+ /etc/sysupgrade.conf f91aef484370cefee501d64b5725c1d2
+ /etc/config/lanwan a44ce0b5110bb371630da3861428b88e
+ /etc/config/nowan 5552c245db15dd1e7136f8492348d200
+ /etc/config/system 8195f0ae675038c41766a9ff46e6e22b
+Installed-Time: 1630315059
+
+Package: libpcre
+Version: 8.38-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: utelnetd
+Version: 0.1.9-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: wlan-common
+Version: 2.5-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: devmem2
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: netifd
+Version: 2013-05-13-bc4a4bb127622c76085ecec7fd20448aad7bafaf
+Depends: libc, libuci, libnl-tiny, libubus, ubus, ubusd, jshn, kmod-bonding
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315031
+
+Package: kmod-i2c-gpio-custom
+Version: 3.3.8-2
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-core, kmod-i2c-gpio
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: ddns-scripts
+Version: 1.0.0-21
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: all
+Conffiles:
+ /etc/config/ddns e42d8465078ba249a24f73e975e096c0
+Installed-Time: 1630315015
+
+Package: uboot-envtools
+Version: 2013.10-3
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: lighttpd_dni-mod-rewrite
+Version: 1.4.55-1
+Depends: libc, lighttpd_dni, libpcre
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: mtd-utils-nandwrite
+Version: 1.4.5-1
+Depends: libc, mtd-utils
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: ubusd
+Version: 2013-01-13-bf566871bd6a633e4504c60c6fc55b2a97305a50
+Depends: libc, libubox
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: kmod-llc
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: jansson
+Version: 2.4-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: kmod-i2c-core
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: athdiag
+Version: g3d82806-1
+Depends: libc, qca-wifi
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315011
+
+Package: kmod-fast-classifier
+Version: 3.3.8+g3d82806-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-conntrack, kmod-shortcut-fe, kmod-ipv6
+Provides: fast-classifier
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315018
+
+Package: qca-hostapd-cli
+Version: g3d82806-1
+Depends: libc, qca-hostap
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315033
+
+Package: luci-whc
+Version: 1
+Depends: libc, luci, luci-mod-admin-core, luci-mod-admin-full
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: avahi-nodbus-daemon
+Version: 0.7-12
+Depends: libc, libavahi-nodbus-support, libexpat, librt, libdaemon, libssp
+Provides: avahi-daemon
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/avahi/avahi-daemon.conf 409506c0d923846e1d2bc25a8643d34d
+Installed-Time: 1630315012
+
+Package: kmod-ipt-nathelper-rtsp
+Version: 3.3.8+1.42-3.1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-ipt-conntrack-extra
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: libtinfo
+Version: 5.7-5
+Depends: libc, terminfo
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: kmod-ipt-conntrack-extra
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-ipt-conntrack
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: mcproxy
+Version: 1.1.0.y-1
+Depends: libc, libpthread, libstdcpp
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: factory-tools
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315014
+
+Package: libuci
+Version: g424292.1-1
+Depends: libc, libubox
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: liblua
+Version: 5.1.4-8
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: libip4tc
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: tcpdump
+Version: 4.5.1-4
+Depends: libc, libpcap
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: kmod-ip6tables
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipv6
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: mtd-utils
+Version: 1.4.5-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: detwan
+Version: 1.0-1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: libcyassl
+Version: 1.6.5-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: kmod-dni-mtdoops
+Version: 3.3.8+-ar71xx-
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), libc, libgcc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: libdaemon
+Version: 0.14-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: kmod-ipt-extra
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: uci
+Version: g424292.1-1
+Depends: libc, libuci
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: lua
+Version: 5.1.4-8
+Depends: libc, liblua
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: kmod-fs-ext4
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-lib-crc16
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315021
+
+Package: aws-iot
+Version: 1.0-1
+Depends: libc, datalib, libcurl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: kmod-ebtables-ipv4
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ebtables
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: kmod-ledtrig-timer
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: libnl
+Version: 3.2.21-1
+Depends: libc, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: curl
+Version: 7.70.0-3.2
+Depends: libc, libcurl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: kmod-nls-cp437
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: libstdcpp
+Version: 4.6-linaro-1
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: mtd
+Version: 18.1
+Depends: libc, libubox
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: avahi-utils-dni
+Version: 0.7-12
+Depends: libc, datalib, libssp
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: kmod-i2c-gpio
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-algo-bit
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: i2c-tools
+Version: 3.0.3-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: libgcc
+Version: 4.6-linaro-1
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: pot
+Version: 4
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315032
+
+Package: libreadline
+Version: 5.2-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: libip6tc
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: net-cgi
+Version: 1
+Depends: libc, datalib, libpthread, libopenssl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315031
+
+Package: artmtd
+Version: 1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315011
+
+Package: libuuid
+Version: 2.21.2-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: qsdk-wifi-script
+Version: 1-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315056
+
+Package: net-util
+Version: 1-1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315031
+
+Package: libubox
+Version: 2013-07-04-11e8afea0f7eb34f8c23a8e589ee659c46f3f8aa
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: kmod-leds-gpio
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: kmod-gpio-button-hotplug
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: datalib
+Version: 1.0-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: libjson
+Version: 0.9-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: librt
+Version: 0.9.33.2-1
+Depends: libpthread
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: luci-whc-lbd-diaglog
+Version: 1
+Depends: libc, luci-whc-lbd
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: kmod-atheros-gpio
+Version: 3.3.8+-ar71xx-
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: libavahi-nodbus-support
+Version: 0.7-12
+Depends: libc, libssp, libpthread
+Provides: libavahi
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: libblobmsg-json
+Version: 2013-07-04-11e8afea0f7eb34f8c23a8e589ee659c46f3f8aa
+Depends: libc, libjson, libubox
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: libnl-bf
+Version: g7d47666eb3c414feb8901970d35b96461214c2bf-3
+Depends: libc, libpthread
+Provides: libnl
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: telnetenable
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: iptables
+Version: 1.4.10-4
+Depends: libc, kmod-ipt-core, libip4tc, libxtables, libip6tc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: hotplug2
+Version: 1.0-beta-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/hotplug2.rules 19c85a97ca82dd8fe1b61fdaa6b2ac4e
+Installed-Time: 1630315020
+
+Package: kmod-ipt-nathelper
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-ipt-nat
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: ntfs-3g
+Version: 2011.4.12-1-fuseint
+Depends: libc, kmod-fuse, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: kmod-fuse
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: bridge
+Version: 1.5-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: jshn
+Version: 2013-07-04-11e8afea0f7eb34f8c23a8e589ee659c46f3f8aa
+Depends: libc, libjson
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: libncurses
+Version: 5.7-5
+Depends: libc, terminfo, libtinfo
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: kmod-ipt-core
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: libpcap
+Version: 1.1.1-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: kmod-i2c-mux
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-core
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: kmod-ipv6
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: kmod-ledtrig-default-on
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: kmod-ppp
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-lib-crc-ccitt
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: libnfnetlink
+Version: 1.0.0-2
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315016
+
+Package: kmod-wdt-ath79
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: libubus
+Version: 2013-01-13-bf566871bd6a633e4504c60c6fc55b2a97305a50
+Depends: libc, libubox
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: luci-whc-repacd
+Version: 1
+Depends: libc, luci-whc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: libxtables
+Version: 1.4.10-4
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: zlib
+Version: 1.2.7-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: qca-acfg
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: qca-wifison-ext-lib
+Version: g3d82806-1
+Depends: libc, libnl
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315018
+
+Package: qcmbr-10.4
+Version: g3d82806-1
+Depends: libc, libpthread, librt
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: libssp
+Version: 4.6-linaro-1
+Provides:
+Status: install hold installed
+Essential: yes
+Architecture: ar71xx
+Installed-Time: 1630315057
+
+Package: dni-ntpclient
+Version: 4
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: kmod-nls-iso8859-1
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-nls-base
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: dnica-certificates
+Version: dni-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315014
+
+Package: bc
+Version: 1.06.95-1
+Depends: libc, libreadline, libncurses
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: kmod-ipt-nathelper-extra
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-ipt-nat, kmod-lib-textsearch
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: kmod-shortcut-fe
+Version: 3.3.8+g3d82806-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: luci-whc-lbd
+Version: 1
+Depends: libc, luci-whc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: qca-whc-repacd
+Version: g3d82806-1
+Depends: libc, qca-whc-init, qca-ieee1905-init, qca-wsplcd, openssl-util
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315019
+
+Package: iptables-mod-XHTTP
+Version: 1.4.10-4
+Depends: libc, iptables, kmod-ipt-XHTTP
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: llmnrd
+Version: 1
+Depends: libc, datalib, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315026
+
+Package: kmod-xhttp
+Version: 3.3.8-ar71xx-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: libexpat
+Version: 2.0.1-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: kernel
+Version: 3.3.8-1-54820676a31532249fdcd76f4d2df7cd
+Depends: libc
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315021
+
+Package: libnl-tiny
+Version: 0.1-3
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315025
+
+Package: qca-wifi-fw-hw9-10.4-asic
+Version: WLAN.BL.3.6-00140-S-1.204790.2.392164.4-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: all
+Installed-Time: 1630315056
+
+Package: kmod-button-hotplug
+Version: 3.3.8-3
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315013
+
+Package: kmod-nls-base
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315024
+
+Package: libgdbm
+Version: 1.8.3-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: wireless-tools
+Version: 29-5
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315058
+
+Package: qca-wpa-cli
+Version: g3d82806-1
+Depends: libc, librt
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315033
+
+Package: kmod-i2c-algo-bit
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-i2c-core
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: zip
+Version: 2.32-1
+Depends: libc
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: libopenssl
+Version: 1.0.2n-1
+Depends: libc, zlib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315032
+
+Package: qca-spectral
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315017
+
+Package: kmod-scsi-core
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315021
+
+Package: boxlogin
+Version: 4
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315012
+
+Package: fw-checking
+Version: 1
+Depends: libc, datalib
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315020
+
+Package: kmod-art2
+Version: 3.3.8+CS10.2v4.9.444-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), libpthread, libc, librt
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Installed-Time: 1630315015
+
+Package: kmod-ipt-nat
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd), kmod-ipt-core, kmod-ipt-conntrack
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315023
+
+Package: kmod-ledtrig-netdev
+Version: 3.3.8-1
+Depends: kernel (= 3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides:
+Status: install hold installed
+Architecture: ar71xx
+Installed-Time: 1630315022
+
+Package: lighttpd_dni
+Version: 1.4.55-1
+Depends: libc, libopenssl, libpcre, libpthread
+Provides:
+Status: install ok installed
+Architecture: ar71xx
+Conffiles:
+ /etc/lighttpd/lighttpd.conf cae51124f0cd0e5ee1e9cce749c7a7f4
+Installed-Time: 1630315026
+

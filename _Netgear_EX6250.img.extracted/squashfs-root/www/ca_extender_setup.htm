@@ -1,0 +1,112 @@
+<% http_head("EXT_STR0296", "js/setup.js") %>
+<body class="setup relative">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("selectNetworkForm", "ca_extender_existing.htm", "ca_ap_wlan_ssid") %>
+<input type="hidden" name="2GHzOption" id="2GHzOption" value="1" />
+<input type="hidden" name="root2GHzSSID" id="root2GHzSSID" value="" />
+<input type="hidden" name="client2GHzSSID" id="client2GHzSSID" value="" />
+<input type="hidden" name="2GHzSecurity" id="2GHzSecurity" value="" />
+<input type="hidden" name="2GHzChannel" id="2GHzChannel" value="" />	  
+<input type="hidden" name="2GHzSectype" id="2GHzSectype" value="" />
+<input type="hidden" name="2GHzMode" id="2GHzMode" value="" />
+<input type="hidden" name="2GHzRadio" id="2GHzRadio" value="" />
+<input type="hidden" name="2GHzMac" id="2GHzMac" value="" />
+<input type="hidden" name="2GHzVie" id="2GHzVie" value="" />
+
+<input type="hidden" name="5GHzOption" id="5GHzOption" value="1" />
+<input type="hidden" name="root5GHzSSID" id="root5GHzSSID" value="" />
+<input type="hidden" name="client5GHzSSID" id="client5GHzSSID" value="" />
+<input type="hidden" name="5GHzSecurity" id="5GHzSecurity" value="" />
+<input type="hidden" name="5GHzChannel" id="5GHzChannel" value="" />
+<input type="hidden" name="5GHzSectype" id="5GHzSectype" value="" />
+<input type="hidden" name="5GHzMode" id="5GHzMode" value="" />
+<input type="hidden" name="5GHzRadio" id="5GHzRadio" value="" />
+<input type="hidden" name="5GHzMac" id="5GHzMac" value="" />
+<input type="hidden" name="5GHzVie" id="5GHzVie" value="" />
+<input type="hidden" name="NtgrRouter" id="NtgrRouter" value="" />
+<script type="text/javascript">
+var ts="<% cfg_get("ca_ap_wlan") %>";
+var fastlane_type = "<% cfg_get("hid_fastlane_surfing_type") %>";
+var furfing_mode_type = "<% cfg_get("hid_furfing_mode_type") %>";
+<% wlan_web_flag() %>
+</script>
+<div id="content">
+	<div class="container">
+
+		<p class="instruction">$$EXT_STR0297<span class="largeScreenOnly">&nbsp;$$EXT_STR0298<a href="ca_selectNetworkNote.htm" class="modal" id="learnMore">$$EXT_STR0299</a></span></p>
+
+		<div class="main">
+		<div class="column first">
+			<div class="tableControl">
+				<input type="checkbox" name="ap" id="ap" value="2" checked /><label for="ap"></label><label class="checkBoxLabel" for="ap">$$EXT_STR0300</label>
+				<a href="#" id="refreshBtLink" class="btn roundCorners refreshBtn"><i class="dnintg-refresh"></i><span id="refreshBt">$$refresh_mark</span></a>
+			</div>
+			<div class="activWrap">
+				<table class="availableNetworks double">
+					<thead>
+						<tr>
+							<th>$$network_name</th>
+							<th>$$info_signal_strength</th>
+							<th>$$ca_ap_security</th>
+						</tr>
+					</thead>
+
+					<tbody id="availableNetworks">
+					</tbody>
+				</table>
+				<div class="manualSelect">
+					<label><input class="manualNetworkSelect" id="manualNetwork" type="radio" name="sel_network" value="manual" />$$EXT_STR0303<input type="text" class="manualInput" id="manualSsid" style="width:60%;margin-left:20px;margin-top:10px;display:none;"></label>
+				</div>
+				<div id="scanning" class="doing scanning wait2g hide">
+					<div class="loadingMessage roundCorners wait2g hide">$$EXT_STR0306</div>
+				</div>
+			</div>
+
+		</div>
+		<div class="column second">
+			<div class="tableControl">
+				<input type="checkbox" name="ap_5g" id="ap5g" value="5" checked /><label for="ap5g"></label><label class="checkBoxLabel" for="ap5g">$$EXT_STR0307</label>
+  				<a href="#" id="refreshBtLink5g" class="btn roundCorners refreshBtn"><i class="dnintg-refresh"></i><span id="refreshBt5g">$$refresh_mark</span></a>	
+  			</div>
+			<div class="activWrap">
+  				<table class="availableNetworks double">
+  					<thead>
+  						<tr>
+  							<th>$$network_name</th>
+  							<th>$$info_signal_strength</th>
+  							<th>$$ca_ap_security</th>
+  						</tr>
+  					</thead>
+
+					<tbody id="availableNetworks5g">
+					</tbody>
+				</table>
+				<div class="manualSelect">
+					<label><input class="manualNetworkSelect" id="manualNetwork5g" type="radio" name="sel_network_5g" value="manual5g" />$$EXT_STR0303<input type="text" class="manualInput" id="manualSsid5g" style="width:60%;margin-left:20px;margin-top:10px;display:none;"></label>
+				</div>
+				<div id="scanning5g" class="doing scanning wait5g hide">
+					<div class="loadingMessage roundCorners wait5g hide">$$EXT_STR0306</div>
+				</div>
+			</div>
+		</div>
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+			<div class="centerButtons">
+				<div class="processButtons">
+					<a class="btn secondary" href="ca_welcome.htm" id="backStep">$$EXT_STR0247</a>
+					<input id="nextStep" name="next" class="btn primary" disabled type="button" value="$$EXT_STR0248">
+				</div>	
+			</div>		    
+		</footer>
+	</div>
+</div><!-- end fixed footer -->
+<div id="scanning_bg" class="scanning hide"></div>
+</form>
+</body>
+</html>

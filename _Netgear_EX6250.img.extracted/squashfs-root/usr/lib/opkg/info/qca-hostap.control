@@ -1,0 +1,13 @@
+Package: qca-hostap
+Version: g3d82806-1
+Depends: libc, kmod-qca-wifi-unified-perf, libnl-bf, qsdk-wifi-script, libopenssl
+Provides: 
+Source: package/qca-hostap
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 532167
+Description:  This package contains the IEEE 802.1x/WPA/EAP/RADIUS Authenticator.

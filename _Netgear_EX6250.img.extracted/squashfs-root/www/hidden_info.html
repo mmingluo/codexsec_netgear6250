@@ -1,0 +1,96 @@
+<% http_header("", "css/hid.css", "js/jquery.min.js", "js/lang.js", "js/init.js") %>
+
+<body bgcolor=#FFFFFF>
+<% login_timestamp() %>
+<table>
+<tr>
+        <td nowrap><b>FW Version : </b></td>
+        <td nowrap> &nbsp;<% cat_file("/firmware_version") %> &nbsp;</td>
+</tr>
+<tr>
+    <td nowrap><b>FW Region : </b></td>
+    <td nowrap> &nbsp;<% fw_region() %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>Series number : </b></td>
+        <td nowrap> &nbsp;<% cat_file("/tmp/Seria_Number") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G SSID : </b></td>
+        <td nowrap> &nbsp;<% ssid_abg_msg("wl_ssid") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G PassPhrase :</b></td>
+        <td nowrap> &nbsp;<% passphrase_bg_msg("wl_") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G Data rate : </b></td>
+	<td nowrap> &nbsp;Up to <% hidden_wl_mode("wl_") %>Mbps &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G Channel : </b></td>
+        <td nowrap> &nbsp;<% wl_channel("wl_") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G Coexist :</b></td>
+        <td nowrap> &nbsp;<% cfg_get_inverse_value("wl_disablecoext") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>2.4G WLAN MAC : </b></td>
+        <td nowrap> &nbsp;<% lan_mac() %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>5G SSID : </b></td>
+        <td nowrap> &nbsp;<% ssid_abg_msg("wla_ssid") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>5G PassPhrase :</b></td>
+        <td nowrap> &nbsp;<% passphrase_bg_msg("wla_") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>5G Data rate : </b></td>
+	<td nowrap> &nbsp;Up to <% hidden_wl_mode("wla_") %>Mbps &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>5G Channel : </b></td>
+        <td nowrap> &nbsp;<% wl_channel("wla_") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>5G WLAN MAC : </b></td>
+        <td nowrap> &nbsp;<% lan_mac("wla") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>LAN MAC : </b></td>
+        <td nowrap> &nbsp;<% lan_mac() %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>PIN Code : </b></td>
+        <td nowrap> &nbsp;<% pin_num() %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>board HW ID : </b></td>
+        <td nowrap> &nbsp;<% cat_file("/tmp/hw_id") %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>board Model ID : </b></td>
+        <td nowrap> &nbsp;<% cat_file("/tmp/model_id") %> &nbsp;</td>
+</tr>
+<tr>
+	<td nowrap><b>Language Version: </b></td>
+	<td nowrap> &nbsp;<% get_language_version() %> &nbsp;</td>
+</tr>
+<tr>
+	<td nowrap><b>WLAN mode : </b></td>
+	<td nowrap> &nbsp;<% wlan_mode() %> &nbsp;</td>
+</tr>
+<tr>
+	<td nowrap><b>Wireless Region : </b></td>
+	<td nowrap> &nbsp;<% wirless_region() %> &nbsp;</td>
+</tr>
+<tr>
+        <td nowrap><b>Start Page : </b></td>
+        <td nowrap> &nbsp;<% is_factory() %> &nbsp;</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<% http_head("login_mark","js/jquery.base64.js", "js/login.js") %>
+<body class="login bg">
+<% form_register("loginForm", "start.htm", "login") %>
+<script>
+var no_auth = "<% cfg_get("disable_pwd") %>";
+var remember_me = "<% cfg_get("remember_me") %>";
+var first_smart_setup = "<% cfg_get("first_smart_setup") %>";
+var register_flag = "<% cfg_get("register_flag") %>";
+var serialNumber="<% cat_file("/tmp/Seria_Number") %>";
+var moduleName = "<% cat_file("/hardware_version") %>";
+var new_sold_board = "<% cfg_get("new_sold_board") %>";
+var set_simple_TC = "<% cfg_get("set_simple_TC") %>";
+var agree_collect_TC = "<% cfg_get("agree_collect_TC") %>";
+var ping_result ="0";
+<% auth_session() %>
+</script>
+<input type="hidden" name="hid_remember_me" id="hid_remember_me" value="off" />
+	<div class="loginbox">
+		<script>
+			document.write('<div class="logo"><img src="/img/NETGEAR.png" alt="NETGEAR" /></div>');
+		</script>
+		<ul class="formElements">
+			<% new_setup() %>
+		</ul>
+	</div>
+</form>
+</body>
+</html>

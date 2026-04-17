@@ -1,0 +1,630 @@
+<% http_head("wireless_head", "js/wifiSettings.js") %>
+<body class="wifiSettings postSetup twoColumns">
+<div id="fixedtop"></div>
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+<% show_5gchannel_list() %>
+<% show_region_support() %>
+var ts = "<% cfg_get("wifi_settings") %>";
+<% web_flag() %>
+<% wps_lock_flag() %>
+<% all_mode_strings() %>
+<% show_wlan_variable() %>
+var dfs_info="<% cat_file("/proc/sys/dfs_detect/channel_interval") %>";
+dfs_info = dfs_info.substring(0, dfs_info.length - 1);//delete the last char '#'
+<% dfs_radar_detect() %>
+var netgear_region = "<% get_firmware_region() %>";
+var ntgr_router = "<% cfg_get("ntgr_router") %>";
+var support_seamless_roaming = "<% cfg_get("support_seamless_roaming") %>";
+var enable_ext = "<% cfg_get("enable_ext") %>";
+var deviceName = $.xss_replace("<% cfg_sed_ssid_js("netbiosname") %>");
+var confMode = "<% cfg_get("wl_conf_mode") %>";
+var region = "<% cfg_get("wl_country") %>";
+var disCoext = "<% cfg_get("wl_disablecoext") %>";
+var SSID = $.xss_replace("<% cfg_sed_ssid_js("wl_ssid") %>");
+var APEnable = "<% cfg_get("endis_wl_radio") %>";
+var broadcast = "<% cfg_get("endis_ssid_broadcast") %>";
+var channel = "<% cfg_get("wl_hidden_channel") %>";
+var mode = "<% cfg_get("wl_simple_mode") %>";
+var sameSec = "<% cfg_get("wl_same_sec") %>";
+var security = "<% cfg_get("wl_sectype") %>";
+var authType = "<% cfg_get("wl_auth") %>";
+var encrLen = "<% cfg_get("wl_key_length") %>";
+var keyNum = "<% cfg_get("wl_key") %>";
+var key1 = "<% cfg_sed("wl_key1") %>";
+var key2 = "<% cfg_sed("wl_key2") %>";
+var key3 = "<% cfg_sed("wl_key3") %>";
+var key4 = "<% cfg_sed("wl_key4") %>";
+var password = $.xss_replace("<% passphrase_js("wl_") %>");
+
+var disCoext5g = "<% cfg_get("wla_disablecoext") %>";
+var SSID5g = $.xss_replace("<% cfg_sed_ssid_js("wla_ssid") %>");
+var APEnable5g = "<% cfg_get("endis_wla_radio") %>";
+var broadcast5g = "<% cfg_get("wla_endis_ssid_broadcast") %>";
+var channel5g = "<% cat_file("/tmp/ath1_current_channel") %>";
+var mode5g = "<% cfg_get("wla_simple_mode") %>";
+var sameSec5g = "<% cfg_get("wla_same_sec") %>";
+var security5g = "<% cfg_get("wla_sectype") %>";
+var authType5g = "<% cfg_get("wla_auth") %>";
+var encrLen5g = "<% cfg_get("wla_key_length") %>";
+var keyNum5g = "<% cfg_get("wla_key") %>";
+var key5g1 = "<% cfg_sed("wla_key1") %>";
+var key5g2 = "<% cfg_sed("wla_key2") %>";
+var key5g3 = "<% cfg_sed("wla_key3") %>";
+var key5g4 = "<% cfg_sed("wla_key4") %>";
+var password5g = $.xss_replace("<% passphrase_js("wla_") %>");
+
+var rootOption = "<% cfg_get("rootap_link_status_2g") %>";
+var rootOption5g = "<% cfg_get("rootap_link_status_5g") %>";
+
+var rootSsid = $.xss_replace("<% cfg_sed_ssid_js("sta_wl_ssid") %>");
+var rootSecurity = "<% cfg_get("sta_wl_sectype") %>";
+var rootAuthType = "<% cfg_get("sta_wl_auth") %>";
+var rootEncrLen = "<% cfg_get("sta_wl_key_length") %>";
+var rootKeyNum = "<% cfg_get("sta_wl_key") %>";
+var rootKey1 = "<% cfg_sed("sta_wl_key1") %>";
+var rootKey2 = "<% cfg_sed("sta_wl_key2") %>";
+var rootKey3 = "<% cfg_sed("sta_wl_key3") %>";
+var rootKey4 = "<% cfg_sed("sta_wl_key4") %>";
+var rootPassword = $.xss_replace("<% passphrase_js("sta_wl_") %>");
+
+var rootSsid5g = $.xss_replace("<% cfg_sed_ssid_js("sta_wla_ssid") %>");
+var rootSecurity5g = "<% cfg_get("sta_wla_sectype") %>";
+var root5gSecurity = "<% cfg_get("sta_wla_sectype") %>";
+var root5gAuthType = "<% cfg_get("sta_wla_auth") %>";
+var root5gEncrLen = "<% cfg_get("sta_wla_key_length") %>";
+var root5gKeyNum = "<% cfg_get("sta_wla_key") %>";
+var root5gKey1 = "<% cfg_sed("sta_wla_key1") %>";
+var root5gKey2 = "<% cfg_sed("sta_wla_key2") %>";
+var root5gKey3 = "<% cfg_sed("sta_wla_key3") %>";
+var root5gKey4 = "<% cfg_sed("sta_wla_key4") %>";
+var root5gPassword = $.xss_replace("<% passphrase_js("sta_wla_") %>");
+
+var wps_progress_status="<% wps_process_status() %>";
+
+<% bas_ether_info() %>
+var old_lan_ip=ether_get_ip;
+var lanTypeOpt="<% cfg_get("lan_dhcp") %>";
+var dhcpStart="<% cfg_get("dhcp_start") %>";
+var dhcpEnd="<% cfg_get("dhcp_end") %>";
+var liveboxDetect="<% cfg_get("livebox_detect") %>";
+var dhcpTypeOpt="<% cfg_get("enable_dhcpd") %>";
+var protectPINFlag = "1";
+var WPSenable = "<% wps_menu() %>";
+var enableToggle = "<% cfg_get("endis_pin") %>";
+var lockDown = "<% cfg_get("wps_lock_down") %>";
+var pinNum = "<% pin_num() %>";
+var pinAttachNum = "<% cfg_get("wps_pin_attack_num") %>";
+var WPSProtect = "<% cfg_get("wps_pin_attack_check") %>";
+var link_status = "<% cat_file("/tmp/link_status") %>";
+var link_status_5g = "<% cat_file("/tmp/link_status_5g") %>";
+
+var fastlane_type = "<% cfg_get("fastlane_surfing_type") %>";
+var furfing_mode_type = "<% cfg_get("furfing_mode_type") %>";
+var enable_ht160 = "<% cfg_get("wla_ht160") %>";
+var GUI_Region = "<% cfg_get("GUI_Region") %>";
+</script>
+<div class="container sliderWrap" id="wifiSettingsDiv">
+<% cur_menus("wifiSettings") %>
+<div id="slider">
+	<div class="main clearfix">
+
+	<h1>$$wireless_head</h1>
+
+	<% form_admin("wifiSettingsForm", "wifiSettings.htm", "wifi_settings") %>
+	<input type="hidden" name="autoSync" id="autoSync" value="" />
+	<input type="hidden" name="smartConnect" id="smartConnect" value="" />
+	<input type="hidden" name="enableExt" id="enableExt" value="" />
+	<input type="hidden" name="wifiRegion" id="wifiRegion" value="4" />
+	<input type="hidden" name="wifi2GHzSSID" id="wifi2GHzSSID" value="" />
+	<input type="hidden" name="wifiAPMode" id="wifiAPMode" value="" />
+	<input type="hidden" name="wifiSSIDBroadcast" id="wifiSSIDBroadcast" value="" />
+	<input type="hidden" name="wifiCoext" id="wifiCoext" value="0" />
+	<input type="hidden" name="wifiChannel" id="wifiChannel" value="" />
+	<input type="hidden" name="clientMode" id="clientMode" value="6" />
+	<input type="hidden" name="wifiPwd" id="wifiPwd" value="" />
+	<input type="hidden" name="wifiSecOptions" id="wifiSecOptions" value="" />
+	<input type="hidden" name="wifiWEPAuthType" id="wifiWEPAuthType" value="2" />
+	<input type="hidden" name="wifiWEPEncrStr" id="wifiWEPEncrStr" value="5" />
+	<input type="hidden" name="wifi2GHzKeyNum" id="wifi2GHzKeyNum" value="1" />
+	<input type="hidden" name="wifiWEPKey1" id="wifiWEPKey1" value="" />
+	<input type="hidden" name="wifiWEPKey2" id="wifiWEPKey2" value="" />
+	<input type="hidden" name="wifiWEPKey3" id="wifiWEPKey3" value="" />
+	<input type="hidden" name="wifiWEPKey4" id="wifiWEPKey4" value="" />
+	<input type="hidden" name="wifi2GHzPassword" id="wifi2GHzPassword" value="" />
+
+	<input type="hidden" name="wifi5GHzSSID" id="wifi5GHzSSID" value="" />
+	<input type="hidden" name="wifiAPMode5g" id="wifiAPMode5g" value="" />
+	<input type="hidden" name="wifiSSIDBroadcast5g" id="wifiSSIDBroadcast5g" value="" />
+	<input type="hidden" name="wifiCoext5g" id="wifiCoext5g" value="0" />
+	<input type="hidden" name="wifiChannel5g" id="wifiChannel5g" value="" />
+	<input type="hidden" name="clientMode5g" id="clientMode5g" value="8" />
+	<input type="hidden" name="wifiPwd5g" id="wifiPwd5g" value="" />
+	<input type="hidden" name="wifiSecOptions5g" id="wifiSecOptions5g" value="" />
+	<input type="hidden" name="wifiWEPAuthType5g" id="wifiWEPAuthType5g" value="2" />
+	<input type="hidden" name="wifiWEPEncrStr5g" id="wifiWEPEncrStr5g" value="5" />
+	<input type="hidden" name="wifi5GHzKeyNum" id="wifi5GHzKeyNum" value="1" />
+	<input type="hidden" name="wifiWEPKey5g1" id="wifiWEPKey5g1" value="" />
+	<input type="hidden" name="wifiWEPKey5g2" id="wifiWEPKey5g2" value="" />
+	<input type="hidden" name="wifiWEPKey5g3" id="wifiWEPKey5g3" value="" />
+	<input type="hidden" name="wifiWEPKey5g4" id="wifiWEPKey5g4" value="" />
+	<input type="hidden" name="wifi5GHzPassword" id="wifi5GHzPassword" value="" />
+
+	<input type="hidden" name="devName" id="devName" value="" />
+	<input type="hidden" name="etherIPAddr" id="etherIPAddr" value="" />
+	<input type="hidden" name="etherSubnet" id="etherSubnet" value="" />
+	<input type="hidden" name="etherGateway" id="etherGateway" value="" />
+	<input type="hidden" name="etherDNSAddr1" id="etherDNSAddr1" value="" />
+	<input type="hidden" name="changeIPFlag" id="changeIPFlag" value="" />
+	<input type="hidden" name="runTestFlag" id="runTestFlag" value="" />
+	<input type="hidden" name="etherDHCPStart" id="etherDHCPStart" value="" />
+	<input type="hidden" name="etherDHCPEnd" id="etherDHCPEnd" value="" />
+	<input type="hidden" name="etherDHCPAssign" id="etherDHCPAssign" value="" />
+
+	<input type="hidden" name="wifiEnablePIN" id="wifiEnablePIN" value="" />
+	<input type="hidden" name="wifiDisablePIN" id="wifiDisablePIN" value="" />
+	<input type="hidden" name="numOfEntries" id="numOfEntries" value="3" />
+	<img src="img/iconSprite2x.png" alt="" class="hide" />
+	<img src="img/iconSprite.png" alt="" class="hide" />
+
+	<div class="sectionWrap first buttonWrap withBottomShadow clearfix">
+
+		<div class="formButtons top">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons">
+					<div>
+						<input class="btn primary first" type="button" id="saveBt1" name="save_bt" value="$$EXT_STR0245" />
+						<input class="btn secondary" type="button" id="resetBt1" name="reset_bt" value="$$EXT_STR0246" />
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<select id="wRegion" name="wregion" size="1" onchange="$.setChannel();$.setChannel5g(1);" <% cfg_get("region_flag") %> >
+			<option value="0">$$coun_af</option>
+			<option value="1">$$coun_as</option>
+			<option value="2">$$coun_au</option>
+			<option value="3">$$coun_ca</option>
+			<option value="11">$$china</option>
+			<option value="4">$$coun_eu</option>
+			<option value="12">$$india</option>
+			<option value="5">$$coun_is</option>
+			<option value="6">$$coun_jp</option>
+			<option value="7">$$coun_ko</option>
+			<option value="13">$$malaysia</option>
+			<option value="8">$$coun_mx</option>
+			<option value="16">$$EXT_STR0554</option>
+			<option value="17">$$EXT_STR0522</option>
+			<option value="18">$$EXT_STR0560</option>
+			<option value="19">$$coun_ru</option>
+			<option value="20">$$singapore</option>
+			<option value="9">$$coun_sa</option>
+			<option value="21">$$EXT_STR0544</option>
+			<option value="10">$$coun_us</option>
+		</select>
+
+		<label for="wRegion"><strong>$$EXT_STR0598</strong></label>
+
+	</div>
+	<div class="sectionWrap open withBottomShadow clearfix">
+		<div class="expand"><h2 id="general">$$EXT_STR0659<a class="modal wifi_note" href="wifi_Note.htm" id="wifiNote">&nbsp;$$EXT_STR0299</a></h2><i class="dnintg-expanded"> </i></div>
+		<table class="new_feature" style="margin-top:8px;">
+			<tr class="ethernet">
+				<th class="wifi_info"><label for="">$$ethernet_ports  &nbsp;</label></th>
+				<th class="wifi_radio">
+                                        <input id="ethernetBand" type="radio" name="ether_band" value="2.4G" <% radio_checked("primaryradio", "2.4G") %> />
+                                        <label for="ethernetBand">$$mark_24g</label>
+                                        <input id="ethernetBand5g" type="radio" name="ether_band" value="5G" <% radio_checked("primaryradio", "5G") %> />
+                                        <label for="ethernetBand5g">$$mark_5g</label>
+				</th>
+                        </tr>
+                        <tr class="oneWifi" id="enable_oneWifi">
+                                <th class="wifi_info"><label for="">$$enable_one  &nbsp;</label></th>
+                                <th class="wifi_radio">
+                                        <input id="one_wifi_yes" type="radio" name="one_wifi" value="2.4G" <% radio_checked("enable_ext", "0") %> />
+                                        <label for="ethernetBand">$$yes_mark</label>
+                                        <input id="one_wifi_no" type="radio" name="one_wifi" value="5G" style="margin-left:3px;" <% radio_checked("enable_ext", "1") %> />
+                                        <label for="ethernetBand5g">$$no_mark</label>
+                                </th>
+                        </tr>
+			<tr class="smartConnect" id="smart">
+                                <th class="wifi_info"><label for="">$$enable_smart_connect  &nbsp;</label></th>
+                                <th class="wifi_radio">
+                                        <input id="smart_connect_yes" type="radio" name="smart_connect" value="2.4G" <% radio_checked("smart_connect", "1") %> />
+                                        <label for="ethernetBand">$$yes_mark</label>
+                                        <input id="smart_connect_no" type="radio" name="smart_connect" value="5G" style="margin-left:3px;" <% radio_checked("smart_connect", "0") %> />
+                                        <label for="ethernetBand5g">$$no_mark</label>
+                                </th>
+                        </tr>
+			<tr class="sync">
+                                <th class="wifi_info"><label for="">$$sync_settings &nbsp;</label></th>
+                                <th class="wifi_radio">
+                                        <input id="auto_sync_yes" type="radio" name="auto_sync" value="2.4G" <% radio_checked("support_seamless_roaming", "1") %> />
+                                        <label for="ethernetBand">$$yes_mark</label>
+                                        <input id="auto_sync_no" type="radio" name="auto_sync" value="5G" style="margin-left:3px;" <% radio_checked("support_seamless_roaming", "0") %> />
+                                        <label for="ethernetBand5g">$$no_mark</label>
+                                </th>
+                        </tr>
+		</table>
+		<div class="sectionDetails general">
+			<div class="columnWrap clearfix">
+			<div class="column first wifi">
+				<div class="manualNetworkInput">
+					<ul class="formElements">
+						<li><h3>$$EXT_STR0282</h3></li>
+						<li class="checkboxRow">
+							<input type="checkbox" id="enableAp" name="enable_ap" value="1" />
+							<label for="enableAp"></label>
+							<label class="checkBoxLabel" for="enableAp">$$EXT_STR0600</label>
+						</li>
+						<li>
+							<label for="ssid">$$network_name_ssid</label>
+							<input type="text" id="ssid" name="ssid" class="networkName" value="" maxlength="32" />
+						</li>
+						<li class="checkboxRow">
+							<input type="checkbox" id="ssidBc" name="ssid_bc" value="1" />
+							<label for="ssidBc"></label>
+							<label class="checkBoxLabel" for="ssidBc">$$EXT_STR0602</label>
+						</li>
+						<li>
+							<label for="channel">$$wifi_channel</label>
+							<select class="w_channel" id="channel" name="channel" size="1">
+								<option value="0" selected>$$auto_mark</option>
+								<option value="1">01</option>
+								<option value="2">02</option>
+								<option value="3">03</option>
+								<option value="4">04</option>
+								<option value="5">05</option>
+								<option value="6">06</option>
+								<option value="7">07</option>
+								<option value="8">08</option>
+								<option value="9">09</option>
+								<option value="10">10</option>
+								<option value="11">11</option>
+								<option value="12">12</option>
+								<option value="13">13</option>
+							</select>
+						</li>
+						<li>
+							<label for="opmode">$$wifi_speed</label>
+							<select class="opmode" id="opmode" name="opmode" size="1" onchange="$.changeWEPShowHidden()">
+								<option value="1"></option>
+								<option value="2"></option>
+								<option value="3"></option>
+							</select>
+						</li>
+						<li class="checkboxRow" id="enableCoexistRow">
+							<input type="checkbox" id="enableCoexist" name="enable_coexist" value="0" />
+							<label for="enableCoexist"></label>
+							<label class="checkBoxLabel" for="enableCoexist">$$adva_enable_coexistence</label>
+						</li>
+						<li class="whatPwdLi">
+							<label for="whatPwd">$$wifi_passwd</label>
+							<select class="whatPwd" id="whatPwd" name="what_pwd" size="1">
+								<option value="1">$$EXT_STR0319</option>
+								<option value="0">$$EXT_STR0320</option>
+								<option value="2">$$sec_off</option>
+							</select>
+						</li>
+						<li class="securityOptionsWrap first">
+							<label for="secType">$$ca_15_sec</label>
+							<select class="securityOptions" id="secType" name="sec_type">
+								<option value="0">$$sec_type</option>
+								<option value="2">$$sec_wep</option>
+								<option value="6">$$sec_wpa2</option>
+								<option value="7">$$sec_wpas</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepAuth">$$sec_auth</label>
+							<select id="wepAuth" name="wep_auth">
+								<option value="1">$$sec_share</option>
+								<option value="2">$$sec_auto</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepEnc">$$sec_enc</label>
+							<select id="wepEnc" name="wep_enc" onchange="$.selectWepEncrWiFi(this.id)">
+								<option value="5" selected>$$sec_64</option>
+								<option value="13">$$sec_128</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo1">
+								<input type="radio" name="wep_key_no" id="wepKeyNo1" value="1" checked />
+								$$sec_key1:
+							</label>
+							<input type="text" class="key" id="key1" name="key1" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo2">
+								<input type="radio" name="wep_key_no" id="wepKeyNo2" value="2" />
+								$$sec_key2:
+							</label>
+							<input type="text" class="key" id="key2" name="key2" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo3">
+								<input type="radio" name="wep_key_no" id="wepKeyNo3" value="3" />
+								$$sec_key3:
+							</label>
+							<input type="text" class="key" id="key3" name="key3" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo4">
+								<input type="radio" name="wep_key_no" id="wepKeyNo4" value="4" />
+								$$sec_key4:
+							</label>
+							<input type="text" class="key" id="key4" name="key4" value="." style="color:#FFFFFF" maxlength="10" />
+						</li>
+						<li class="pwdInput wpa">
+							<label for="passphrase">$$EXT_STR0304</label>
+							<input type="password" id="passphrase" name="passphrase" class="primaryPwd" maxlength="64" autocomplete="off" />
+						</li>
+						<li class="pwdInput wpa checkboxRow">
+							<input id="showPwdManual" name="show_pwd_manual" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual"></label>
+							<label class="checkBoxLabel" for="showPwdManual">$$EXT_STR0315</label>
+						</li>
+						<li class="pwdInput wpa">
+							<label for="verifyPwd">$$EXT_STR0305</label>
+							<input type="password" id="verifyPwd" name="verify_pwd" class="verifyPwd" maxlength="64" autocomplete="off" disabled />
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="column second wifi">
+				<div class="manualNetworkInput">
+					<ul class="formElements">
+						<li><h3>$$EXT_STR0283</h3></li>
+						<li class="checkboxRow">
+							<input type="checkbox" id="enableAp5g" name="enable_ap_5g" value="1" />
+							<label for="enableAp5g"></label>
+							<label class="checkBoxLabel" for="enableAp5g">$$EXT_STR0601</label>
+						</li>
+						<li>
+							<label for="ssid5g">$$network_name_ssid</label>
+							<input type="text" id="ssid5g" name="ssid_5g" class="networkName" value="" maxlength="32" />
+						</li>
+						<li class="checkboxRow">
+							<input type="checkbox" id="ssidBc5g" name="ssid_bc_5g" value="1" />
+							<label for="ssidBc5g"></label>
+							<label class="checkBoxLabel" for="ssidBc5g">$$EXT_STR0602</label>
+						</li>
+						<li>
+							<label for="channel5g">$$wifi_channel</label>
+							<select class="w_channel" id="channel5g" name="channel_5g" size="1">
+								<option value="36">36</option>
+								<option value="40">40</option>
+								<option value="44">44</option>
+								<option value="48">48</option>
+								<option value="149">149</option>
+								<option value="153">153</option>
+								<option value="157">157</option>
+								<option value="161">161</option>
+								<option value="165">165</option>
+							</select>
+						</li>
+						<li>
+							<label for="opmode5g">$$wifi_speed</label>
+							<select class="opmode" id="opmode5g" name="opmode_5g" size="1" onchange="$.setChannel5g(2);$.changeWEPShowHidden5g();">
+								<option value="1"></option>
+								<option value="7"></option>
+								<option value="8"></option>
+								<option value="9"></option>
+							</select>
+						</li>
+						<li class="whatPwdLi5g">
+							<label for="whatPwd5g">$$wifi_passwd</label>
+							<select class="whatPwd" id="whatPwd5g" name="what_pwd_5g" size="1">
+								<option value="1">$$EXT_STR0319</option>
+								<option value="0">$$EXT_STR0320</option>
+								<option value="2">$$sec_off</option>
+							</select>
+						</li>
+						<li class="securityOptionsWrap second">
+							<label for="secType5g">$$ca_15_sec</label>
+							<select class="securityOptions" id="secType5g" name="sec_type_5g">
+								<option value="0">$$sec_type</option>
+								<option value="2">$$sec_wep</option>
+								<option value="6">$$sec_wpa2</option>
+								<option value="7">$$sec_wpas</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepAuth5g">$$sec_auth</label>
+							<select id="wepAuth5g" name="wep_auth_5g">
+								<option value="1">$$sec_share</option>
+								<option value="2">$$sec_auto</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepEnc5g">$$sec_enc</label>
+							<select id="wepEnc5g" name="wep_enc_5g" onchange="$.selectWepEncrWiFi5g(this.id)">
+								<option value="5" selected>$$sec_64</option>
+								<option value="13">$$sec_128</option>
+							</select>
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo5g1">
+								<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g1" value="1" checked />
+								$$sec_key1:
+							</label>
+							<input type="text" class="key" id="key5g1" name="key5g1" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo5g2">
+								<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g2" value="2" />
+								$$sec_key2:
+							</label>
+							<input type="text" class="key" id="key5g2" name="key5g2" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo5g3">
+								<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g3" value="3" />
+								$$sec_key3:
+							</label>
+							<input type="text" class="key" id="key5g3" name="key5g3" value="" maxlength="10" />
+						</li>
+						<li class="pwdInput wep">
+							<label for="wepKeyNo5g4">
+								<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g4" value="4" />
+								$$sec_key4:
+							</label>
+							<input type="text" class="key" id="key5g4" name="key5g4" value="." style="color:#FFFFFF" maxlength="10" />
+						</li>
+						<li class="pwdInput wpa">
+							<label for="passphrase5g">$$EXT_STR0304</label>
+							<input type="password" id="passphrase5g" name="passphrase_5g" class="primaryPwd" maxlength="64" autocomplete="off" />
+						</li>
+						<li class="pwdInput wpa checkboxRow">
+							<input id="showPwdManual5g" name="show_pwd_manual_5g" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual5g"></label>
+							<label class="checkBoxLabel" for="showPwdManual5g">$$EXT_STR0315</label>
+						</li>
+						<li class="pwdInput wpa">
+							<label for="verifyPwd5g">$$EXT_STR0305</label>
+							<input type="password" id="verifyPwd5g" name="verify_pwd_5g" class="verifyPwd" maxlength="64" autocomplete="off" disabled />
+						</li>
+					</ul>
+				</div>
+			</div>
+			</div>
+		</div>
+	</div><!-- end general settings -->
+	<div class="sectionWrap withBottomShadow clearfix" id="ipAddressSection">
+		<div class="expand"><h2 id="ipAddress">$$lan_mark_ip</h2><i class="dnintg-collapsed"> </i></div>
+		<div class="sectionDetails ipAddress">
+			<ul class="formElements">
+				<li>
+					<label for="deviceName">$$lan_mark_name</label>
+					<input type="text" name="device_name" id="deviceName" value="" class="networkName" maxlength="15" />
+				</li>
+				<li>
+					<input type="radio" name="ip_assign" id="dhcpAssign" value="1" /><label for="dhcpAssign">$$EXT_STR0603</label>
+				</li>
+				<li class="divider">
+					<input type="radio" name="ip_assign" id="staticAssign" value="0" /><label for="staticAssign">$$basic_int_static_ip</label>
+				</li>
+				<li class="ipAddressInput">
+					<label for="ethr1">$$lan_mark_ip</label>
+					<input type="text" id="ethr1" name="ethr1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr2" name="ethr2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr3" name="ethr3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr4" name="ethr4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="mask1">$$lan_mark_subnet</label>
+					<input type="text" id="mask1" name="mask1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask2" name="mask2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask3" name="mask3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask4" name="mask4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="gateway1">$$lan_mark_gateway</label>
+					<input type="text" id="gateway1" name="gateway1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway2" name="gateway2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway3" name="gateway3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway4" name="gateway4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="priAddr1">$$basic_int_primary_dns</label>
+					<input type="text" id="priAddr1" name="pri_addr1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr2" name="pri_addr2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr3" name="pri_addr3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr4" name="pri_addr4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+			</ul>
+			<ul class="formElements" id="dhcp_able">
+				<li><hr /></li>
+				<li class="divider">
+					<input type="radio" name="dhcp_assign" id="enableAssign" value="0" checked onClick="$.setAble('0');" /><label for="enableAssign">$$ip_enable</label>
+				</li>
+				<li>
+					<label for="ipStart1">$$ip_start</label>
+					<input type="text" name="ip_start1" id="ipStart1" value="0" class="num" disabled="disabled" size="3" maxlength="3" >.
+					<input type="text" name="ip_start2" id="ipStart2" value="0" class="num" disabled="disabled" size="3" maxlength="3">.
+					<input type="text" name="ip_start3" id="ipStart3" value="0" class="num" disabled="disabled" size="3" maxlength="3">.
+					<input type="text" name="ip_start4" id="ipStart4" value="0" class="num dhcpAddressInput" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li>
+					<label for="ipEnd1">$$ip_end</label>
+					<input type="text" name="ip_end1" id="ipEnd1" value="0" class="num" disabled="disabled" size="3" maxlength="3" >.
+					<input type="text" name="ip_end2" id="ipEnd2" value="0" class="num" disabled="disabled" size="3" maxlength="3">.
+					<input type="text" name="ip_end3" id="ipEnd3" value="0" class="num" disabled="disabled" size="3" maxlength="3">.
+					<input type="text" name="ip_end4" id="ipEnd4" value="0" class="num dhcpAddressInput" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li>
+					<input type="radio" name="dhcp_assign" id="disableAssign" value="1" onClick="$.setAble('1');" /><label for="disableAssign">$$ip_disable</label>
+				</li>
+			</ul>
+		</div>
+	</div><!-- end ip address -->
+	<div class="sectionWrap withBottomShadow clearfix" id="wpsSection">
+		<div class="expand"><h2 id="wpsSetting">WPS</h2><i class="dnintg-collapsed"> </i></div>
+		<div class="sectionDetails protectedSetup">
+			<ul class="formElements">
+				<li id="wladv_enable_wps" class="checkboxRow">
+					<input type="checkbox" id="enablePIN" name="enable_pin" value="1" onClick="$.wpsDisplay(this.id);"/>
+					<label for="enablePIN"></label>
+					<label id="attack_detected" for="enablePIN" class="checkBoxLabel">$$EXT_STR0607 </label>
+				</li>
+				<li id="wladv_pin">
+					<div class="pinWrap"><% pin_num() %></div>
+				</li>
+				<li id="wladv_appin_cfg" class="checkboxRow">
+					<input type="checkbox" name="auto_dis_pin" id="autoDisablePIN" value="1" onClick="$.wpsDisplay(this.id);" />
+					<label for="autoDisablePIN"></label>
+					<label for="" class="checkBoxLabel">$$EXT_STR0608
+					<input type="text" for="" size="3" maxlength="3" onKeyPress="return $.getkey('num', event)" name="num_of_entries" id="numberOfEntries" value="<% cfg_get("wps_pin_attack_num") %>">
+					$$EXT_STR0609<br>$$EXT_STR0610</label>
+				</li>
+			</ul>
+		</div>
+	</div>
+	<div class="sectionWrap last buttonWrap clearfix">
+		<div class="formButtons bottom">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons">
+					<div>
+						<input class="btn primary first" type="button" id="saveBt2" name="save_bt" value="$$EXT_STR0245" />
+						<input class="btn secondary" type="button" id="resetBt2" name="reset_bt" value="$$EXT_STR0246" />
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>
+
+</div> <!-- end main -->
+</div>
+<div id="continue" class="hide container">
+        <div class="main continueMain">
+		<p class="instruction" style="margin-left:0;">$$EXT_STR0323</p>
+                <div class="column first continue">
+                        <h2 class="extender">$$EXT_STR0318 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+                        <h2 class="accesspoint">$$EXT_STR0288 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+                        <ul class="formElements">
+                                <li>$$network_name_ssid <strong></strong></li>
+                                <li>$$wlan_ap_security <strong></strong></li>
+                                <li style="word-wrap:break-word;">$$password_key <strong></strong></li>
+                        </ul>
+                </div>
+
+                <div class="column second continue">
+                        <h2 class="extender">$$EXT_STR0321 &nbsp;<i class="signalStrength <% status_signal("wla_txpower") %>"></i></h2>
+                        <h2 class="accesspoint">$$EXT_STR0289 &nbsp;<i class="signalStrength <% status_signal("wla_txpower") %>"></i></h2>
+                        <ul class="formElements">
+                                <li>$$network_name_ssid <strong></strong></li>
+                                <li>$$wlan_ap_security <strong></strong></li>
+                                <li style="word-wrap:break-word;">$$password_key <strong></strong></li>
+                        </ul>
+                </div>
+		<p class="continueTip" style="margin-left:0;"><input type="checkbox" id="checkConnected" name="check_connected"><label for="checkConnected"></label><label class="checkBoxLabel" for="checkConnected"><b style="font-size:15px;">$$connected_ok_next</b></label></p>
+		<div class="formButtons"><input id="continueBt" name="continue" class="btn primary" type="button" disabled="disabled" value="$$continue_mark" style="float:right;" /></div>
+	</div>
+</div>
+<% page_footer() %>
+</div> <!-- end container -->
+</body>
+</html>

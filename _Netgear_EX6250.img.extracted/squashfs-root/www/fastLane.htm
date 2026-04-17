@@ -1,0 +1,111 @@
+<% http_head("EXT_STR0258", "js/fastlane.js") %>
+<body class="fastLane postSetup twoColumns">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+var confMode = "<% cfg_get("wl_conf_mode") %>";
+var apMode = "<% cfg_get("fastlane_surfing_type") %>";
+var apBand = "<% cfg_get("furfing_mode_type") %>";
+var saveStatus = "<% cfg_get("save_status") %>";
+if ( typeof(diff_product) != "undefined" && typeof(host_name) != "undefined" && diff_product == 1) {
+    document.write("<img class='hide' src='img/"+host_name+"/product2.png' />");
+}
+</script>
+
+<div class="container sliderWrap">
+<% cur_menus("fastLane") %>
+	<div id="slider">
+		<div class="main clearfix">
+
+            <% form_admin("fastLaneForm", "ca_extender_setup.htm", "fastlane") %>
+				<input type="hidden" name="fastlane_surfing_type" id="fastlane_surfing_type" value="0" />
+				<input type="hidden" name="furfing_mode_type" id="furfing_mode_type" value="2.4G" />
+				<input type="hidden" name="save_status" id="save_status" value="0" />
+	      
+  				<h1>$$EXT_STR0653</h1>
+  	      
+  				<p>$$EXT_STR0654</p>
+              
+				<ul class="formElements fastLaneOptions">
+					<li class="withBottomShadow">
+						<input type="radio" checked id="flBasic" name="select_ap_cl" value="dualAP" onclick="$.checkMode();" tabindex="" />
+						<label for="flBasic">$$EXT_STR0655</label>
+						<div class="fastLaneDivParent">
+  
+							<div class="fastLaneMode locationSide12 bestfs1"></div>
+							<div class="fastLaneMode locationSide34 bestfs4"></div>
+							<div class="fastLaneMode locationSide12 bestfs2"></div>
+							<div class="fastLaneMode locationSide34 bestfs3"></div>
+							<div class="fastLaneMode longLineInfastLane"></div>
+							<div class="fastLaneMode fsRouter"></div>
+
+							<div class="productFastLane">
+								<img class="fastlane" src="img/product2.png" alt="device" />
+							</div>
+
+							<div class="fastLaneMode fsDevice"></div>
+							<div class="fastLane_router_string">$$router</div>
+							<div class="fastLane_extender_string">$$extender_mark</div>
+							<div class="fastLane_device_string">$$EXT_STR0756</div>
+
+						</div>
+					</li>
+					<li>
+						<input type="radio" id="fl" name="select_ap_cl" value="singleAP" onclick="$.checkMode();" tabindex="" />
+						<label for="fl">$$EXT_STR0656</label>
+					</li>
+					<li class="secondaryOptions">
+						<input type="radio" class="fastLaneOptions" id="fl2G" name="select_ap_band" value="2.4ghz" onclick="$.checkMode();" tabindex="" disabled />
+						<label for="fl2G">$$EXT_STR0657</label>
+						<div class="fastLaneDivParent">
+							<div class="fastLaneMode locationFront best24g"></div>
+							<div class="fastLaneMode locationBack best5g"></div>
+							<div class="fastLaneMode fsRouter"></div>
+							<div class="productFastLane">
+								<img class="fastlane" src="img/product2.png" alt="device" />
+							</div>
+							<div class="fastLaneMode fsDevice"></div>
+							<div class="fastLane_router_string">$$router</div>
+							<div class="fastLane_extender_string">$$extender_mark</div>
+							<div class="fastLane_device_string">$$EXT_STR0756</div>
+						</div>
+						<hr />
+					</li>
+              
+					<li class="secondaryOptions">
+						<input type="radio" class="fastLaneOptions" id="fl5G" name="select_ap_band" value="5ghz" onclick="$.checkMode();" tabindex="" disabled />
+						<label for="fl5G">$$EXT_STR0658</label>
+						<div class="fastLaneDivParent">
+							<div class="fastLaneMode locationFront best5g"></div>
+							<div class="fastLaneMode locationBack best24g"></div>
+							<div class="fastLaneMode fsRouter"></div>
+							<div class="productFastLane">
+								<img class="fastlane" src="img/product2.png" alt="device" />
+							</div>
+							<div class="fastLaneMode fsDevice"></div>
+							<div class="fastLane_router_string">$$router</div>
+							<div class="fastLane_extender_string">$$extender_mark</div>
+							<div class="fastLane_device_string">$$EXT_STR0756</div>
+						</div>
+					</li>	            
+				</ul>
+          	            
+				<div class="formButtons bottom">
+					<div class="mobileFooter">
+						<div class="mobileCenterButtons">
+							<div>
+								<input class="btn primary" type="button" name="save_bt" id="saveBt" value="$$EXT_STR0245" disabled />
+								<input class="btn secondary" type="button" name="reset_bt" id="resetBt" value="$$EXT_STR0246" />
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</form>
+		</div> <!-- end main -->
+	</div>
+<% page_footer() %>
+</div> <!-- end container -->
+
+  </body>
+</html>

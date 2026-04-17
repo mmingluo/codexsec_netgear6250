@@ -1,0 +1,40 @@
+﻿<% http_head("logout_goodbye") %>
+<% use_browser_language() %>
+<body class="login">
+<div id="fixedHeader">
+	<div class="mask">
+		<div class="container">
+			<header>
+				<img id="logo" src="img/logos/genie.png" alt="Netgear genie logo" />
+				<p id="byline">
+				<script>
+					<% web_flag() %>
+					if(host_name == "EX6400v2" || host_name == "EX6420" || host_name == "EX6410"){
+						document.write("$$wifi_range_ext_6400v2");
+					}else if(host_name == "EX6250"){
+						document.write("$$wifi_range_ext_6250");
+					}else if(host_name == "EX7300v2"){
+						document.write("$$wifi_range_ext_7300v2");
+					}else if(host_name == "EX6400"){
+						document.write("$$wifi_range_ext_6400");
+					}else if (host_name == "EX7300"){
+						document.write("$$wifi_range_ext_7300");
+					}else{
+						document.write("$$wifi_range_ext");
+					}
+				</script>
+				</p>
+			</header>
+		</div>
+	</div>
+</div><!-- end fixed header -->
+<div id="content">
+	<div class="container">
+		<div class="middleMsg">
+			<h1>$$logout_info<br />$$logout_goodbye</h1>
+		</div>
+
+	</div>
+</div>
+</body>  
+</html>

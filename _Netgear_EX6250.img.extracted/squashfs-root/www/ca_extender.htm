@@ -1,0 +1,37 @@
+<% http_head("EXT_STR0250","js/wps.js") %>
+<body class="home setup">
+<% top_bar_no_lang() %>
+<% login_timestamp() %>
+<div id="content">
+	<div class="container">
+		<div class="main simpleChoiceWrapper clearfix">
+			<h1>$$EXT_STR0256</h1>
+			<div class="column simpleChoice first">
+				<p>$$EXT_STR0257</p>
+				<a class="btn wide primary" href="ca_extender_setup.htm">$$EXT_STR0258</a>
+			</div>
+			<div class="column simpleChoice">
+				<% form_admin("clientWpsForm", "wps.htm", "wps") %>
+				<p>$$EXT_STR0259</p>
+				<input type="button" class="btn wide primary" name="wps" id="wpsBtn" value="$$wifi_protected" />
+				</form>
+			</div>
+
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+
+<div id="fixedFooter">
+<div class="container">
+<footer>
+<div class="centerButtons">
+<div class="processButtons">
+<a class="btn secondary" href="ca_welcome.htm">$$EXT_STR0247</a>
+</div>
+</div>			    
+</footer>
+</div>
+</div><!-- end fixed footer -->
+
+</body>
+</html>

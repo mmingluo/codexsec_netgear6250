@@ -1,0 +1,274 @@
+#!/bin/sh
+
+CONFIG=/bin/config
+SCAN_LOCK=/tmp/.wlan_scan
+
+
+last="$1"
+interface="$2"
+
+
+print_last_scan_result()
+{
+	vap=$1
+	
+	# clear last scan result
+	if [ "x$vap" = "xath0" -o "x$vap" = "xath01" ];then
+		radio="2G"
+        [ "x$vap" = "xath0" ] && vap_bak=ath01
+        [ "x$vap" = "xath01" ] && vap_bak=ath0
+    else
+        radio="5G"
+        [ "x$vap" = "xath1" ] && vap_bak=ath11
+        [ "x$vap" = "xath11" ] && vap_bak=ath1
+	fi
+	
+    killall -SIGSTOP wpa_supplicant > /dev/null                                                                                                                                     
+	iwlist $vap scanning last  > /dev/null
+	sleep 2
+    killall -SIGCONT wpa_supplicant > /dev/null
+	
+	
+	echo "wlan_scan: cp -rf  /proc/${vap}/scan_result /tmp/current_scan_result_tmp_${radio}" > /dev/console	
+	cat /proc/$vap/scan_result
+	if [  "$?" = 0  ];then
+        cp -rf  /proc/${vap}/scan_result /tmp/current_scan_result_tmp_${radio}
+    else
+        cp -rf  /proc/${vap_bak}/scan_result /tmp/current_scan_result_tmp_${radio}
+    fi
+
+    # make sure scan result not empty
+    check_result=$(cat /tmp/current_scan_result_tmp_${radio} | wc -l)
+    if [ $check_result -lt 4 ];then
+        echo "wlan_scan: scan $vap result is empty !! " > /dev/console
+        return
+    fi
+	
+	echo "wlan_scan: run /sbin/scan_result_process${tail} ..."
+    rm -rf  /tmp/current_scan_result_${radio}
+    /sbin/last_scan_result_process -i /tmp/current_scan_result_tmp_${radio} -o /tmp/current_scan_result_${radio}
+}
+do_scan_action()
+{
+	start_time=$(date "+%s")
+	vap=$1
+	timeout=$2
+	
+	# clear last scan result
+	if [ "x$vap" = "xath0" -o "x$vap" = "xath01" ];then
+		radio="2.4G"
+        scan_tail="2G"
+		rm -rf  /tmp/scan_result_tmp_2.4G
+		rm -rf  /tmp/scan_result_2.4G
+        echo 0 > /tmp/scan_setup_2G
+	elif [ "x$vap" = "xath1" -o "x$vap" = "xath11" ];then
+		radio="5G"
+        scan_tail="5G"
+		tail="_5G"		
+		
+		rm -rf  /tmp/scan_result_tmp_5G 
+		rm -rf /tmp/scan_result_5G 
+        echo 0 > /tmp/scan_setup_5G
+	fi
+	
+	if [ "x$timeout" = "x" ];then
+		iwlist $vap scan timeout 15 > /dev/null
+	else
+		iwlist $vap scan timeout "$timeout" >/dev/null
+	fi 
+	
+	usleep 50000
+	
+	if [ "x$vap" = "xath01" ]; then
+		cat /proc/$vap/scan_result
+		[ "$?" = 1 ] && vap="ath0"
+	fi
+	echo "wlan_scan: cp -rf  /proc/${vap}/scan_result /tmp/scan_result_tmp_${radio}" > /dev/console	
+	cp -rf  /proc/${vap}/scan_result /tmp/scan_result_tmp_${radio} 
+
+    # make sure scan result not empty
+    check_result=$(cat /tmp/scan_result_tmp_${radio} | wc -l)
+    if [ $check_result -lt 4 ];then
+        echo "wlan_scan: scan $vap result is empty !! " > /dev/console
+        echo 1 > /tmp/scan_setup_${scan_tail}
+        return
+    fi
+	
+	echo "wlan_scan: run /sbin/scan_result_process${tail} ..."
+        /sbin/scan_result_process${tail}
+	echo "wlan_scan: scan $vap finished !"
+    echo 1 > /tmp/scan_setup_${scan_tail}
+	finish_time=$(date "+%s")
+
+	duration=$(($finish_time - $start_time))
+	echo "wlan_scan: It spends $duration seconds to iwlist $vap scan  " > /dev/console
+	echo "============================================"
+	echo 
+}
+
+judge_extender_mode()
+{
+    # This function use to judge the extender work mode
+    # 1: AP mode
+    # 2: extender mode
+    # 3: fastlane 2.4G mode
+    # 4: fastlane 5G mode
+	
+	echo "wlan_scan: judge_extender_mode "
+
+	if [ "$($CONFIG get wl_conf_mode)" != "2" ]; then      
+		echo "wlan_scan: Current DUT is run in AP mode" > /dev/console
+		return 1
+	elif [ "$($CONFIG get fastlane_surfing_type)" != "1" ]; then
+		echo "wlan_scan: Current DUT is run in Extender mode" > /dev/console
+		return 2
+	elif [ "$($CONFIG get furfing_mode_type)" = "2.4G" ]; then
+		echo "wlan_scan: Current DUT is run in fastlane 2.4G mode" > /dev/console
+		return 3
+	else
+		echo "wlan_scan: Current DUT is run in fastlane 5G mode" > /dev/console
+		return 4
+	fi
+	
+	echo "wlan_scan: Cannot judge DUT is running which mode, now will exit wlan_scan !"
+	exit
+}
+
+main()
+{
+	[ -f $SCAN_LOCK ] && exit 0
+
+    if [ "x$last" = "xlast" ];then
+        sleep 2
+		touch $SCAN_LOCK
+        print_last_scan_result "$interface"
+		rm -rf $SCAN_LOCK
+        exit
+    fi
+
+	echo "wlan_scan: Now begin to run wlan_scan script..."
+    echo 1 > /tmp/scan_setup_2G
+    echo 1 > /tmp/scan_setup_5G
+
+	judge_extender_mode
+	mode=$?
+	echo "wlan_scan: mode value is $mode " > /dev/console
+
+	case $mode in
+		1) # AP mode
+		        [ $(config get endis_wl_radio) -eq 0 ] && ifconfig ath0 up   # fixed the bug when athx is down, will could not scan ssid                                                            
+		        [ $(config get endis_wla_radio) -eq 0 ] && ifconfig ath1 up                                                                                                                         
+		        sleep 2                                                                                                                                                                             
+		        iwpriv ath0 pause_scan 0                                                                                                                                                            
+		        iwpriv ath1 pause_scan 0                                                                                                                                                            
+		        echo "wlan_scan: Begin scanning AP mode 2.4G vap=ath0 ...." >/dev/console                                                                                                           
+		        do_scan_action ath0 &                                                                                                                                                               
+		                                                                                                                                                                                            
+		        echo "wlan_scan: Begin scanning AP mode 5G vap=ath1 timeout=20 ...." > /dev/console                                                                                                 
+		        do_scan_action ath1 20                                                                                                                                                              
+		                                                                                                                                                                                            
+		        [ $(config get endis_wl_radio) -eq 0 ] && ifconfig ath0 down                                                                                                                        
+		        [ $(config get endis_wla_radio) -eq 0 ] && ifconfig ath1 down 		
+			;;
+		2) # Extender mode
+		        iwpriv ath0 pause_scan 0                                                                                                                                                            
+		        iwpriv ath01 pause_scan 0                                                                                                                                                           
+		        iwpriv ath1 pause_scan 0                                                                                                                                                            
+		        iwpriv ath11 pause_scan 0                                                                                                                                                           
+		        if [ "x`/bin/cat /tmp/link_status`" = "x0" -o "x`/bin/cat /tmp/link_status_5g`" = "x0" ]; then                                                                                      
+		            killall -SIGSTOP wpa_supplicant > /dev/null                                                                                                                                     
+		        fi                                                                                                                                                                                  
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "2.4G"  ]; then                                                                  
+		            echo "wlan_scan: Begin scanning Extender mode 2.4G vap=ath01 timeout=25 ...." >/dev/console                                                                                                                                       
+		            do_scan_action ath01 25 &                                                                                                                                      
+		        fi                                                                                                                                                                                  
+		                                                                                                                                                                                            
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "5G"  ]; then                                                                    
+		            echo "wlan_scan: Begin scanning Extender mode 2.4G vap=ath11 timeout=25 ...." >/dev/console                                                                                                                                                          
+		            do_scan_action ath11 25                                                                                                                                       
+		        fi                                                                                                                                                                                  
+
+		        if [ "x`/bin/cat /tmp/link_status`" = "x0" ]; then                                                                                                                                  
+		            #iwpriv ath0 pause_scan 1                                                                                                                                                    
+		            #iwpriv ath01 pause_scan 1                                                                                                                                                       
+		            killall -SIGCONT wpa_supplicant > /dev/null                                                                                                                                     
+		            if [ "$($CONFIG get ca_end)" = "1" -o "$($CONFIG get sta_wl_ssid)" != "12345678NETGEAR" ]; then                                                                                 
+		                killall -SIGINT extender-monitor                                                                                                                                               
+		            fi                                                                                                                                                                              
+		        fi 
+		        if [ "x`/bin/cat /tmp/link_status_5g`" = "x0" ]; then                                                                                                                               
+		            #iwpriv ath1 pause_scan 1                                                                                                                                                        
+		            #iwpriv ath11 pause_scan 1                                                                                                                                                       
+		            killall -SIGCONT wpa_supplicant > /dev/null                                                                                                                                     
+		            if [ "$($CONFIG get ca_end)" = "1" -o "$($CONFIG get sta_wla_ssid)" != "12345678NETGEAR-5G" ]; then                                                                             
+		                killlall -SIGINT extender-monitor                                                                                                                                            
+		            fi                                                                                                                                                                              
+		        fi    
+			;;
+		3) #  Fastlane 2.4G mode
+		        if [ $(config get endis_wla_radio) -eq 0  ];then                                                                                                                                    
+		            ifconfig ath1 up   # fixed the bug when athx is down, will could not scan ssid                                                                                                  
+		            sleep 2                                                                                                                                                                         
+		        fi                                                                                                                                                                                  
+		                                                                                                                                                                                            
+		        iwpriv ath01 pause_scan 0                                                                                                                                                           
+		        iwpriv ath1 pause_scan 0                                                                                                                                                            
+		        if [ "x`/bin/cat /tmp/link_status`" = "x0" ]; then                                                                                                                                  
+		            killall -SIGSTOP wpa_supplicant > /dev/null                                                                                                                                     
+		        fi                                                                                                                                                                                  
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "2.4G"  ]; then                                                                  
+                            echo "wlan_scan: Begin scanning Extender mode 2.4G vap=ath01 timeout=40 ...." >/dev/console                   
+                            do_scan_action ath01 40 &
+		        fi                                                                                                                                                                                  
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "5G"  ]; then                                                                    
+		            echo "wlan_scan: Begin scanning Extender mode 5G vap=ath1 timeout=40 ...." > /dev/console                                                                                                                                                          
+		            do_scan_action ath1                                                                                                                        
+		        fi                                                                                                                                                                                  
+
+		        if [ "x`/bin/cat /tmp/link_status`" = "x0" ]; then                                                                                                                                  
+		            #iwpriv ath01 pause_scan 1                                                                                                                                                       
+		            killall -SIGCONT wpa_supplicant > /dev/null                                                                                                                                     
+		            if [ "$($CONFIG get ca_end)" = "1" -o "$($CONFIG get sta_wl_ssid)" != "12345678NETGEAR" ]; then                                                                                 
+		                killall -SIGINT extender-monitor                                                                                                                                                
+		            fi                                                                                                                                                                              
+		        fi                                                                                                                                                                                  
+		                                                                                                                                                                                            
+		        [ $(config get endis_wla_radio) -eq 0 ] && ifconfig ath1 down
+				;;
+		4) #  Fastlane 5G mode
+		        if [ $(config get endis_wl_radio) -eq 0  ];then                                                                                                                                     
+		            ifconfig ath0 up   # fixed the bug when athx is down, will could not scan ssid                                                                                                  
+		            sleep 2                                                                                                                                                                         
+		        fi                                                                                                                                                                                  
+		                                                                                                                                                                                            
+		        iwpriv ath11 pause_scan 0                                                                                                                                                           
+		        iwpriv ath0 pause_scan 0                                                                                                                                                            
+		        if [ "x`/bin/cat /tmp/link_status_5g`" = "x0" ]; then                                                                                                                               
+		            killall -SIGSTOP wpa_supplicant > /dev/null                                                                                                                                     
+		        fi                                                                                                                                                                                  
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "2.4G"  ]; then                                                                  
+                            echo "wlan_scan: Begin scanning fastlane 5G mode vap=ath0 ...." > /dev/console                           
+                            do_scan_action ath0 & 
+		        fi                                                                                                                                                                                  
+		        if [ "$($CONFIG get hid_fastlane_surfing_type)" != "1" -o "$($CONFIG get hid_furfing_mode_type)" = "5G"  ]; then                                                                    
+		            echo "wlan_scan: Begin scanning fastlane 5G mode vap=ath11 timeout=40 ...." > /dev/console                                                                                                                                                        
+			    do_scan_action ath11 40
+		        fi                                                                                                                                                                                  
+		        if [ "x`/bin/cat /tmp/link_status_5g`" = "x0" ]; then                                                                                                                               
+		            iwpriv ath11 pause_scan 1                                                                                                                                                       
+		            killall -SIGCONT wpa_supplicant > /dev/null                                                                                                                                     
+		            if [ "$($CONFIG get ca_end)" = "1" -o "$($CONFIG get sta_wla_ssid)" != "12345678NETGEAR-5G" ]; then                                                                             
+		                killlall -SIGINT extender-monitor                                                                                                                                            
+		            fi                                                                                                                                                                              
+		        fi                                                                                                                                                                                  
+		                                                                                                                                                                                            
+		        [ $(config get endis_wl_radio) -eq 0   ] && ifconfig ath0 down  
+			;;
+		*)
+			echo "wlan_scan: mode value is $mode, not identify it !"
+			exit
+	esac
+}
+
+
+main

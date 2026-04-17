@@ -1,0 +1,299 @@
+<% http_head("EXT_STR0580", "css/timepicker.css", "css/datepicker.css", "js/datepicker.js", "js/jquery.timepicker.js", "js/date.js", "js/schedule.js") %>
+<body class="accessSchedule postSetup twoColumns">
+<% top_bar() %>
+<div class="container sliderWrap">
+<% login_timestamp() %>
+<script>
+<% wireless_schedule_items() %>
+var cur_time = "<% cur_time() %>",
+manual = <% access_file("/tmp/manual_clock") %>,
+auto = <% access_file("/tmp/first_time") %>,
+sel_tz = eval("<% cfg_get("ntp_hidden_select") %>"),
+gui_region = "<% cfg_get("GUI_Region") %>",
+netgear_region = "<% get_firmware_region() %>",
+is_ko_region = ((gui_region == "Korean" && (netgear_region.toUpperCase() == "WW" || netgear_region == "")) || netgear_region.toUpperCase() == "KO") ? 1 : 0,
+is_jp_region = ((gui_region == "Japanese" && (netgear_region.toUpperCase() == "WW" || netgear_region == "")) || netgear_region.toUpperCase() == "JP") ? 1 : 0,
+is_pr_region = ((gui_region == "Chinese" && (netgear_region.toUpperCase() == "WW" || netgear_region == "")) || netgear_region.toUpperCase() == "PR") ? 1 : 0,
+is_eng_region = ((gui_region == "English" && (netgear_region.toUpperCase() == "WW" || netgear_region == "")) || netgear_region.toUpperCase() == "NA") ? 1 : 0,
+is_europe_region = (is_ko_region == 1 || is_jp_region == 1 || is_pr_region == 1 || is_eng_region ==1) ? 0 : 1;
+var selectdays = ["$$schedule_sun", "$$schedule_mon", "$$schedule_tue", "$$schedule_wed", "$$schedule_thu", "$$schedule_fri", "$$schedule_sat"];
+var d = new Date();
+var cur_timezone = d.getTimezoneOffset()/60;
+</script>
+<% cur_menus("accessSchedule") %>
+	    <div id="slider">
+	      <div class="main clearfix">
+	      
+	      
+	      <h1>$$EXT_STR0580</h1>
+	      
+	      <p>$$EXT_STR0632 <b>$$need_set_clock</b> <a href="accessScheduleNote.htm" class="modal" id="learnMore">$$EXT_STR0299</a></p>
+	     
+	<% form_admin("accessScheduleForm", "accessSchedule.htm", "wireless_schedule") %>
+	<% save_timestamp("wireless_schedule", "add_schedule", "del_schedule") %>
+	<input type="hidden" name="schedule_list" id="scheduleList" value="" />
+	<input type="hidden" name="del_item" id="delItem" value="" />
+          <ul class="formElements schedule">
+            <li><hr /></li>
+            <li class="elementsInline">
+              <label><input type="radio" id="asOn" name="onoff" value="1" <% radio_checked("wladv_schedule_enable", "1") %> />$$EXT_STR0633</label>
+              <label><input type="radio" id="asOff" name="onoff" value="0" <% radio_checked("wladv_schedule_enable", "0") %> <% radio_checked("wladv_schedule_enable", "") %> />$$EXT_STR0634</label>
+            </li>
+            <li><hr /></li>
+          </ul>
+            
+          <div id="scheduleWrap" class="schedule hide">
+            <ul class="formElements daysAndTime">
+              <li>
+                <label for="scheduledDays">$$days</label>
+                <select id="scheduledDays" name="scheduled_days">
+                	<option value="0" selected>$$everyday</option>
+                	<option value="1">$$EXT_STR0635</option>
+                	<option value="2">$$EXT_STR0636</option>
+                	<option value="3">$$EXT_STR0637</option>
+                </select>
+              </li>
+              <li>
+                <label for="scheduledTimes">$$time</label>
+                <select id="scheduledTimes" name="scheduled_times">
+                	<option value="0" selected>$$EXT_STR0638</option>
+                	<option value="1">$$EXT_STR0639</option>
+                </select>
+              </li>
+            </ul>
+            <hr />
+            
+	          <ul class="formElements selectDays">
+              <li class="alldays">
+                <div class="timeSelection">
+                  <div> 
+	                  <label><input type="radio" class="allDay" id="allDays" name="all_days" value="0" tabindex="" checked />$$EXT_STR0640</label>
+		  <label><input type="radio" class="selectTimesForDay" id="allFrom" name="all_days" value="1" tabindex="" />$$from_mark</label>
+		  <select id="allFromTime" name="all_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+		  <select id="allToTime" name="all_to_time" class="timeList"></select>
+		</div>
+	</div>  
+      </li>
+      <li class="weekday">
+	<div class="daySelection">  
+	  <input type="checkbox" id="mon" name="mon" value="mon" tabindex="" />
+			  <label for="mon"></label>
+			  <label class="checkBoxLabel" for="mon">$$schedule_mon</label>
+	</div>
+	<div class="timeSelection"> 
+	  <label><input type="radio" class="allDay" id="monAllDay" name="mon_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="monFrom" name="mon_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="monFromTime" name="mon_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="monToTime" name="mon_to_time" class="timeList"></select>
+	</div>  
+      </li>
+      <li class="weekday">
+	<div class="daySelection">
+	  <input type="checkbox" id="tue" name="tue" value="tue" tabindex="" />
+			  <label for="tue"></label>
+			  <label class="checkBoxLabel" for="tue">$$schedule_tue</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="tueAllDay" name="tue_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="tueFrom" name="tue_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="tueFromTime" name="tue_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="tueToTime" name="tue_to_time" class="timeList"></select>
+	</div>  
+      </li>
+      <li class="weekday">
+	<div class="daySelection">
+	  <input type="checkbox" id="wed" name="wed" value="wed" tabindex="" />
+			  <label for="wed"></label>
+			  <label class="checkBoxLabel" for="wed">$$schedule_wed</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="wedAllDay" name="wed_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="wedFrom" name="wed_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="wedFromTime" name="wed_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="wedToTime" name="wed_to_time" class="timeList"></select>
+	</div>
+      </li>
+      <li class="weekday">
+	<div class="daySelection">
+	  <input type="checkbox" id="thu" name="thu" value="thu" tabindex="" />
+			  <label for="thu"></label>
+			  <label class="checkBoxLabel" for="thu">$$schedule_thu</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="thuAllDay" name="thu_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="thuFrom" name="thu_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="thuFromTime" name="thu_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="thuToTime" name="thu_to_time" class="timeList"></select>
+	</div>
+      </li>
+      <li class="weekday">
+	<div class="daySelection">
+	  <input type="checkbox" id="fri" name="fri" value="fri" tabindex="" />
+			  <label for="fri"></label>
+			  <label class="checkBoxLabel" for="fri">$$schedule_fri</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="friAllDay" name="fri_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="friFrom" name="fri_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="friFromTime" name="fri_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="friToTime" name="fri_to_time" class="timeList"></select>
+	</div>
+      </li>
+      <li class="weekend">
+	<div class="daySelection">
+	  <input type="checkbox" id="sat" name="sat" value="sat" tabindex="" />
+			  <label for="sat"></label>
+			  <label class="checkBoxLabel" for="sat">$$schedule_sat</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="satAllDay" name="sat_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="satFrom" name="sat_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="satFromTime" name="sat_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="satToTime" name="sat_to_time" class="timeList"></select>
+	</div> 
+      </li>
+      <li class="weekend">
+	<div class="daySelection">
+	  <input type="checkbox" id="sun" name="sun" value="sun" tabindex="" />
+			  <label for="sun"></label>
+			  <label class="checkBoxLabel" for="sun">$$schedule_sun</label>
+	</div>
+	<div class="timeSelection">
+	  <label><input type="radio" class="allDay" id="sunAllDay" name="sun_times" value="0" tabindex="" checked />$$EXT_STR0640</label>
+	  <label><input type="radio" class="selectTimesForDay" id="sunFrom" name="sun_times" value="1" tabindex="" />$$from_mark</label>
+	  <select id="sunFromTime" name="sun_from_time" class="timeList"></select> <strong>$$to_mark</strong> 
+	  <select id="sunToTime" name="sun_to_time" class="timeList"></select>
+	</div>  
+      </li>
+      <li>
+      	<a class="btn roundCorners controlBtn" id="addBt">$$add_times</a>
+      </li>
+      <li>
+        <h3>$$schedule_table</h3>
+	<p>$$sch_table_tip</p>
+	<div id="schListDiv">
+        <table class="devicesList scheduleList roundCorners" id="schTimeTb" name="sch_time_tb">
+          <thead>
+            <tr>
+              <th>$$from_mark</th>
+              <th>$$to_mark</th>
+              <th>$$days</th>
+              <th>$$del_mark</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+	</div>
+      </li>
+    </ul>
+</div>
+
+    <h3>$$ext_clock</h3>
+    <input type="hidden" name="pc_time" id="pcTime" value="" />
+    <input type="hidden" name="ntpadjust" id="ntpadjust" value="<% cfg_get("ntpadjust") %>" />
+    <input type="hidden" name="hidden_ntpserver" id="hidden_ntpserver" />
+    <input type="hidden" name="hidden_select" id="hidden_select" value="<% cfg_get("ntp_hidden_select") %>" />
+    <hr />
+    <p>$$clock_tip</p>
+		
+    <ul class="formElements">
+    	<li class="elementsInline">
+	    <label><input type="radio" id="autoClock" name="sys_clock" value="0" <% radio_checked("conf_time", "0") %> <% radio_checked("conf_time", "") %> />$$clock_auto</label>
+	    <label><input type="radio" id="manualClock" name="sys_clock" value="1" <% radio_checked("conf_time", "1") %>  />$$clock_manual</label>
+    	</li>
+    </ul>
+    <div class="clockAuto hide">
+	<div>$$ntp_curtime: <span id="cur_time"><% time_format() %></span></div>
+    </div>
+    <div class="clockManual hide">
+    	<label for="synchDate">$$day:</label> <input class="synchDateTime datePicker" type="text" value="" id="synchDate" name="synch_date" readonly="readonly" /> 
+        <label for="synchTime">$$time:</label> <input class="synchDateTime timePicker" type="text" value="" id="synchTime" name="synch_time" />
+	<a id="syncClock">$$EXT_STR0642</a>
+    </div>
+    <div>
+    	<h4>$$email_timezone</h4>
+	<hr />
+	<ul class="formElements">
+	<li>
+	<select name="time_zone" id="timeZone">
+                <option value="GMT+12" selected>$$gmt_12_1</option>
+		<option value="GMT+11" >$$gmt_11</option>
+		<option value="GMT+10" >$$gmt_10</option>
+		<option value="GMT+9" >$$gmt_9</option>
+		<option value="GMT+8" >$$gmt_8</option>
+		<option value="GMT+7" >$$gmt_7_1</option>
+		<option value="GMT+7" >$$gmt_7_2</option>
+		<option value="GMT+6" >$$gmt_6_1</option>
+		<option value="GMT+6" >$$gmt_6_2</option>
+		<option value="GMT+5" >$$gmt_5_1_1</option>
+		<option value="GMT+5" >$$gmt_5_1_2</option>
+		<option value="GMT+5" >$$gmt_5_2</option>
+		<option value="GMT+4" >$$gmt_4</option>
+		<option value="GMT+3:30" >$$gmt_3_1</option>
+		<option value="GMT+3" >$$gmt_3</option>				
+		<option value="GMT+2" >$$gmt_2</option>
+		<option value="GMT+1" >$$gmt_1</option>
+		<option value="GMT-0" >$$gmt_0_1</option>
+		<option value="GMT-0" >$$gmt_0_2</option>
+		<option value="GMT-1" >$$gmt1_1</option>
+		<option value="GMT-1" >$$gmt1_2</option>
+		<option value="GMT-1" >$$gmt1_3</option>	
+		<option value="GMT-1" >$$gmt1_4</option>	
+		<option value="GMT-2" >$$gmt2_1</option>	
+		<option value="GMT-2" >$$gmt2_2</option>
+		<option value="GMT-2" >$$gmt2_3</option>
+		<option value="GMT-3" >$$gmt3_1</option>
+		<option value="GMT-4" >$$gmt4_1</option>
+		<option value="GMT-4" >$$gmt4</option>
+		<option value="GMT-5" >$$gmt5_1</option>
+		<option value="GMT-5:30" >$$gmt5_2_1</option>
+		<option value="GMT-6" >$$gmt6_1</option>
+		<option value="GMT-7" >$$gmt7</option>
+		<option value="GMT-8" >$$gmt8_1_1</option>
+		<option value="GMT-8" >$$gmt8_2_1</option>
+		<option value="GMT-9" >$$gmt9_2</option>
+		<option value="GMT-10" >$$gmt10_1</option>
+		<option value="GMT-10" >$$gmt10_2_1</option>
+		<option value="GMT-10" >$$gmt10_2_2</option>
+		<option value="GMT-11" >$$gmt11_1</option>
+		<option value="GMT-11" >$$gmt11</option>
+		<option value="GMT-12" >$$gmt12_1</option>
+		<option value="GMT-12" >$$gmt12_2</option>
+		<option value="GMT-13" >$$gmt13</option>
+        </select>
+	</li>
+	<li>
+	<input type="checkbox" name="adjust" id="adjust" value="1" <% radio_checked("ntpadjust", "1") %> />
+	<label for="adjust"></label>
+	<label for="adjust" class="checkBoxLabel">$$email_auto_adjust</label>
+	</li>
+	</ul>
+    </div>
+
+          <div class="formButtons bottom">
+            <div class="mobileFooter">
+              <div class="mobileCenterButtons">
+                <div>
+              		<input class="btn primary" type="button" name="save_bt" id="saveBt" value="$$EXT_STR0245">
+              		<input class="btn secondary" type="button" name="reset_bt" id="resetBt"  value="$$EXT_STR0246">
+              	</div>
+            	</div>
+          	</div>
+          </div>
+	    	      
+	      </form>
+	    					
+	    </div> <!-- end main -->
+<% page_footer() %>	    
+</div> <!-- end slider -->
+</div> <!-- end container -->
+<script>
+var wl_conf_mode = "<% cfg_get("wl_conf_mode") %>";
+if ( wl_conf_mode == "0" ) {
+	$('body').remove();
+	top.location.href = "status.htm" + location.search;
+}
+</script>
+</body>
+</html>

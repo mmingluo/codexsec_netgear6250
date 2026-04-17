@@ -1,0 +1,109 @@
+<% cfg_set("hijack_language", "1") %>
+<% http_head("new_ext_setup", "js/lang.js") %>
+<script>
+var netgear_region = "<% get_firmware_region() %>";
+var have_registered = "<% cfg_get("have_registered") %>";
+
+function loadvalue() {
+	if(netgear_region == "PR")
+		document.getElementById("ra_set").style.display="none";
+	if(netgear_region == "NA" || netgear_region == "US" || netgear_region == "AU") {
+		document.forms[0].ra_enable_2[0].checked = true;
+	}
+}
+
+function view_details(target) {
+	if(target == "collect")
+		var url = "collection_details.html";
+	else if(target == "tnc")
+		var url = "simple_tnc_details.html"
+	window.open(url, 'collect_details', 'resizable=1,scrollvars=yes,width=800,height=600,left=400,top=100').focus();
+}
+
+function check_agreement(cf) {
+	if(cf.auto_update_enable_2[0].checked == true)
+		cf.hid_auto_agreement.value = "1";
+	if(cf.ra_enable_2[0].checked == true)
+		cf.hid_collect_agreement.value = "1";
+	cf.submit();
+}
+
+function enable_button() {
+	var cf = document.forms[0];
+	if((cf.auto_update_enable_2[0].checked || cf.auto_update_enable_2[1].checked) && (netgear_region == "PR" || cf.ra_enable_2[0].checked || cf.ra_enable_2[1].checked)) {
+		cf.Apply.className = "apply_bt btn primary";
+		cf.Apply.disabled = false;
+	}
+}
+</script>
+<body onload="loadvalue()">
+<% top_bar_no_lang() %>
+<script>
+<% refresh_timestamp("simple_conditions") %>
+var ts="<% cfg_get("simple_conditions") %>";
+if( have_registered == "1")
+	document.write('<form method="post" action="/apply.cgi?/start.htm timestamp='+ts+'">');
+else
+	document.write('<form method="post" action="/apply.cgi?/new_extender_setup.html timestamp='+ts+'">');
+</script>
+<input type="hidden" name="submit_flag" value="simple_conditions" />
+<% form_submit("apply", +action_url+, "simple_conditions") %>
+<input type="hidden" name="hid_auto_agreement" value="0">
+<input type="hidden" name="hid_collect_agreement" value="0">
+<div id="page_container">
+	<div class="wizard_body_container">
+		<div class="wizard_content_div">
+			<div class="wizard_words_div">
+				<div class="top_link">
+					<a href="#" onclick="view_details('tnc')"><script>document.write(tnc_tos_title)</script> »</a>
+				</div>
+				<div style="clear:both;"></div>
+				<div style="text-align:center;margin-bottom:10px;">
+                                        <img src="img/liteblue.gif" width="100%" height="12">
+				</div>
+				<div class="lines">
+					<h3>$$EXT_STR0935</h3>
+					<div>$$tnc_autoup_enable</div>
+					<div style="margin-top:10px;margin-left:10px;">$$tnc_select_one</div>
+					<div>
+						<div><input type="radio" name="auto_update_enable_2" onclick="enable_button()" value="1"> $$tnc_agree</div>
+						<div><input type="radio" name="auto_update_enable_2" onclick="enable_button()" value="0"> $$tnc_disagree</div>
+					</div>
+				</div>
+				<div id="ra_set">
+				<div style="text-align:center;margin-bottom:10px;">
+                                        <img src="img/liteblue.gif" width="100%" height="12">
+                                </div>
+				<div style="clear:both"></div>
+				<div class="lines">
+					<h3>$$EXT_STR0936</h3>
+					<div><script>document.write(tnc_collect_enable)</script></div>
+					<div style="margin-top:10px;margin-left:10px;">$$tnc_select_one</div>
+					<div>
+						<div><input type="radio" name="ra_enable_2" onclick="enable_button()" value="1"> $$tnc_agree</div>
+						<div><input type="radio" name="ra_enable_2" onclick="enable_button()" value="0"> $$tnc_disagree</div>
+					</div>
+				</div>
+				</div>
+			</div>
+			<div style="text-align:center;">
+				<img src="img/liteblue.gif" width="75%" height="15">
+			</div>
+			<div id="fixedFooter">
+			<div class="container">
+				<footer>
+					<div class="centerButtons">
+						<div class="processButtons">
+							<script>document.write('<input type="button" name="Apply" id="apply" class="apply1_bt btn secondary" value="' + apply_mark + '" onclick="check_agreement(document.forms[0])" disabled>');</script>
+						</div>
+					</div>
+				</footer>
+			</div>
+			</div>
+		</div>
+	</div>
+	<div class="bottom_margin"></div>
+</div>
+</form>
+</body>
+</html>

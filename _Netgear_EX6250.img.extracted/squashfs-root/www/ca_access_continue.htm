@@ -1,0 +1,96 @@
+<% http_head("EXT_STR0252", "js/apmode.js") %>
+<body class="accesspoint setup">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("apRetryForm", "ca_access_connect.htm", "ca_ether") %>
+<input type="hidden" name="ether_ipaddr" id="etherIPAddr" value="0.0.0.0" />
+<input type="hidden" name="ether_subnet" id="etherSubnet" value="0.0.0.0" />
+<input type="hidden" name="ether_gateway" id="etherGateway" value="0.0.0.0" />
+<input type="hidden" name="ether_dnsaddr1" id="etherDNSAddr1" value="0.0.0.0" />
+<input type="hidden" name="ether_dnsaddr2" id="etherDNSAddr2" value="0.0.0.0" />
+<script>
+var ether_get_ip = "<% cfg_get("lan_ipaddr_tmp") %>",
+ether_get_subnet = "<% cfg_get("lan_netmask_tmp") %>",
+ether_get_gateway = "<% cfg_get("lan_gateway_tmp") %>",
+ether_get_dns1 = "<% cfg_get("lan_ether_dns1_tmp") %>",
+ether_get_dns2 = "<% cfg_get("lan_ether_dns2_tmp") %>";
+</script>
+<div id="content">
+	<div class="container">
+		<div class="main">
+		<h1 class="error">$$ap_wiz_network_issue</h1>
+		<ul class="reasons">
+			<li class="hdr">$$ap_wiz_issue1</li>
+			<li class="hdr">$$ap_wiz_issue2</li>
+		</ul>
+		<ul class="formElements marginRetract">
+			<li class="hdr">$$ap_wiz_genie</li>
+			<li><label for="retry"><input type="radio" name="try_again" id="retry" value="1" checked />$$passwd_defpas_y</label></li>
+			<li><label for="notRetry"><input type="radio" name="try_again" id="notRetry" value="0" />$$passwd_defpas_n</label></li>
+		</ul>
+		<div class="sectionIPAddr ipAddress hide">
+			<ul class="formElements">
+				<li>
+					<input type="radio" name="configure" id="configSelf" value="1" checked /><label for="configSelf">$$ap_wiz_no_sel1</label>
+				</li>
+				<li class="divider">
+					<input type="radio" name="configure" id="configStaticIP" value="0" /><label for="configStaticIP">$$ap_wiz_no_sel2</label>
+				</li>
+				<li class="ipAddressInput">
+					<label for="ethr1">$$lan_mark_ip</label>
+					<input type="text" id="ethr1" name="ethr1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr2" name="ethr2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr3" name="ethr3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="ethr4" name="ethr4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="mask1">$$lan_mark_subnet</label>
+					<input type="text" id="mask1" name="mask1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask2" name="mask2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask3" name="mask3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="mask4" name="mask4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="gateway1">$$lan_mark_gateway</label>
+					<input type="text" id="gateway1" name="gateway1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway2" name="gateway2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway3" name="gateway3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="gateway4" name="gateway4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="priAddr1">$$basic_int_primary_dns</label>
+					<input type="text" id="priAddr1" name="pri_addr1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr2" name="pri_addr2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr3" name="pri_addr3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="priAddr4" name="pri_addr4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+				<li class="ipAddressInput">
+					<label for="secAddr1">$$basic_int_second_dns</label>
+					<input type="text" id="secAddr1" name="sec_addr1" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="secAddr2" name="sec_addr2" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="secAddr3" name="sec_addr3" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" /> .
+					<input type="text" id="secAddr4" name="sec_addr4" value="0" class="num" disabled="disabled" size="3" maxlength="3" onFocus="this.select();" onKeyPress="return $.getkey('num',event)" onkeydown="$.keydown(event,this);" onkeyup="$.keyup(event,this);" />
+				</li>
+			</ul>
+		</div>
+		<div>$$ap_sel_static</div>
+		</div>
+	</div>
+</div>
+
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+		<div class='centerButtons'>
+			<div class="processButtons">
+				<a id="backStep" class="btn secondary" href="ca_welcome.htm">$$EXT_STR0247</a>
+				<input id="nextStep" name="next" class="btn primary" type="button" value="$$retry_mark" />
+			</div>
+		</div>
+		</footer>
+	</div>
+</div><!-- end fixed footer -->
+</form>
+</body>
+</html>
+

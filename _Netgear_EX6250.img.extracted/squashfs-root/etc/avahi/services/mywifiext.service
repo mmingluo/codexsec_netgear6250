@@ -1,0 +1,13 @@
+<?xml version="1.0" standalone='no'?><!--*-nxml-*-->
+<!DOCTYPE service-group SYSTEM "avahi-service.dtd">
+<service-group>
+ <name replace-wildcards="yes">%h</name>
+  <service>
+   <type>_mywifiext._tcp</type>
+   <txt-record>txtvers=1</txt-record>
+   <txt-record>mac=0A02938EDE77</txt-record>
+   <txt-record>joined=1</txt-record>
+   <txt-record value-format="binary-hex">devname=4558373330305632</txt-record>
+   <txt-record>modelname=EX7700V2</txt-record>
+  </service>
+</service-group>

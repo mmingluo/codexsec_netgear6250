@@ -1,0 +1,13 @@
+Package: pot
+Version: 4
+Depends: libc, datalib
+Provides: 
+Source: package/pot
+Section: net
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 9321
+Description:  POT

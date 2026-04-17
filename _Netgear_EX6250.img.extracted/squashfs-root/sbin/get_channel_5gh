@@ -1,0 +1,11 @@
+#! /bin/sh 
+
+min_channel=`iwlist ath2 channel |grep Channel |grep -v Frequency |awk '{print $2}' |head -1`
+max_channel=`iwlist ath2 channel |grep Channel |grep -v Frequency |awk '{print $2}' |tail -1`
+
+/bin/config set min_channel_5gh=$min_channel
+/bin/config set max_channel_5gh=$max_channel
+
+#config get min_channel_5gh > /dev/console
+#config get max_channel_5gh > /dev/console
+

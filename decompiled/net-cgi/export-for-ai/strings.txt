@@ -1,0 +1,3031 @@
+# Strings exported from IDA
+# Format: address | length | type | string
+#================================================================================
+
+0x154 | 20 | ASCII | /lib/ld-uClibc.so.0
+0x3b9d | 22 | ASCII | _GLOBAL_OFFSET_TABLE_
+0x3bb3 | 6 | ASCII | _init
+0x3bb9 | 6 | ASCII | _fini
+0x3bbf | 14 | ASCII | __uClibc_main
+0x3bcd | 15 | ASCII | __cxa_finalize
+0x3bdc | 13 | ASCII | __DTOR_END__
+0x3be9 | 20 | ASCII | _Jv_RegisterClasses
+0x3bfd | 10 | ASCII | safe_fork
+0x3c07 | 16 | ASCII | config_invmatch
+0x3c17 | 7 | ASCII | getenv
+0x3c1e | 12 | ASCII | dni_strlcpy
+0x3c2a | 10 | ASCII | host_name
+0x3c34 | 8 | ASCII | ctl_mod
+0x3c3c | 8 | ASCII | upg_mod
+0x3c44 | 10 | ASCII | an_mode_1
+0x3c4e | 10 | ASCII | an_mode_2
+0x3c58 | 10 | ASCII | an_mode_3
+0x3c62 | 12 | ASCII | getopt_long
+0x3c6e | 10 | ASCII | __nprintf
+0x3c78 | 11 | ASCII | config_get
+0x3c83 | 18 | ASCII | get_serial_number
+0x3c95 | 13 | ASCII | config_match
+0x3ca2 | 7 | ASCII | stat64
+0x3ca9 | 16 | ASCII | init_lang_table
+0x3cb9 | 7 | ASCII | stdout
+0x3cc0 | 20 | ASCII | handle_http_request
+0x3cd4 | 6 | ASCII | stdin
+0x3cda | 23 | ASCII | func_important_upgrade
+0x3cf1 | 17 | ASCII | func_auto_detwan
+0x3d02 | 7 | ASCII | writew
+0x3d09 | 9 | ASCII | cat_file
+0x3d12 | 11 | ASCII | dni_strcmp
+0x3d1d | 17 | ASCII | asp_http_refresh
+0x3d2e | 12 | ASCII | post_status
+0x3d3a | 7 | ASCII | unlink
+0x3d41 | 9 | ASCII | get_lang
+0x3d4a | 7 | ASCII | fflush
+0x3d51 | 6 | ASCII | fputs
+0x3d57 | 13 | ASCII | new_lang_tbl
+0x3d64 | 14 | ASCII | do_lang_table
+0x3d72 | 12 | ASCII | refresh_url
+0x3d83 | 9 | ASCII | cgi_exec
+0x3d8c | 18 | ASCII | __stack_chk_guard
+0x3d9e | 10 | ASCII | dni_fgets
+0x3da8 | 11 | ASCII | dni_strlen
+0x3db3 | 6 | ASCII | fgetc
+0x3db9 | 9 | ASCII | cgi_func
+0x3dc2 | 17 | ASCII | __stack_chk_fail
+0x3dd3 | 17 | ASCII | __fgetc_unlocked
+0x3de4 | 8 | ASCII | ts_flag
+0x3dec | 13 | ASCII | refresh_time
+0x3df9 | 11 | ASCII | cgi_commit
+0x3e04 | 11 | ASCII | dni_strstr
+0x3e0f | 21 | ASCII | asp_hijack_noRefresh
+0x3e24 | 12 | ASCII | refresh_top
+0x3e30 | 16 | ASCII | asp_top_refresh
+0x3e40 | 13 | ASCII | verify_image
+0x3e4d | 7 | ASCII | memset
+0x3e54 | 11 | ASCII | tmp_cookie
+0x3e5f | 13 | ASCII | dni_snprintf
+0x3e6c | 22 | ASCII | restore_configuration
+0x3e82 | 8 | ASCII | fopen64
+0x3e8a | 6 | ASCII | fputc
+0x3e90 | 7 | ASCII | fclose
+0x3e97 | 17 | ASCII | __fputc_unlocked
+0x3ea8 | 10 | ASCII | __ctype_b
+0x3eb2 | 16 | ASCII | check_timestamp
+0x3ec2 | 14 | ASCII | config_backup
+0x3ed0 | 7 | ASCII | setenv
+0x3ed7 | 7 | ASCII | gmtime
+0x3ede | 9 | ASCII | strftime
+0x3ee7 | 13 | ASCII | lang_charset
+0x3ef4 | 13 | ASCII | send_headers
+0x3f01 | 18 | ASCII | create_session_id
+0x3f13 | 12 | ASCII | dni_strlcat
+0x3f1f | 15 | ASCII | dni_strcasecmp
+0x3f2e | 9 | ASCII | echo_set
+0x3f37 | 7 | ASCII | do_asp
+0x3f3e | 14 | ASCII | region_search
+0x3f4c | 11 | ASCII | config_set
+0x3f57 | 22 | ASCII | local_postfile_region
+0x3f6d | 13 | ASCII | get_postfile
+0x3f7a | 29 | ASCII | change_language_table_format
+0x3f97 | 11 | ASCII | new_region
+0x3fa2 | 14 | ASCII | config_commit
+0x3fb0 | 15 | ASCII | upgrade_status
+0x3fbf | 10 | ASCII | upg_image
+0x3fc9 | 14 | ASCII | upgrade_image
+0x3fd7 | 13 | ASCII | config_unset
+0x3fe4 | 16 | ASCII | __ctype_toupper
+0x3ff4 | 16 | ASCII | cgi_setregister
+0x4004 | 9 | ASCII | unescape
+0x400d | 14 | ASCII | cgi_setobject
+0x401b | 6 | ASCII | sleep
+0x4021 | 17 | ASCII | print_head_start
+0x4032 | 15 | ASCII | print_head_end
+0x4041 | 12 | ASCII | reset_login
+0x404d | 10 | ASCII | localtime
+0x4057 | 8 | ASCII | do_auth
+0x405f | 6 | ASCII | readw
+0x4065 | 7 | ASCII | fileno
+0x406c | 8 | ASCII | fcntl64
+0x4074 | 13 | ASCII | update_login
+0x4081 | 11 | ASCII | send_login
+0x408c | 19 | ASCII | login_auth_failure
+0x409f | 13 | ASCII | config_state
+0x40ac | 13 | ASCII | wizard_state
+0x40b9 | 12 | ASCII | accept_lang
+0x40c5 | 9 | ASCII | dni_atoi
+0x40ce | 12 | ASCII | remote_addr
+0x40da | 7 | ASCII | strspn
+0x40e1 | 18 | ASCII | ExecuteSoapAction
+0x40f3 | 8 | ASCII | arp_mac
+0x40fb | 12 | ASCII | link_status
+0x4107 | 14 | ASCII | mime_handlers
+0x4115 | 10 | ASCII | http_code
+0x411f | 16 | ASCII | config_uncommit
+0x412f | 9 | ASCII | realpath
+0x4138 | 11 | ASCII | send_error
+0x4143 | 14 | ASCII | do_auth_check
+0x4151 | 15 | ASCII | Is_domain_name
+0x4160 | 15 | ASCII | is_ipv6_domain
+0x416f | 8 | ASCII | realloc
+0x4177 | 7 | ASCII | calloc
+0x417e | 17 | ASCII | use_default_lang
+0x418f | 14 | ASCII | lang_filename
+0x419d | 19 | ASCII | return_to_old_lang
+0x41b0 | 10 | ASCII | cgi_value
+0x41ba | 11 | ASCII | do_setting
+0x41c5 | 11 | ASCII | cgi_action
+0x41d0 | 6 | ASCII | funcs
+0x41d6 | 13 | ASCII | funcs_noauth
+0x41e3 | 13 | ASCII | cmd_wireless
+0x41f0 | 8 | ASCII | cmd_lan
+0x41f8 | 12 | ASCII | cmd_factory
+0x4204 | 11 | ASCII | cmd_reboot
+0x420f | 10 | ASCII | wps_start
+0x4219 | 8 | ASCII | cmd_eth
+0x4221 | 13 | ASCII | ping_webSite
+0x422e | 13 | ASCII | able_coexist
+0x423b | 17 | ASCII | cmd_wifi_restart
+0x424c | 17 | ASCII | cmd_hid_wireless
+0x425d | 14 | ASCII | cmd_ap_static
+0x426b | 8 | ASCII | cmd_led
+0x4273 | 10 | ASCII | cmd_https
+0x427d | 22 | ASCII | cmd_wireless_schedule
+0x4293 | 8 | ASCII | cmd_ntp
+0x429b | 15 | ASCII | cmd_set_region
+0x42aa | 13 | ASCII | cmd_wlacl_on
+0x42b7 | 13 | ASCII | cmd_register
+0x42c4 | 20 | ASCII | cgi_parentalcontrol
+0x42d8 | 20 | ASCII | cmd_parentalcontrol
+0x42ec | 16 | ASCII | cmd_collect_log
+0x42fc | 12 | ASCII | cmd_collect
+0x4308 | 17 | ASCII | cmd_wifi_coexist
+0x4319 | 8 | ASCII | cmd_wps
+0x4321 | 15 | ASCII | Internet_Valid
+0x4330 | 16 | ASCII | active_ppp_link
+0x4340 | 10 | ASCII | connValid
+0x434a | 20 | ASCII | active_bigpond_link
+0x435e | 22 | ASCII | save_upgrade_fail_log
+0x4379 | 22 | ASCII | autoup_download_image
+0x438f | 19 | ASCII | autoup_write_image
+0x43a2 | 18 | ASCII | download_language
+0x43b4 | 18 | ASCII | update_lang_table
+0x43c6 | 20 | ASCII | autoup_control_file
+0x43da | 23 | ASCII | have_important_patches
+0x43f1 | 7 | ASCII | select
+0x43f8 | 10 | ASCII | ppp_alive
+0x4402 | 10 | ASCII | bpa_alive
+0x440c | 22 | ASCII | language_control_file
+0x4422 | 7 | ASCII | alangs
+0x4429 | 8 | ASCII | strrchr
+0x4431 | 17 | ASCII | get_cur_lang_ver
+0x4442 | 10 | ASCII | check_dfs
+0x444c | 13 | ASCII | wl_freq_info
+0x4459 | 9 | ASCII | has_func
+0x4462 | 13 | ASCII | get_cur_time
+0x446f | 24 | ASCII | sed_passphrase_items_js
+0x4487 | 15 | ASCII | sed_ssid_items
+0x4496 | 10 | ASCII | regionlwr
+0x44a0 | 15 | ASCII | get_board_info
+0x44af | 12 | ASCII | init_random
+0x44bb | 13 | ASCII | get_rand_num
+0x44c8 | 10 | ASCII | sed_items
+0x44d2 | 13 | ASCII | delete_end_n
+0x44df | 14 | ASCII | sed_items_xss
+0x44ed | 19 | ASCII | list_nat_items_xss
+0x4500 | 7 | ASCII | ppp_up
+0x4507 | 7 | ASCII | bpa_up
+0x450e | 7 | ASCII | eth_up
+0x4515 | 8 | ASCII | get_mac
+0x451d | 18 | ASCII | update_gui_region
+0x452f | 18 | ASCII | is_default_region
+0x4541 | 23 | ASCII | defualt_version_is_new
+0x4558 | 12 | ASCII | strncasecmp
+0x4564 | 20 | ASCII | check_language_file
+0x4578 | 9 | ASCII | inet_dns
+0x4581 | 10 | ASCII | enable_ap
+0x458b | 15 | ASCII | print_mac_info
+0x459a | 7 | ASCII | strtok
+0x45a6 | 24 | ASCII | handle_recovry_timezone
+0x45be | 7 | ASCII | strchr
+0x45c5 | 13 | ASCII | asp_handlers
+0x45d2 | 7 | ASCII | strlwr
+0x45d9 | 8 | ASCII | sysinfo
+0x45e1 | 14 | ASCII | str_replace_n
+0x45ef | 7 | ASCII | syslog
+0x45f6 | 17 | ASCII | is_weak_password
+0x4607 | 9 | ASCII | evp_data
+0x4610 | 9 | ASCII | dni_ping
+0x4619 | 15 | ASCII | config_set_cgi
+0x4628 | 21 | ASCII | is_valid_http_passwd
+0x463d | 16 | ASCII | is_valid_passwd
+0x464d | 12 | ASCII | update_auth
+0x4659 | 16 | ASCII | is_valid_answer
+0x4669 | 19 | ASCII | check_recovery_pwd
+0x467c | 22 | ASCII | check_recovery_enable
+0x4692 | 15 | ASCII | config_default
+0x46a1 | 14 | ASCII | record_cookie
+0x46af | 11 | ASCII | dni_system
+0x46ba | 11 | ASCII | reg_folder
+0x46c5 | 6 | ASCII | fopen
+0x46cb | 12 | ASCII | region2code
+0x46dc | 7 | ASCII | rename
+0x46e3 | 9 | ASCII | vfprintf
+0x46ec | 11 | ASCII | get_uptime
+0x46f7 | 8 | ASCII | sprintf
+0x46ff | 15 | ASCII | dni_strcasestr
+0x470e | 6 | ASCII | execl
+0x4714 | 6 | ASCII | lseek
+0x471a | 17 | ASCII | SoapRebootSystem
+0x472b | 6 | ASCII | ioctl
+0x4731 | 12 | ASCII | cmp_version
+0x473d | 7 | ASCII | strupr
+0x4744 | 7 | ASCII | malloc
+0x474b | 9 | ASCII | upd_head
+0x4754 | 8 | ASCII | upd_end
+0x475c | 17 | ASCII | firm_version_cro
+0x476d | 20 | ASCII | add_one_update_info
+0x4781 | 20 | ASCII | get_firm_update_tag
+0x4795 | 17 | ASCII | get_download_url
+0x47a6 | 18 | ASCII | download_transfer
+0x47b8 | 6 | ASCII | iconv
+0x47be | 12 | ASCII | release_len
+0x47ca | 12 | ASCII | ftp_connect
+0x47d6 | 10 | ASCII | check_md5
+0x47e0 | 13 | ASCII | ftp_transfer
+0x47ed | 17 | ASCII | __errno_location
+0x47fe | 6 | ASCII | fseek
+0x4804 | 6 | ASCII | fread
+0x480a | 7 | ASCII | fwrite
+0x4811 | 14 | ASCII | language_read
+0x481f | 6 | ASCII | chdir
+0x4825 | 17 | ASCII | language_gz_ball
+0x4836 | 21 | ASCII | language_upgrade_len
+0x484b | 15 | ASCII | partition_buff
+0x485a | 20 | ASCII | language_table_size
+0x486e | 31 | ASCII | language_table_flash_partation
+0x488d | 16 | ASCII | language_update
+0x489d | 17 | ASCII | language_upgrade
+0x48ae | 7 | ASCII | remove
+0x48b5 | 22 | ASCII | language_verification
+0x48cb | 15 | ASCII | language_write
+0x48da | 19 | ASCII | language_table_num
+0x48ed | 16 | ASCII | language_search
+0x48fd | 16 | ASCII | language_reload
+0x490d | 24 | ASCII | set_load_language_table
+0x4925 | 20 | ASCII | save_language_table
+0x4939 | 22 | ASCII | reload_language_table
+0x494f | 15 | ASCII | config_restore
+0x495e | 10 | ASCII | save_time
+0x4968 | 15 | ASCII | do_write_image
+0x4977 | 10 | ASCII | do_reboot
+0x4981 | 18 | ASCII | download_fileinfo
+0x4993 | 21 | ASCII | get_firm_update_info
+0x49a8 | 8 | ASCII | strlowr
+0x49b0 | 7 | ASCII | socket
+0x49b7 | 10 | ASCII | inet_ntop
+0x49c1 | 8 | ASCII | strncpy
+0x49c9 | 6 | ASCII | ftell
+0x49cf | 6 | ASCII | readc
+0x49d5 | 12 | ASCII | wan_if_name
+0x49e1 | 10 | ASCII | eth_alive
+0x49eb | 10 | ASCII | inet_aton
+0x49f5 | 15 | ASCII | get_dst_ipaddr
+0x4a04 | 7 | ASCII | sendto
+0x4a0b | 10 | ASCII | inet_addr
+0x4a15 | 10 | ASCII | dni_popen
+0x4a1f | 7 | ASCII | pclose
+0x4a26 | 9 | ASCII | mac_addr
+0x4a2f | 24 | ASCII | is_valid_wep_passphrase
+0x4a47 | 15 | ASCII | is_valid_wep_5
+0x4a56 | 16 | ASCII | is_valid_wep_13
+0x4a66 | 19 | ASCII | regex_check_format
+0x4a79 | 10 | ASCII | inet_pton
+0x4a83 | 17 | ASCII | is_common_ipaddr
+0x4a94 | 16 | ASCII | is_valid_ipaddr
+0x4aa4 | 15 | ASCII | value_in_array
+0x4ab3 | 13 | ASCII | check_length
+0x4ac0 | 14 | ASCII | passph_to_get
+0x4ace | 9 | ASCII | is_ascii
+0x4ad7 | 15 | ASCII | is_hexadecimal
+0x4ae6 | 9 | ASCII | is_print
+0x4aef | 7 | ASCII | is_int
+0x4af6 | 16 | ASCII | get_region_code
+0x4b06 | 15 | ASCII | conv_items_xss
+0x4b15 | 17 | ASCII | ssid_name_to_get
+0x4b26 | 7 | ASCII | is_num
+0x4b2d | 19 | ASCII | GetUtf8charByteNum
+0x4b40 | 14 | ASCII | GetUtf8Length
+0x4b4e | 9 | ASCII | dni_itoa
+0x4b57 | 17 | ASCII | is_german_french
+0x4b68 | 11 | ASCII | setsockopt
+0x4b73 | 12 | ASCII | getsockname
+0x4b84 | 13 | ASCII | gettimeofday
+0x4b91 | 12 | ASCII | __floatsidf
+0x4b9d | 9 | ASCII | __divdf3
+0x4ba6 | 9 | ASCII | __adddf3
+0x4baf | 7 | ASCII | stderr
+0x4bb6 | 12 | ASCII | __floatsisf
+0x4bc2 | 9 | ASCII | __divsf3
+0x4bcb | 9 | ASCII | __mulsf3
+0x4bd4 | 13 | ASCII | __fixunssfsi
+0x4be1 | 9 | ASCII | __subdf3
+0x4bea | 8 | ASCII | __nedf2
+0x4bf2 | 8 | ASCII | __gtsf2
+0x4bfa | 14 | ASCII | __extendsfdf2
+0x4c08 | 9 | ASCII | __muldf3
+0x4c11 | 13 | ASCII | __truncdfsf2
+0x4c1e | 12 | ASCII | resolve_dns
+0x4c2a | 10 | ASCII | inet_ntoa
+0x4c34 | 7 | ASCII | perror
+0x4c3b | 7 | ASCII | listen
+0x4c42 | 7 | ASCII | accept
+0x4c49 | 7 | ASCII | setbuf
+0x4c50 | 11 | ASCII | output_buf
+0x4c5b | 8 | ASCII | numeric
+0x4c63 | 9 | ASCII | recvfrom
+0x4c6c | 22 | ASCII | is_valid_download_url
+0x4c82 | 14 | ASCII | is_soap_login
+0x4c90 | 17 | ASCII | SendSoapResponse
+0x4ca1 | 20 | ASCII | conv_items_soap_xss
+0x4cb5 | 13 | ASCII | GetNameValue
+0x4cc2 | 11 | ASCII | child_exit
+0x4ccd | 13 | ASCII | is_valid_0_1
+0x4cda | 17 | ASCII | SendSoapRespCode
+0x4ceb | 20 | ASCII | soap_session_delete
+0x4cff | 16 | ASCII | check_soap_lock
+0x4d0f | 20 | ASCII | soap_session_update
+0x4d23 | 24 | ASCII | update_soap_block_table
+0x4d3b | 18 | ASCII | soap_block_delete
+0x4d4d | 13 | ASCII | Base64Encode
+0x4d5a | 19 | ASCII | check_valid_ipaddr
+0x4d6d | 14 | ASCII | check_netmask
+0x4d7b | 16 | ASCII | check_broast_ip
+0x4d8b | 27 | ASCII | config_set_SOAP_parameters
+0x4da6 | 13 | ASCII | child_signal
+0x4db8 | 13 | ASCII | is_valid_1_9
+0x4dc5 | 16 | ASCII | set_soap_action
+0x4dd5 | 23 | ASCII | is_valid_http_username
+0x4dec | 15 | ASCII | is_soap_action
+0x4dfb | 16 | ASCII | config_sta_wlan
+0x4e0b | 19 | ASCII | config_sta_wlan_5g
+0x4e1e | 14 | ASCII | add_semicolon
+0x4e2c | 10 | ASCII | del_items
+0x4e36 | 14 | ASCII | delete_device
+0x4e44 | 11 | ASCII | add_device
+0x4e4f | 12 | ASCII | GetTimeZone
+0x4e5b | 12 | ASCII | Base64Value
+0x4e67 | 13 | ASCII | Base64Decode
+0x4e74 | 14 | ASCII | GetXMLRawFile
+0x4e82 | 14 | ASCII | is_valid_ssid
+0x4e90 | 10 | ASCII | check_mac
+0x4e9a | 12 | ASCII | getJSONcode
+0x4ea6 | 27 | ASCII | cJSON_DeleteItemFromObject
+0x4ec1 | 19 | ASCII | cJSON_GetArraySize
+0x4ed4 | 19 | ASCII | cJSON_GetArrayItem
+0x4ee7 | 20 | ASCII | cJSON_GetObjectItem
+0x4efb | 18 | ASCII | SoapStartWireless
+0x4f0d | 15 | ASCII | show_wifi_list
+0x4f1c | 8 | ASCII | CH_24_G
+0x4f24 | 6 | ASCII | CH_5G
+0x4f2a | 10 | ASCII | CH_DFS_5G
+0x4f34 | 19 | ASCII | available_channels
+0x4f47 | 23 | ASCII | get_ssid_show_in_value
+0x4f5e | 8 | ASCII | reparse
+0x4f66 | 11 | ASCII | get_txrate
+0x4f71 | 16 | ASCII | get_simple_mode
+0x4f81 | 14 | ASCII | get_txrate_5g
+0x4f8f | 11 | ASCII | dni_strdup
+0x4f9a | 20 | ASCII | get_wlan_basic_mode
+0x4fae | 18 | ASCII | get_wlan_wpa_mode
+0x4fc0 | 18 | ASCII | get_wep_auth_type
+0x4fd2 | 7 | ASCII | strcat
+0x4fd9 | 29 | ASCII | get_passphrase_show_in_value
+0x4ff6 | 12 | ASCII | get_wpapass
+0x5002 | 22 | ASCII | set_ssid_show_in_soap
+0x5018 | 28 | ASCII | set_passphrase_show_in_soap
+0x5034 | 14 | ASCII | config_secoff
+0x5042 | 17 | ASCII | config_secwep_5g
+0x5053 | 14 | ASCII | config_secwep
+0x5061 | 19 | ASCII | get_wlan_wpa_index
+0x5074 | 14 | ASCII | config_secwpa
+0x5082 | 17 | ASCII | set_router_nosec
+0x5093 | 18 | ASCII | SoapCheckWireless
+0x50a5 | 19 | ASCII | config_wepkey_byno
+0x50b8 | 15 | ASCII | save_secwep_ap
+0x50c7 | 19 | ASCII | config_temp_secwpa
+0x50da | 22 | ASCII | config_temp_secwpa_5g
+0x50f0 | 20 | ASCII | set_router_wpa_pass
+0x5104 | 21 | ASCII | channel_is_available
+0x5119 | 15 | ASCII | change_channel
+0x5128 | 21 | ASCII | is_valid_soap_region
+0x513d | 18 | ASCII | SetWirelessRegion
+0x514f | 12 | ASCII | stringSplit
+0x515b | 16 | ASCII | soap_aplist_xss
+0x516b | 14 | ASCII | support_modes
+0x5179 | 18 | ASCII | mode_is_supported
+0x518b | 18 | ASCII | set_wlan_wpa_pass
+0x519d | 11 | ASCII | check_mode
+0x51a8 | 16 | ASCII | set_simple_mode
+0x51b8 | 15 | ASCII | set_wlan_nosec
+0x51c7 | 15 | ASCII | gen_md5_passwd
+0x51d6 | 11 | ASCII | check_auth
+0x51e1 | 12 | ASCII | last_access
+0x51ed | 25 | ASCII | check_extender_soap_auth
+0x5206 | 12 | ASCII | allowed_mac
+0x5212 | 12 | ASCII | dni_strncmp
+0x521e | 10 | ASCII | auth_sign
+0x5228 | 15 | ASCII | ParseSoapItems
+0x5237 | 16 | ASCII | parse_soap_auth
+0x5247 | 20 | ASCII | parse_extender_auth
+0x525b | 25 | ASCII | soap_session_lock_handle
+0x5274 | 6 | ASCII | flock
+0x527a | 24 | ASCII | soap_session_lock4write
+0x5292 | 20 | ASCII | soap_session_unlock
+0x52a6 | 23 | ASCII | soap_session_lock4read
+0x52bd | 18 | ASCII | dni_is_begin_with
+0x52cf | 27 | ASCII | get_info_from_session_file
+0x52ea | 10 | ASCII | StrSHA256
+0x52f4 | 15 | ASCII | StrHMAC_SHA256
+0x5303 | 24 | ASCII | soap_session_table_read
+0x531b | 15 | ASCII | soap_login_mac
+0x532a | 17 | ASCII | soap_login_agent
+0x533b | 19 | ASCII | generate_jwt_token
+0x534e | 22 | ASCII | soap_block_table_read
+0x5364 | 9 | ASCII | EVP_sha1
+0x536d | 18 | ASCII | PKCS5_PBKDF2_HMAC
+0x5383 | 11 | ASCII | dni_memcpy
+0x538e | 22 | ASCII | MD5_PBKDF2_HMAC_SHA_1
+0x53a4 | 18 | ASCII | gen_pbkdf2_passwd
+0x53b6 | 12 | ASCII | SOAPActions
+0x53c2 | 19 | ASCII | soap_security_auth
+0x53d5 | 22 | ASCII | check_process_running
+0x53eb | 11 | ASCII | save_limit
+0x53fb | 21 | ASCII | get_speedtest_result
+0x5410 | 8 | ASCII | __eqsf2
+0x5418 | 13 | ASCII | portmap_tail
+0x5425 | 13 | ASCII | portmap_head
+0x5432 | 11 | ASCII | check_port
+0x543d | 14 | ASCII | get_timestamp
+0x544b | 20 | ASCII | asp_hijack_language
+0x545f | 23 | ASCII | asp_http_header_no_doc
+0x5476 | 25 | ASCII | asp_use_browser_language
+0x548f | 9 | ASCII | httphost
+0x5498 | 6 | ASCII | menus
+0x549e | 20 | ASCII | is_valid_soap_radio
+0x54b2 | 9 | ASCII | set_elem
+0x54bb | 16 | ASCII | is_valid_region
+0x54cb | 17 | ASCII | is_valid_sectype
+0x54dc | 22 | ASCII | config_simple_mode_5g
+0x54f2 | 24 | ASCII | is_valid_wps_fail_count
+0x550a | 11 | ASCII | change_wps
+0x5515 | 19 | ASCII | config_simple_mode
+0x5528 | 18 | ASCII | is_valid_wep_encr
+0x553a | 13 | ASCII | is_valid_1_4
+0x5547 | 13 | ASCII | is_valid_wep
+0x5554 | 18 | ASCII | is_valid_wep_auth
+0x5566 | 14 | ASCII | is_valid_mask
+0x5574 | 18 | ASCII | is_valid_run_test
+0x5586 | 17 | ASCII | is_valid_devName
+0x5597 | 14 | ASCII | is_valid_ipv4
+0x55a5 | 25 | ASCII | is_valid_timezone_static
+0x55be | 15 | ASCII | set_ntp_server
+0x55cd | 23 | ASCII | is_valid_wadv_schedule
+0x55e4 | 18 | ASCII | is_exist_schedule
+0x55f6 | 13 | ASCII | check_change
+0x5603 | 16 | ASCII | check_change_5g
+0x5613 | 15 | ASCII | config_wlan_ap
+0x5622 | 18 | ASCII | config_wlan_ap_5g
+0x5634 | 13 | ASCII | config_wladv
+0x5641 | 13 | ASCII | config_ether
+0x564e | 21 | ASCII | set_config_timestamp
+0x5663 | 17 | ASCII | config_wlacl_set
+0x5674 | 17 | ASCII | validate_wps_pin
+0x5685 | 33 | ASCII | change_set_after_change_language
+0x56a6 | 12 | ASCII | mode_string
+0x56b2 | 7 | ASCII | wlname
+0x56b9 | 18 | ASCII | sed_ssid_items_js
+0x56cb | 10 | ASCII | file_size
+0x56d5 | 15 | ASCII | check_ftp_link
+0x56e4 | 17 | ASCII | check_pingResult
+0x56f5 | 21 | ASCII | sed_passphrase_items
+0x570a | 17 | ASCII | ssid_name_to_sec
+0x571b | 14 | ASCII | passph_to_sec
+0x5729 | 19 | ASCII | sed_items_xss_soap
+0x573c | 15 | ASCII | pthread_create
+0x574b | 22 | ASCII | config_get_aplist_xss
+0x5761 | 13 | ASCII | asp_help_box
+0x576e | 13 | ASCII | check_secwep
+0x577b | 13 | ASCII | is_valid_psk
+0x5788 | 17 | ASCII | is_printable_str
+0x5799 | 15 | ASCII | config_an_wlan
+0x57a8 | 26 | ASCII | config_ca_wlan_setting_2g
+0x57c2 | 26 | ASCII | config_ca_wlan_setting_5g
+0x57dc | 6 | ASCII | vfork
+0x57e7 | 6 | ASCII | wait4
+0x57ed | 10 | ASCII | __environ
+0x57f7 | 7 | ASCII | execve
+0x57fe | 9 | ASCII | strerror
+0x5807 | 8 | ASCII | vfscanf
+0x580f | 10 | ASCII | vsnprintf
+0x5819 | 8 | ASCII | regcomp
+0x5821 | 8 | ASCII | regexec
+0x5829 | 9 | ASCII | regerror
+0x5832 | 7 | ASCII | substr
+0x5839 | 8 | ASCII | regfree
+0x5841 | 24 | ASCII | OpenSSL_add_all_digests
+0x5859 | 18 | ASCII | EVP_MD_CTX_create
+0x586b | 11 | ASCII | EVP_sha256
+0x5876 | 18 | ASCII | EVP_DigestInit_ex
+0x5888 | 17 | ASCII | EVP_DigestUpdate
+0x5899 | 19 | ASCII | EVP_DigestFinal_ex
+0x58ac | 19 | ASCII | EVP_MD_CTX_destroy
+0x58bf | 12 | ASCII | EVP_cleanup
+0x58cf | 8 | ASCII | vsscanf
+0x58d7 | 7 | ASCII | getpid
+0x58de | 16 | ASCII | __ctype_tolower
+0x58ee | 8 | ASCII | __eqdf2
+0x58f6 | 7 | ASCII | strcpy
+0x58fd | 8 | ASCII | __ledf2
+0x5905 | 6 | ASCII | floor
+0x590b | 8 | ASCII | __ltdf2
+0x5913 | 8 | ASCII | __gtdf2
+0x591b | 8 | ASCII | __gedf2
+0x5927 | 10 | ASCII | __fixdfsi
+0x5931 | 13 | ASCII | cJSON_Delete
+0x593e | 20 | ASCII | cJSON_ParseWithOpts
+0x5952 | 21 | ASCII | cJSON_AddItemToArray
+0x5967 | 26 | ASCII | cJSON_DetachItemFromArray
+0x5981 | 27 | ASCII | cJSON_DetachItemFromObject
+0x599c | 25 | ASCII | cJSON_ReplaceItemInArray
+0x59b5 | 18 | ASCII | cJSON_CreateArray
+0x59c7 | 19 | ASCII | cJSON_CreateNumber
+0x59da | 19 | ASCII | cJSON_CreateString
+0x59ed | 16 | ASCII | cJSON_Duplicate
+0x59fd | 12 | ASCII | cJSON_Parse
+0x5a09 | 13 | ASCII | libconfig.so
+0x5a16 | 16 | ASCII | libpthread.so.0
+0x5a26 | 10 | ASCII | libm.so.0
+0x5a30 | 16 | ASCII | libssl.so.1.0.0
+0x5a40 | 19 | ASCII | libcrypto.so.1.0.0
+0x5a53 | 14 | ASCII | libgcc_s.so.1
+0x5a61 | 15 | ASCII | ld-uClibc.so.0
+0x5a70 | 7 | ASCII | _ftext
+0x5a77 | 7 | ASCII | _fdata
+0x5a82 | 7 | ASCII | _edata
+0x5a89 | 12 | ASCII | __bss_start
+0x5a95 | 6 | ASCII | _fbss
+0x5a9b | 8 | ASCII | GCC_3.0
+0x55cd0 | 12 | ASCII | cgi_upg_mod
+0x55cdc | 12 | ASCII | cgi_ctl_mod
+0x55ce8 | 11 | ASCII | cgi_mode_1
+0x55cf4 | 14 | ASCII | cgi_an_mode_1
+0x55d04 | 14 | ASCII | cgi_module_id
+0x55d14 | 11 | ASCII | cgi_mode_2
+0x55d20 | 11 | ASCII | cgi_mode_3
+0x55d2c | 14 | ASCII | cgi_an_mode_2
+0x55d3c | 14 | ASCII | cgi_an_mode_3
+0x55d4c | 14 | ASCII | ENV_MODULE_ID
+0x55d5c | 12 | ASCII | ENV_CTL_MOD
+0x55d68 | 12 | ASCII | ENV_UPG_MOD
+0x55d74 | 11 | ASCII | ENV_MODE_1
+0x55d80 | 11 | ASCII | ENV_MODE_2
+0x55d8c | 11 | ASCII | ENV_MODE_3
+0x55d98 | 14 | ASCII | ENV_AN_MODE_1
+0x55da8 | 14 | ASCII | ENV_AN_MODE_2
+0x55db8 | 14 | ASCII | ENV_AN_MODE_3
+0x55dd0 | 264 | ASCII | Usage: net-cgi [OPTIONS]\n\n-c  --auto_upgrade_check	check new firmware on Internet\n-s  --get_serial_number	show serial number \n-i  --important_check           Check firmware and upgrade automatically if found important patches \n-h  --help			Display this help list\n
+0x55ed8 | 16 | ASCII | FW checking ...
+0x55ee8 | 17 | ASCII | agree_auto_up_TC
+0x55efc | 86 | ASCII | FW checking once a week... DUT will upgrade automatically if found important patches.
+0x55f54 | 16 | ASCII | SCRIPT_FILENAME
+0x55f64 | 14 | ASCII | No FILE name!
+0x55f74 | 13 | ASCII | QUERY_STRING
+0x55f84 | 15 | ASCII | REQUEST_METHOD
+0x55f94 | 19 | ASCII | No Request Method!
+0x55fa8 | 30 | ASCII | /tmp/language_table_have_init
+0x55fc8 | 17 | ASCII | /tmp/lang_status
+0x55fdc | 41 | ASCII | echo '1' > /tmp/language_table_have_init
+0x56008 | 19 | ASCII | auto_upgrade_check
+0x5601c | 18 | ASCII | get_serial_number
+0x56030 | 20 | ASCII | /tmp/matched_answer
+0x56044 | 17 | ASCII | passwd_reset.cgi
+0x56058 | 22 | ASCII | user_passwd_help.html
+0x56070 | 49 | ASCII | /sbin/save_collect_console_log.sh > /dev/console
+0x560a4 | 32 | ASCII | /sbin/auth assoc  >/dev/console
+0x560c4 | 23 | ASCII | /tmp/uhttp-upgrade.img
+0x560dc | 16 | ASCII | { "status":"%d"
+0x560ec | 19 | ASCII | incorrect_firmware
+0x56100 | 14 | ASCII | ,"msg":"%s" }
+0x56114 | 11 | ASCII | status.htm
+0x56120 | 29 | ASCII | { "status": "%d", "url":"%s"
+0x56140 | 7 | ASCII | , %s }
+0x56148 | 42 | ASCII | Error: post_func, can not get post buf. \n
+0x56174 | 31 | ASCII | getc time> 5 seconds in %s %d\n
+0x56194 | 42 | ASCII | { "status": "%d", "url":"%s", "wait":"%s"
+0x561c8 | 13 | ASCII | fwUpdate.htm
+0x561d8 | 9 | ASCII | %s?id=%s
+0x561e4 | 25 | ASCII | /tmp/configs-restore.lrp
+0x56200 | 19 | ASCII | /tmp/debug-log.zip
+0x56214 | 24 | ASCII | /tmp/configs-backup.lrp
+0x56234 | 15 | ASCII | backup_restore
+0x56244 | 18 | ASCII | /hardware_version
+0x56258 | 182 | ASCII | <div id="page_container">\n<div id="header">\n<div id="header_top">\n<div class="top_name">\n<div class="title_div"></div>\n<div class="router_name_div">%s%s</div>\n</div>\n</div>\n</div>\n\n
+0x56310 | 13 | ASCII | RangeMax(TM)
+0x56320 | 67 | ASCII | <div class="wizard_body_container">\n<div class="wizard_words_div">
+0x56364 | 56 | ASCII | </div>\n</div>\n<div class="bottom_margin"></div>\n</div>\n
+0x5639c | 10 | ASCII | time_zone
+0x563ac | 26 | ASCII | %a, %d %b %Y %H:%M:%S GMT
+0x563c8 | 11 | ASCII | %s %d %s\r\n
+0x563d4 | 9 | ASCII | HTTP/1.0
+0x563e0 | 13 | ASCII | Server: %s\r\n
+0x563f0 | 13 | ASCII | uhttpd/1.0.0
+0x56400 | 11 | ASCII | Date: %s\r\n
+0x5640c | 30 | ASCII | X-Frame-Options: SAMEORIGIN\r\n
+0x5642c | 33 | ASCII | Content-Type: %s; charset="%s"\r\n
+0x56450 | 20 | ASCII | Connection: close\r\n
+0x56464 | 17 | ASCII | X_REQUESTED_WITH
+0x5647c | 10 | ASCII | text/html
+0x56488 | 15 | ASCII | XMLHttpRequest
+0x56498 | 17 | ASCII | { "reset": "1" }
+0x564ac | 23 | ASCII | <HTML><HEAD>\n<script>\n
+0x564c4 | 12 | ASCII | disable_pwd
+0x564d0 | 36 | ASCII | location.href="status.htm?id=%ld";\n
+0x564f4 | 29 | ASCII | location.href="login.html";\n
+0x56514 | 58 | ASCII | </script>\n</HEAD>\n<BODY bgcolor=#ffffff>\n</body>\n</html>\n
+0x56550 | 6 | ASCII | %d %s
+0x56558 | 265 | ASCII | <HTML><HEAD><TITLE>%d %s</TITLE><LINK rel= stylesheet href= /form.css><META http-equiv=content-type content='text/html; charset=%s'><STYLE type=text/javascript>classes.num.all.fontFamily = Courier; classes.num.all.fontSize = 10pt;</STYLE></HEAD>\n<BODY><H1>%s</H1>\n
+0x56664 | 16 | ASCII | </BODY></HTML>\n
+0x56674 | 12 | ASCII | REMOTE_ADDR
+0x56680 | 16 | ASCII | HTTP_USER_AGENT
+0x56690 | 24 | ASCII | /tmp/AUTH_login_browser
+0x566a8 | 22 | ASCII | /tmp/AUTH_login_error
+0x566c4 | 11 | ASCII | login.html
+0x566d0 | 19 | ASCII | { "expired": "1" }
+0x566e4 | 15 | ASCII | /tmp/gui_debug
+0x566f4 | 17 | ASCII | send_login start
+0x56708 | 115 | ASCII | <HTML><HEAD>\n<script>\nlocation.href="status.htm?id=%ld";\n</script>\n</HEAD>\n<BODY bgcolor=#ffffff>\n</body>\n</html>\n
+0x5677c | 108 | ASCII | <HTML><HEAD>\n<script>\nlocation.href="login.html";\n</script>\n</HEAD>\n<BODY bgcolor=#ffffff>\n</body>\n</html>\n
+0x567e8 | 15 | ASCII | send_login end
+0x567fc | 62 | ASCII | \nincorrect language table file, cannot find the region name.\n
+0x5683c | 11 | ASCII | GUI_Region
+0x56848 | 8 | ASCII | device:
+0x56850 | 43 | ASCII | Too big length %d, are you killing me ?_?\n
+0x56884 | 10 | ASCII | filename=
+0x56890 | 9 | ASCII | WN3050RP
+0x5689c | 18 | ASCII | device:WN3000RPv2
+0x568b0 | 18 | ASCII | device:WN3000RPv3
+0x568c8 | 14 | ASCII | device:EX7300
+0x568d8 | 15 | ASCII | device:R7500v2
+0x568e8 | 28 | ASCII | /tmp/netgear-language-table
+0x56904 | 26 | ASCII | FILE: %s is send failed!\n
+0x56920 | 32 | ASCII | FILE: %s is send successfully!\n
+0x56940 | 12 | ASCII | GUI_Region2
+0x5694c | 32 | ASCII | /tmp/multi_lang/language_region
+0x5696c | 19 | ASCII | Language_Selection
+0x56980 | 33 | ASCII | /sbin/auth deauth  >/dev/console
+0x569a4 | 22 | ASCII | cp /sbin/reboot /tmp/
+0x569bc | 13 | ASCII | updade_check
+0x569cc | 30 | ASCII | FILE: %s is download failed!\n
+0x569ec | 36 | ASCII | FILE: %s is download successfully!\n
+0x56a10 | 12 | ASCII | backup_save
+0x56a1c | 23 | ASCII | [upgrade_image] img:%s
+0x56a34 | 38 | ASCII | Error: can't start to upgrade image!\n
+0x56a5c | 16 | ASCII | upgrade_yes_no=
+0x56a6c | 16 | ASCII | downgrade_flag=
+0x56a7c | 12 | ASCII | blank_state
+0x56a88 | 24 | ASCII | origin_blank_state_flag
+0x56aa0 | 23 | ASCII | flag_use_passwd_digest
+0x56ab8 | 11 | ASCII | dns_hijack
+0x56ac4 | 15 | ASCII | hijack_process
+0x56ad4 | 21 | ASCII | hijack_config_status
+0x56aec | 12 | ASCII | http_passwd
+0x56af8 | 12 | ASCII | PWD_answer1
+0x56b04 | 12 | ASCII | PWD_answer2
+0x56b10 | 19 | ASCII | http_passwd_backup
+0x56b24 | 19 | ASCII | PWD_answer1_backup
+0x56b38 | 19 | ASCII | PWD_answer2_backup
+0x56b4c | 17 | ASCII | first_time_login
+0x56b60 | 16 | ASCII | have_registered
+0x56b70 | 12 | ASCII | /tmp/cookie
+0x56b7c | 14 | ASCII | cookie_backup
+0x56b8c | 7 | ASCII | MANUAL
+0x56b94 | 17 | ASCII | fwupgartriggered
+0x56ba8 | 39 | ASCII | killall -SIGUSR2 aws-iot >/dev/console
+0x56bd0 | 41 | ASCII | Error: post_register, not get post_buf.\n
+0x56bfc | 38 | ASCII | Error: post_apply, not get post_buf.\n
+0x56c24 | 23 | ASCII | /tmp/uboot-upgrade.bin
+0x56c3c | 38 | ASCII | Error: can't start to upgrade uboot!\n
+0x56c64 | 21 | ASCII | Now upgrade u-boot!\n
+0x56c7c | 42 | ASCII | /sbin/mtd write %s /dev/mtd/0 > /dev/null
+0x56ca8 | 28 | ASCII | /sbin/reboot  >/dev/console
+0x56cc4 | 14 | ASCII | pls_wait.html
+0x56cd4 | 296 | ASCII | <HTML><HEAD><LINK rel="stylesheet" href="/style/form.css">\n<link rel="stylesheet" href="/style/hijack_style.css">\n<link rel="stylesheet" href="/style/top_style.css">\n<TITLE> 401 Authorization</TITLE>\n<META http-equiv=content-type content='text/html; charset=%s'>\n<script>\nfunction loadvalue()\n{\n
+0x56dfc | 25 | ASCII | enable_password_recovery
+0x56e18 | 35 | ASCII |         var enable_recovery="%s";\n
+0x56e3c | 15 | ASCII | enter_sn_again
+0x56e4c | 34 | ASCII |         var enter_sn_again="%s";\n
+0x56e70 | 14 | ASCII | last_error_sn
+0x56e80 | 27 | ASCII | 	 var last_error_sn="%s";\n
+0x56e9c | 13 | ASCII | sn_not_match
+0x56eac | 479 | ASCII |         if( enable_recovery == "1" )\n        {\n                document.getElementById("recovery").style.display="";\n		document.getElementById("tip").innerHTML = "%s";\n                if( enter_sn_again == "1" )\n		 {\n			 document.forms[0].serial_num.value=last_error_sn;\n                        alert("%s");\n		 }\n        }\n        else\n        {\n                document.getElementById("recovery").style.display="none";\n        }\n}\n</script>\n</HEAD>\n<body onLoad="loadvalue()">\n
+0x5708c | 22 | ASCII | Router Password Reset
+0x570a4 | 13 | ASCII | unauthorized
+0x570b4 | 14 | ASCII | no_permission
+0x570c4 | 9 | ASCII | enter_sn
+0x570d0 | 8 | ASCII | find_sn
+0x570d8 | 12 | ASCII | cancel_mark
+0x570e4 | 14 | ASCII | continue_mark
+0x570f4 | 488 | ASCII | <h1 id="tip"> %s</h1>\n%s\n\n<div id="recovery" style="display: none">\n<form method="post" action="/apply_noauth.cgi?/unauth.cgi">\n<INPUT type=hidden name=submit_flag value="match_sn">\n<p>%s</p>\n<p>%s <input type="text" size="13" maxlength="13" name="serial_num" value=""><br/>\n%s</p>\n<p><input class="cancel_bt" type='reset' name="Cancel" value=' %s ' onClick='location.href="unauth.cgi";'>&nbsp;&nbsp;\n<input class="apply_bt" type="submit" name="continue" value=" %s "></p></form>\n</div>\n
+0x572dc | 35 | ASCII | We can help you to reset the router
+0x57302 | 82 | ASCII | s admin password. Please complete the information below and click <b>Continue</b>
+0x57354 | 17 | ASCII | %A, %b %d, %Y %T
+0x57368 | 300 | ASCII | <HTML><HEAD>\n<TITLE>Router Password Reset</TITLE>\n<LINK rel="stylesheet" href="/style/form.css">\n<link rel="stylesheet" href="/style/hijack_style.css">\n<link rel="stylesheet" href="/style/top_style.css">\n<META http-equiv=content-type content='text/html; charset=%s'>\n<script>\nfunction loadvalue()\n{\n
+0x57494 | 17 | ASCII | serial_num_match
+0x574a8 | 30 | ASCII | 	location.href="unauth.cgi";\n
+0x574c8 | 22 | ASCII | security_answer_match
+0x574e0 | 41 | ASCII | 	location.href="securityquestions.cgi";\n
+0x5750c | 21 | ASCII | passwd_reset_success
+0x57524 | 42 | ASCII |        location.href="passwd_reset.cgi";\n
+0x57550 | 109 | ASCII | }\n</script>\n<STYLE type="text/css">\nTR{ FONT-FAMILY: Arial;}\n}\n</STYLE>\n</HEAD>\n<body onLoad="loadvalue()">\n
+0x575c0 | 196 | ASCII | <table width='100%%' border=0 cellpadding=0 cellspacing=3 >\n<TR><TD colSpan=2><H1>%s</H1></TD></TR>\n<TR><TD colSpan=2></TD></TR>\n<TR><TD colSpan=2>%s</TD></TR>\n<TR><TD colSpan=2>&nbsp;</TD></TR>\n
+0x57684 | 48 | ASCII | You have successfully reset the admin password.
+0x576b4 | 10 | ASCII | exit_mark
+0x576c0 | 12 | ASCII | login_again
+0x576cc | 384 | ASCII | <TR><TD colSpan=2>&nbsp;</TD></TR>\n<tr><td colSpan=2>%s</td></tr>\n<TR><TD colSpan=2>&nbsp;</TD></TR>\n<TR> <TD colSpan=2>\n<input class='cancel_bt' type='button' name='Exit' value=' %s ' onClick='top.location.href="goodbye.html";'>&nbsp;&nbsp;\n<input class='apply_bt' type='button' name='Login' value=' %s ' onClick="top.location.href='http://www.mywifiext.net'">\n</TD>\n</TR>\n</table>\n
+0x5784c | 80 | ASCII | You can now log into the router using username "admin" and this reset password.
+0x5789c | 17 | ASCII | </body>\n</html>\n
+0x578b0 | 23 | ASCII | /tmp/AUTH_no_need_auth
+0x578c8 | 17 | ASCII | change_user.html
+0x578dc | 17 | ASCII | { "multi": "1" }
+0x578f0 | 17 | ASCII | multi_login.html
+0x57904 | 14 | ASCII | AUTH TIMEOUT!
+0x57914 | 25 | ASCII | /www/change_domain2.html
+0x57930 | 10 | ASCII | start.htm
+0x5793c | 30 | ASCII | /www/list_extender_device.htm
+0x5795c | 18 | ASCII | setup_success.htm
+0x57970 | 23 | ASCII | /www/setup_success.htm
+0x57988 | 13 | ASCII | wl_conf_mode
+0x57998 | 17 | ASCII | /tmp/link_status
+0x579ac | 20 | ASCII | /tmp/link_status_5g
+0x579c0 | 15 | ASCII | /tmp/ip_status
+0x579d0 | 30 | ASCII | /proc/sys/net/ipv4/dns_hijack
+0x579f0 | 18 | ASCII | soap_config_state
+0x57a04 | 17 | ASCII | setup_wizard_tag
+0x57a18 | 12 | ASCII | HTTP_COOKIE
+0x57a24 | 15 | ASCII | CONTENT_LENGTH
+0x57a34 | 21 | ASCII | HTTP_ACCEPT_LANGUAGE
+0x57a4c | 10 | ASCII | HTTP_HOST
+0x57a58 | 15 | ASCII | wan_remote_mac
+0x57a68 | 19 | ASCII | quick_fastlane_dev
+0x57a7c | 12 | ASCII | SOAP_ACTION
+0x57a88 | 16 | ASCII | HTTP_SOAPACTION
+0x57a9c | 10 | ASCII | :service:
+0x57ab4 | 16 | ASCII | mywifiext.local
+0x57acc | 16 | ASCII | not_implemented
+0x57adc | 23 | ASCII | method_not_implemented
+0x57af4 | 16 | ASCII | Not Implemented
+0x57b04 | 9 | ASCII | ncsi.txt
+0x57b10 | 17 | ASCII | www.msftncsi.com
+0x57b24 | 14 | ASCII | mywifiext.net
+0x57b34 | 14 | ASCII | mywifiext.com
+0x57b44 | 16 | ASCII | connect_ext_num
+0x57b5c | 9 | ASCII | httphost
+0x57b68 | 14 | ASCII | %20timestamp=
+0x57b78 | 27 | ASCII | ERROR: timestamp is NULL!\n
+0x57b9c | 9 | ASCII | error400
+0x57ba8 | 9 | ASCII | bad_file
+0x57bb4 | 12 | ASCII | Bad Request
+0x57bc0 | 8 | ASCII | hidden_
+0x57bc8 | 18 | ASCII | first_smart_setup
+0x57be0 | 20 | ASCII | check_password.aspx
+0x57bf4 | 21 | ASCII | register_loading.htm
+0x57c0c | 14 | ASCII | new_extender_
+0x57c1c | 10 | ASCII | conn_flag
+0x57c28 | 17 | ASCII | file:%s,query:%s
+0x57c3c | 16 | ASCII | {"reload": "1"}
+0x57c50 | 8 | ASCII | /www/%s
+0x57c5c | 10 | ASCII | not_found
+0x57c78 | 14 | ASCII | debuginfo.htm
+0x57c88 | 19 | ASCII | currentsetting.htm
+0x57c9c | 25 | ASCII | list_extender_device.htm
+0x57cb8 | 20 | ASCII | usbFolderBrowse.htm
+0x57ccc | 23 | ASCII | StringTableUpload.html
+0x57ce4 | 6 | ASCII | .aspx
+0x57cec | 9 | ASCII | text/css
+0x57d00 | 10 | ASCII | image/gif
+0x57d14 | 11 | ASCII | image/jpeg
+0x57d28 | 10 | ASCII | image/png
+0x57d3c | 14 | ASCII | image/svg+xml
+0x57d4c | 8 | ASCII | lang.js
+0x57d54 | 16 | ASCII | text/javascript
+0x57d64 | 13 | ASCII | register.cgi
+0x57d74 | 10 | ASCII | admin.cgi
+0x57d80 | 9 | ASCII | func.cgi
+0x57d8c | 10 | ASCII | apply.cgi
+0x57d98 | 18 | ASCII | upgrade_check.cgi
+0x57dac | 12 | ASCII | upgrade.cgi
+0x57db8 | 11 | ASCII | backup.cgi
+0x57dc4 | 12 | ASCII | restore.cgi
+0x57dd0 | 12 | ASCII | langupg.cgi
+0x57ddc | 10 | ASCII | debug.cgi
+0x57de8 | 11 | ASCII | text/plain
+0x57e00 | 8 | ASCII | English
+0x57e10 | 12 | ASCII | post_backup
+0x57e1c | 13 | ASCII | get_postfile
+0x57e2c | 12 | ASCII | post_imgupg
+0x57e38 | 11 | ASCII | post_apply
+0x57e44 | 14 | ASCII | post_register
+0x57e54 | 10 | ASCII | post_func
+0x57e60 | 14 | ASCII | do_auth_check
+0x57e70 | 14 | ASCII | /tmp/lg_debug
+0x57e80 | 62 | ASCII | [get_oneline] Failed to realloc the buffer for reading more!\n
+0x57ec0 | 57 | ASCII | [get_oneline] The Last string line, Remove the '"' NOW!\n
+0x57efc | 12 | ASCII | filename:%s
+0x57f08 | 21 | ASCII | /www/languages-en.js
+0x57f20 | 42 | ASCII | Failed to realloc the buffer for struct!\n
+0x57f4c | 37 | ASCII | Reaching to the end of string file.\n
+0x57f74 | 50 | ASCII | It is a comment line or null name: %s, igore it!\n
+0x57fa8 | 38 | ASCII | Can't find the '=', igore this line!\n
+0x57fd0 | 55 | ASCII | Update string table successfully, memory usage: %dKB.\n
+0x58008 | 44 | ASCII | Failed to update the language string table\n
+0x58034 | 57 | ASCII | [use_default_lang] DEFAULT_REGION:%s DEFAULT_LANGUAGE:%s
+0x58070 | 8 | ASCII | English
+0x58078 | 44 | ASCII | init default language table failed, exit !\n
+0x580a4 | 56 | ASCII | not found new language, use prevenient language table.\n
+0x580dc | 59 | ASCII | prevenient region is %s, prevenient  language file is %s \n
+0x58118 | 56 | ASCII | not found prevenient language table, use default table\n
+0x58150 | 22 | ASCII | language file is %s \n
+0x58168 | 10 | ASCII | popped_up
+0x58174 | 13 | ASCII | fw_eventType
+0x58184 | 9 | ASCII | hid_mode
+0x58190 | 13 | ASCII | hid_obsscoex
+0x581a0 | 14 | ASCII | wl0_obss_coex
+0x581b4 | 10 | ASCII | hidd_chan
+0x581c0 | 20 | ASCII | hidden_channel_flag
+0x581d4 | 16 | ASCII | hidd_simple_mod
+0x581e4 | 15 | ASCII | wl_simple_mode
+0x581f4 | 10 | ASCII | firstTime
+0x58200 | 12 | ASCII | thank_login
+0x5820c | 9 | ASCII | lan_dhcp
+0x58218 | 17 | ASCII | redirect_ap_flow
+0x5822c | 15 | ASCII | ap_static_flag
+0x5823c | 11 | ASCII | "msg":"%s"
+0x58248 | 49 | ASCII | AP Continue: Parameters error, please try again!
+0x58284 | 14 | ASCII | wifi_coverage
+0x58294 | 12 | ASCII | update_time
+0x582a0 | 8 | ASCII | usbport
+0x582a8 | 20 | ASCII | open_browser_window
+0x582bc | 12 | ASCII | disk_remove
+0x582c8 | 14 | ASCII | device_update
+0x582d8 | 6 | ASCII | login
+0x582e0 | 12 | ASCII | multi_login
+0x582ec | 16 | ASCII | change_language
+0x582fc | 46 | ASCII | ERROR: timestamp is not matched. t1:%s t2:%s\n
+0x5832c | 12 | ASCII | submit_flag
+0x58338 | 46 | ASCII | Error: cgi_setobject, not found submit_flag.\n
+0x5836c | 25 | ASCII | support_seamless_roaming
+0x58394 | 48 | ASCII | Error: cgi_setregister, not found submit_flag.\n
+0x583c4 | 13 | ASCII | submit_flag=
+0x583d4 | 41 | ASCII | Error: cgi_func, not found submit_flag.\n
+0x58400 | 39 | ASCII | Error: cgi_func, submit_flag is NULL.\n
+0x58428 | 20 | ASCII | auto_upgrade_detwan
+0x5843c | 17 | ASCII | download_confile
+0x58450 | 26 | ASCII | download_language_confile
+0x5846c | 15 | ASCII | download_image
+0x5847c | 12 | ASCII | write_image
+0x58488 | 25 | ASCII | AUTO_upgrade_process.htm
+0x584a4 | 13 | ASCII | cancel_image
+0x584b4 | 13 | ASCII | cancel_check
+0x584c4 | 18 | ASCII | download_language
+0x584d8 | 16 | ASCII | reload_language
+0x584e8 | 13 | ASCII | download_all
+0x584f8 | 18 | ASCII | /tmp/auto_ctlfile
+0x5850c | 16 | ASCII | /tmp/auto_image
+0x5851c | 15 | ASCII | /tmp/uhttp-fin
+0x5852c | 14 | ASCII | fwCheckresult
+0x5853c | 12 | ASCII | No Internet
+0x58548 | 33 | ASCII | Warning, can't execute the CGI.\n
+0x5856c | 36 | ASCII | \nTerminate a process with pid : %d\n
+0x58590 | 33 | ASCII | Downloading image is cancelled!\n
+0x585b4 | 34 | ASCII | Check New Firmware is cancelled!\n
+0x585d8 | 9 | ASCII | register
+0x585e4 | 9 | ASCII | reg_info
+0x585f0 | 9 | ASCII | pwd_help
+0x585fc | 11 | ASCII | secure_pwd
+0x58608 | 18 | ASCII | secure_pwd_remind
+0x5861c | 13 | ASCII | passwd_reset
+0x5862c | 11 | ASCII | thanklogin
+0x58638 | 15 | ASCII | show_statistic
+0x58648 | 7 | ASCII | passwd
+0x58650 | 8 | ASCII | factory
+0x58658 | 7 | ASCII | reboot
+0x58660 | 8 | ASCII | wlan_ap
+0x58668 | 9 | ASCII | wlan_adv
+0x58674 | 14 | ASCII | wifi_settings
+0x58684 | 13 | ASCII | wifi_devices
+0x58694 | 10 | ASCII | wlacl_ctl
+0x586a0 | 14 | ASCII | wlacl_editnum
+0x586b0 | 11 | ASCII | wlacl_edit
+0x586bc | 8 | ASCII | wps_pin
+0x586c4 | 16 | ASCII | stop_wps_status
+0x586d4 | 6 | ASCII | ether
+0x586dc | 25 | ASCII | change_multiPPPoE_status
+0x586f8 | 21 | ASCII | enable_change_string
+0x58710 | 25 | ASCII | wifi_ntgr_hidden_channel
+0x5872c | 9 | ASCII | match_sn
+0x58738 | 18 | ASCII | security_question
+0x58754 | 11 | ASCII | ca_welcome
+0x58760 | 7 | ASCII | ca_vie
+0x58768 | 16 | ASCII | ca_ap_wlan_ssid
+0x58778 | 11 | ASCII | ca_ap_wlan
+0x58784 | 16 | ASCII | ca_wlan_setting
+0x58794 | 13 | ASCII | ca_configure
+0x587a4 | 16 | ASCII | throughput_obss
+0x587b4 | 9 | ASCII | ca_ether
+0x587c0 | 10 | ASCII | conf_mode
+0x587cc | 12 | ASCII | hidden_wlan
+0x587d8 | 21 | ASCII | wifi_channel_coexist
+0x587f0 | 12 | ASCII | collect_log
+0x587fc | 11 | ASCII | debug_info
+0x58808 | 17 | ASCII | restart_wireless
+0x5881c | 12 | ASCII | web_service
+0x58828 | 18 | ASCII | wireless_schedule
+0x5883c | 15 | ASCII | schedule_alert
+0x5884c | 13 | ASCII | add_schedule
+0x5885c | 13 | ASCII | del_schedule
+0x5886c | 7 | ASCII | finish
+0x58874 | 7 | ASCII | notice
+0x5887c | 7 | ASCII | logout
+0x58884 | 9 | ASCII | fastlane
+0x58890 | 18 | ASCII | simple_conditions
+0x588a4 | 16 | ASCII | full_conditions
+0x588b4 | 13 | ASCII | ether_ipaddr
+0x588c4 | 15 | ASCII | lan_ipaddr_tmp
+0x588d4 | 13 | ASCII | ether_subnet
+0x588e4 | 16 | ASCII | lan_netmask_tmp
+0x588f4 | 14 | ASCII | ether_gateway
+0x58904 | 16 | ASCII | lan_gateway_tmp
+0x58914 | 15 | ASCII | ether_dnsaddr1
+0x58924 | 19 | ASCII | lan_ether_dns1_tmp
+0x58938 | 15 | ASCII | ether_dnsaddr2
+0x58948 | 19 | ASCII | lan_ether_dns2_tmp
+0x5895c | 23 | ASCII | wps_aplockdown_forceon
+0x58974 | 15 | ASCII | wps_aplockdown
+0x58984 | 25 | ASCII | var wps_lock_down="%d";\n
+0x589a0 | 19 | ASCII | var upg_mod="%s";\n
+0x589b4 | 10 | ASCII | wl0.1_wep
+0x589c0 | 10 | ASCII | wl0.1_akm
+0x589cc | 13 | ASCII | wl0.1_crypto
+0x589dc | 9 | ASCII | disabled
+0x589e8 | 8 | ASCII | enabled
+0x58a04 | 10 | ASCII | psk psk2 
+0x58a10 | 27 | ASCII | /tmp/determine_wan_success
+0x58a2c | 24 | ASCII | /tmp/determine_wan_fail
+0x58a44 | 34 | ASCII | rm -rf /tmp/determine_wan_success
+0x58a68 | 31 | ASCII | rm -rf /tmp/determine_wan_fail
+0x58a88 | 21 | ASCII | /tmp/firmware_region
+0x58aa0 | 29 | ASCII |  ParentalControlSupported=1 
+0x58ac0 | 8863 | ASCII | var ht20_array = [\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '136(DFS)', '140(DFS)' ], //0 -> Africa\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //1 -> Asia\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '132(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //2 -> Australia\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //3 -> Canada\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)' ], //4 -> Europe\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)' ], //5 -> Israel\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)' ], //6 -> Japan\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //7 -> Korea\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //8 -> Mexico\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //9 -> South America\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //10 -> North America\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //11 -> China\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //12 -> India\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //13 -> Malaysia\n[], //14 -> Middle East (Yemen)\n[ '149', '153', '157', '161', '165' ], //15 -> Middle East (Qatar)\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)' ], //16 -> Middle East(Kuwait)\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //17 -> Middle East (Saudi Arabia)\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)' ], //18 -> Middle East (United Arab Emirates)\n[ '36', '40', '44', '48' ], //19 -> Russia\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161', '165' ], //20 -> Singapore\n[ '56', '60', '64', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '140(DFS)', '149', '153', '157', '161', '165' ], //21 -> Taiwan\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)' ] //22 -> Middle East\n];\nvar ht40_array = [\n[], //0\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '149', '153', '157', '161' ], //1\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '132(DFS)', '136(DFS)', '149', '153', '157', '161' ], //2\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '149', '153', '157', '161' ], //3\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)' ], //4\n[], //5\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)' ], //6\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //7\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //8\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '149', '153', '157', '161' ], //9\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)','120(DFS)','124(DFS)','128(DFS)','132(DFS)','136(DFS)','149', '153', '157', '161' ], //10\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //11\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //12\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //13\n[], //14\n[ '149', '153', '157', '161' ], //15\n[], //16\n[], //17\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)' ], //18\n[ '36', '40', '44', '48' ], //19\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //20\n[ '60', '64', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '132(DFS)', '136(DFS)', '149', '153', '157', '161' ], //21\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)' ] //22\n];\nvar ht80_array = [\n[], //0\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //1\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '149', '153', '157', '161' ], //2\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '149', '153', '157', '161' ], //3\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)' ], //4\n[], //5\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)' ], //6\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //7\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //8\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //9\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //10\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //11\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //12\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //13\n[], //14\n[ '149', '153', '157', '161' ], //15\n[], //16\n[], //17\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)' ], //18\n[ '36', '40', '44', '48' ], //19\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)', '149', '153', '157', '161' ], //20\n[ '60', '64', '100(DFS)', '104(DFS)', '108(DFS)', '112(DFS)', '116(DFS)', '120(DFS)', '124(DFS)', '128(DFS)', '149', '153', '157', '161' ], //21\n[ '36', '40', '44', '48', '52(DFS)', '56(DFS)', '60(DFS)', '64(DFS)' ] //22 -> Middle East\n];\n
+0x5ad60 | 30 | ASCII | var dfs_channel_region="%s";\n
+0x5ad80 | 12 | ASCII | 2,3,4,10,11
+0x5ad8c | 59 | ASCII | $.dfs_region_list = (dfs_channel_region || '').split(',');
+0x5adc8 | 31 | ASCII | var disable_soap_sync_flag=0;\n
+0x5adec | 19 | ASCII | /tmp/upd_firm_info
+0x5ae00 | 27 | ASCII | <b>Release Notes:</b><br/>
+0x5ae1c | 6 | ASCII | <br/>
+0x5ae54 | 7 | ASCII | Monday
+0x5ae5c | 8 | ASCII | Tuesday
+0x5ae64 | 10 | ASCII | Wednesday
+0x5ae70 | 9 | ASCII | Thursday
+0x5ae7c | 7 | ASCII | Friday
+0x5ae84 | 9 | ASCII | Saturday
+0x5ae90 | 7 | ASCII | Sunday
+0x5ae9c | 8 | ASCII | Russian
+0x5aea8 | 23 | ASCII | var welcome_wan_type;\n
+0x5aec0 | 104 | ASCII | var static_ip="";\nvar static_subnet="";\nvar static_gateway="";\nvar static_dns1="";\nvar static_dns2="";\n
+0x5af28 | 69 | ASCII | var account_name=host_name;\nvar domain_name="";\nvar wan_assign="0";\n
+0x5af70 | 320 | ASCII | var pppoe_username="";\nvar pppoe_password="";\nvar pppoe_server="";\nvar pppoe_idle=5;\nvar pppoe_wan_assign="0";\nvar pppoe_static_ip="";\nvar pppoe_dns_assign="0";\nvar pppoe_dns1="";\nvar pppoe_dns2="";\nvar pppoe_eth_ip="";\nvar pppoe_eth_netmask="";\nvar pppoe_eth_gateway="";\nvar pppoe_dual_assign="0";\nvar dual_access="";\n
+0x5b0b0 | 306 | ASCII | var pptp_username="";\nvar pptp_password="";\nvar pptp_idle_time=5;\nvar pptp_local_ipaddr="";\nvar pptp_local_netmask="";\nvar pptp_local_gateway="";\nvar pptp_dns_assign="0";\nvar pptp_dns1="";\nvar pptp_dns2="";\nvar pptp_server_ipaddr="";\nvar pptp_connect_id="";\nvar pptp_wan_assign=0;\nvar pptp_server_FQDN=0;\n
+0x5b1e4 | 306 | ASCII | var l2tp_username="";\nvar l2tp_password="";\nvar l2tp_idle_time=5;\nvar l2tp_local_ipaddr="";\nvar l2tp_local_netmask="";\nvar l2tp_local_gateway="";\nvar l2tp_dns_assign="0";\nvar l2tp_dns1="";\nvar l2tp_dns2="";\nvar l2tp_server_ipaddr="";\nvar l2tp_connect_id="";\nvar l2tp_wan_assign=0;\nvar l2tp_server_FQDN=0;\n
+0x5b318 | 208 | ASCII | var conflict_wanlan="0";\nvar isp_type="0";\nvar mac_spoof="0";\nvar Spoofmac="";\nvar STATIC_DNS="0";\nvar RU_manual_flag="0";\nvar manual_ppp_type="0";\nvar need_auth="";\nvar vpn_server="";\nvar connection_id="";\n
+0x5b3e8 | 35 | ASCII | /sbin/get_channel wifi1 ign_hwmode
+0x5b40c | 21 | ASCII | wds_repeater_basic_a
+0x5b424 | 18 | ASCII | wla_wds_endis_fun
+0x5b43c | 27 | ASCII | var wla_get_channel="%d";\n
+0x5b458 | 23 | ASCII | var ac_router_flag=1;\n
+0x5b470 | 30 | ASCII | var dfs_radar_detect_flag=1;\n
+0x5b490 | 27 | ASCII | var support_ht160_flag=0;\n
+0x5b4ac | 21 | ASCII | var host_name="%s";\n
+0x5b4c4 | 32 | ASCII | var multi_lang_router_flag=%d;\n
+0x5b4e4 | 30 | ASCII | var wps_protect_pin_flag=%d;\n
+0x5b504 | 26 | ASCII | var new_multiple_lang=1;\n
+0x5b520 | 24 | ASCII | var have_smart_mesh=0;\n
+0x5b538 | 12 | ASCII | ENV_AP_MODE
+0x5b544 | 23 | ASCII | var have_ap_wizard=%d\n
+0x5b55c | 25 | ASCII | var wps_pin_support=%d;\n
+0x5b578 | 8 | ASCII | coun_eu
+0x5b588 | 12 | ASCII | wla_country
+0x5b594 | 11 | ASCII | wl_country
+0x5b5a0 | 45 | ASCII | week:%s, month:%s, year:%s, day: %s, time:%s
+0x5b5d0 | 7 | ASCII | Korean
+0x5b5d8 | 9 | ASCII | Japanese
+0x5b5e4 | 8 | ASCII | Chinese
+0x5b5f8 | 17 | ASCII | %s, %s %s, %s %s
+0x5b60c | 17 | ASCII | %s, %s.%s, %s %s
+0x5b620 | 8 | ASCII | January
+0x5b628 | 9 | ASCII | February
+0x5b634 | 6 | ASCII | March
+0x5b63c | 6 | ASCII | April
+0x5b654 | 7 | ASCII | August
+0x5b65c | 10 | ASCII | September
+0x5b668 | 8 | ASCII | October
+0x5b670 | 9 | ASCII | November
+0x5b67c | 9 | ASCII | December
+0x5b688 | 13 | ASCII | schedule_mon
+0x5b698 | 13 | ASCII | schedule_tue
+0x5b6a8 | 13 | ASCII | schedule_wed
+0x5b6b8 | 13 | ASCII | schedule_thu
+0x5b6c8 | 13 | ASCII | schedule_fri
+0x5b6d8 | 13 | ASCII | schedule_sat
+0x5b6e8 | 13 | ASCII | schedule_sun
+0x5b6f8 | 18 | ASCII | basic_station_mac
+0x5b70c | 47 | ASCII | var repeater_wireless_attach_device_mac="%s";\n
+0x5b73c | 45 | ASCII | var repeater_wireless_attach_device_num=%d;\n
+0x5b76c | 25 | ASCII | wla_endis_ssid_broadcast
+0x5b790 | 16 | ASCII | endis_wla_radio
+0x5b7a0 | 15 | ASCII | endis_wl_radio
+0x5b7b0 | 10 | ASCII | %ssectype
+0x5b7bc | 11 | ASCII | %swpa1_psk
+0x5b7c8 | 11 | ASCII | %swpa2_psk
+0x5b7d4 | 11 | ASCII | %swpas_psk
+0x5b7e0 | 18 | ASCII | /firmware_version
+0x5b7f4 | 13 | ASCII | /module_name
+0x5b808 | 50 | ASCII | Firmware=%s%s\rRegion=%s\rModel=%s\rSOAPVersion=3.61
+0x5b83c | 17 | ASCII | \rLoginMethod=2.0
+0x5b850 | 21 | ASCII | \rSOAP_HTTPs_Port=443
+0x5b868 | 19 | ASCII | /tmp/.connect_fail
+0x5b87c | 22 | ASCII | /tmp/have_checked_md5
+0x5b894 | 18 | ASCII | /tmp/have_new_img
+0x5b8a8 | 25 | ASCII | var updateFirmware = 0;\n
+0x5b8c4 | 25 | ASCII | var updateFirmware = 1;\n
+0x5b8e0 | 23 | ASCII | /tmp/have_new_language
+0x5b8f8 | 25 | ASCII | var updateLanguage = 0;\n
+0x5b914 | 25 | ASCII | var updateLanguage = 1;\n
+0x5b930 | 18 | ASCII | /usr/sbin/proftpd
+0x5b944 | 17 | ASCII | var is_ftp = 0;\n
+0x5b958 | 17 | ASCII | var is_ftp = 1;\n
+0x5b96c | 9 | ASCII | selected
+0x5b978 | 33 | ASCII | disabled style="color: #AEAEAE;"
+0x5b99c | 15 | ASCII | /tmp/lang_list
+0x5b9ac | 19 | ASCII | artmtd -r language
+0x5b9c0 | 13 | ASCII | /dev/urandom
+0x5b9d0 | 22 | ASCII | Timestamp:%s, flag:%s
+0x5b9e8 | 23 | ASCII | var new_version="%s";\n
+0x5ba00 | 22 | ASCII | var new_region="%s";\n
+0x5ba18 | 16 | ASCII | var %s%d="%s";\n
+0x5ba28 | 12 | ASCII | var %s=%d;\n
+0x5ba34 | 9 | ASCII | wlaclist
+0x5ba40 | 11 | ASCII | wlaclArray
+0x5ba4c | 10 | ASCII | array_num
+0x5ba58 | 10 | ASCII | wan_proto
+0x5ba64 | 6 | ASCII | pppoe
+0x5ba7c | 8 | ASCII | bigpond
+0x5ba84 | 87 | ASCII | mount | grep ^/dev/sd | sed 's/fuseblk/ntfs/g' |  awk '{print $1,$5}'>/tmp/disk_type.a
+0x5badc | 17 | ASCII | /tmp/disk_type.a
+0x5baf0 | 63 | ASCII | open file /tmp/disk_type.a in function getfilesystem failed !\n
+0x5bb30 | 20 | ASCII | rm /tmp/disk_type.a
+0x5bb44 | 37 | ASCII | [update_gui_region] gui_region = %s\n
+0x5bb6c | 40 | ASCII | /tmp/multi_lang/languages_nonEnglish.js
+0x5bb94 | 53 | ASCII | [lang_filename] region = %s, download_region = %s \n 
+0x5bbcc | 6 | ASCII | UTF-8
+0x5bbd4 | 11 | ASCII | apply_mark
+0x5bbe0 | 922 | ASCII | <html><head>  <meta http-equiv="Refresh" content="%s; url=%s"><link rel="stylesheet" href="/form.css"><meta http-equiv='Content-Type' content='text/html; charset=%s'></head><STYLE type=text/css>BODY { PADDING-RIGHT: 0px; PADDING-LEFT: 0px; BACKGROUND: #ffffff; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px }</STYLE><body bgcolor=#ffffff marginwidth="0" marginheight="0"><TABLE width=100%% height="130" border=0 ><tr><td colspan="2" height=12 background="/darkblue.gif" width="100%%" >&nbsp;</td></tr><tr><td width="77%%" rowspan=4 nowrap background="/settings.gif" style="background-repeat:no-repeat;">&nbsp;</td></tr><tr><td>&nbsp;<b>%s :</b></td></tr><tr><td><select name="lang_avi" size=1 disabled><option> %s </option></td></tr><tr><td height=33%%>&nbsp;&nbsp;<img src="/spacer.gif" width="25" height="18" border="0" alt="" /><input type="submit" value="%s" disabled>&nbsp;&nbsp;</td></tr></table></body></html>
+0x5bf88 | 10 | ASCII | Norwegian
+0x5bf94 | 14 | ASCII | lang_in_flash
+0x5bfa4 | 11 | ASCII | lan_ipaddr
+0x5bfb0 | 12 | ASCII | lan_netmask
+0x5bfbc | 12 | ASCII | lan_gateway
+0x5bfc8 | 8 | ASCII | 0.0.0.0
+0x5bfd0 | 17 | ASCII | /tmp/resolv.conf
+0x5bfe4 | 11 | ASCII | nameserver
+0x5bff0 | 15 | ASCII | lan_ether_dns1
+0x5c000 | 24 | ASCII | var ether_get_ip="%s";\n
+0x5c018 | 28 | ASCII | var ether_get_subnet="%s";\n
+0x5c034 | 29 | ASCII | var ether_get_gateway="%s";\n
+0x5c054 | 26 | ASCII | var ether_get_dns1="%s";\n
+0x5c070 | 9 | ASCII | run_test
+0x5c07c | 30 | ASCII | var %sattach_dev_mac%d="%s";\n
+0x5c09c | 26 | ASCII | var %sattach_dev_num=%d;\n
+0x5c0bc | 31 | ASCII | wlan stainfo > /tmp/wl_att_dev
+0x5c0dc | 22 | ASCII | wds_endis_ip_client_a
+0x5c0f4 | 44 | ASCII | wlanconfig ath2 list sta > /tmp/wla_att_dev
+0x5c120 | 19 | ASCII | wds_repeater_basic
+0x5c134 | 20 | ASCII | wds_endis_ip_client
+0x5c148 | 44 | ASCII | wlanconfig ath1 list sta > /tmp/wla_att_dev
+0x5c174 | 17 | ASCII | /tmp/wla_att_dev
+0x5c188 | 16 | ASCII | /tmp/wl_att_dev
+0x5c198 | 39 | ASCII | wl -i wl0.1 rate > /tmp/get_mode_value
+0x5c1c0 | 20 | ASCII | /tmp/get_mode_value
+0x5c1d4 | 33 | ASCII | password_recovered_timestamp_sec
+0x5c1f8 | 6 | ASCII | GMT-0
+0x5c200 | 29 | ASCII | password_recovered_timestamp
+0x5c220 | 134 | ASCII | <html>\n<head>\n<script language="javascript" type="text/javascript">\nthis.location.href = "%s";</script>\n</head>\n<body></body></html>\n
+0x5c2a8 | 11 | ASCII | mobile_tag
+0x5c2b4 | 16 | ASCII | wizard_pls_wait
+0x5c2c4 | 332 | ASCII | <html>\n<head>\n<meta http-equiv="Refresh" content="%s; url=%s">\n<meta http-equiv="content-type" content='text/html; charset=%s'>\n</head>\n<body bgcolor=#ffffff>\n<div  align="center"><br /><br /><b>%s</b><br /><br /></div>\n<div class="waiting_img_div" align="center"><img src="img/loading-on-white.gif" alt=" " /></div></body></html>\n
+0x5c410 | 15 | ASCII | <html>\n<head>\n
+0x5c420 | 50 | ASCII | <meta http-equiv="Refresh" content="%s; url=%s">\n
+0x5c454 | 399 | ASCII | <meta http-equiv="content-type" content='text/html; charset=%s'>\n</head>\n<body bgcolor=#ffffff>\n<style type="text/css">\nb{\n	FONT-SIZE: 20px; FONT-FAMILY: Arial, Helvetica, Geneva, Swiss, SunSans-Regular, sans-serif\n}\n</style>\n<div  align="center"><br /><br /><b>%s</b><br /><br /></div>\n<div class="waiting_img_div" align="center"><img src="img/loading-on-white.gif" alt=" " /></div></body></html>\n
+0x5c5e4 | 8 | ASCII | cfg_get
+0x5c5ec | 9 | ASCII | cfg_list
+0x5c5f8 | 8 | ASCII | cfg_set
+0x5c600 | 8 | ASCII | cfg_sed
+0x5c608 | 12 | ASCII | cfg_sed_xss
+0x5c614 | 13 | ASCII | cfg_sed_ssid
+0x5c624 | 19 | ASCII | cfg_sed_passphrase
+0x5c638 | 16 | ASCII | cfg_sed_ssid_js
+0x5c648 | 22 | ASCII | cfg_sed_passphrase_js
+0x5c660 | 9 | ASCII | cat_file
+0x5c66c | 11 | ASCII | get_txrate
+0x5c678 | 14 | ASCII | get_txrate_5g
+0x5c688 | 12 | ASCII | cat_rm_file
+0x5c694 | 12 | ASCII | access_file
+0x5c6a0 | 19 | ASCII | http_header_no_doc
+0x5c6b4 | 12 | ASCII | http_header
+0x5c6c0 | 12 | ASCII | func_header
+0x5c6cc | 13 | ASCII | table_header
+0x5c6dc | 19 | ASCII | mobile_body_header
+0x5c6f0 | 16 | ASCII | body_header_alt
+0x5c700 | 14 | ASCII | nobody_header
+0x5c710 | 16 | ASCII | top_body_header
+0x5c720 | 14 | ASCII | noload_header
+0x5c730 | 14 | ASCII | nohelp_header
+0x5c740 | 13 | ASCII | select_check
+0x5c750 | 15 | ASCII | upgrade_status
+0x5c760 | 15 | ASCII | restore_status
+0x5c770 | 14 | ASCII | autoup_status
+0x5c780 | 13 | ASCII | image_status
+0x5c790 | 20 | ASCII | online_image_status
+0x5c7a4 | 13 | ASCII | detwan_valid
+0x5c7b4 | 13 | ASCII | detftp_valid
+0x5c7c4 | 10 | ASCII | wan_valid
+0x5c7d0 | 13 | ASCII | checking_msg
+0x5c7e0 | 16 | ASCII | download_status
+0x5c7f0 | 13 | ASCII | download_msg
+0x5c800 | 17 | ASCII | dfs_radar_detect
+0x5c814 | 8 | ASCII | lan_mac
+0x5c81c | 10 | ASCII | wlan_mode
+0x5c828 | 15 | ASCII | wirless_region
+0x5c838 | 11 | ASCII | is_factory
+0x5c844 | 8 | ASCII | pin_num
+0x5c84c | 19 | ASCII | wps_process_status
+0x5c860 | 15 | ASCII | wps_status_set
+0x5c870 | 7 | ASCII | wl_wps
+0x5c878 | 9 | ASCII | show_wps
+0x5c884 | 8 | ASCII | wla_wps
+0x5c88c | 8 | ASCII | wl_mode
+0x5c894 | 15 | ASCII | hidden_wl_mode
+0x5c8a4 | 14 | ASCII | wl_country_na
+0x5c8b4 | 11 | ASCII | wl_channel
+0x5c8c0 | 14 | ASCII | ap_wl_channel
+0x5c8d0 | 15 | ASCII | ap_wla_channel
+0x5c8e0 | 16 | ASCII | wla_get_channel
+0x5c8f0 | 14 | ASCII | show_security
+0x5c900 | 17 | ASCII | all_mode_strings
+0x5c914 | 12 | ASCII | conn_status
+0x5c920 | 12 | ASCII | status_icon
+0x5c92c | 12 | ASCII | icon_status
+0x5c938 | 10 | ASCII | on_status
+0x5c944 | 11 | ASCII | yes_status
+0x5c950 | 10 | ASCII | conn_name
+0x5c95c | 9 | ASCII | cur_time
+0x5c968 | 14 | ASCII | start_netscan
+0x5c978 | 14 | ASCII | status_signal
+0x5c988 | 13 | ASCII | auth_session
+0x5c998 | 12 | ASCII | ping_result
+0x5c9a4 | 8 | ASCII | lang_en
+0x5c9ac | 10 | ASCII | lang_show
+0x5c9b8 | 13 | ASCII | lang_charset
+0x5c9c8 | 19 | ASCII | lang_change_status
+0x5c9dc | 26 | ASCII | lang_change_status_finish
+0x5c9f8 | 10 | ASCII | check_ftp
+0x5ca04 | 7 | ASCII | commit
+0x5ca0c | 16 | ASCII | enable_ap_orNot
+0x5ca1c | 12 | ASCII | show_uptime
+0x5ca28 | 9 | ASCII | web_flag
+0x5ca34 | 12 | ASCII | get_upg_mod
+0x5ca40 | 19 | ASCII | show_wlan_variable
+0x5ca54 | 14 | ASCII | wlan_web_flag
+0x5ca64 | 20 | ASCII | show_region_support
+0x5ca78 | 20 | ASCII | show_5gchannel_list
+0x5ca8c | 10 | ASCII | check_dfs
+0x5ca98 | 12 | ASCII | ru_web_flag
+0x5caa4 | 21 | ASCII | get_language_version
+0x5cabc | 14 | ASCII | check_version
+0x5cacc | 17 | ASCII | list_attach_name
+0x5cae0 | 17 | ASCII | md5_have_checked
+0x5caf4 | 17 | ASCII | parental_control
+0x5cb08 | 23 | ASCII | list_upgrade_file_info
+0x5cb20 | 15 | ASCII | save_timestamp
+0x5cb30 | 18 | ASCII | refresh_timestamp
+0x5cb44 | 20 | ASCII | get_firmware_region
+0x5cb58 | 28 | ASCII | top_default_select_language
+0x5cb74 | 21 | ASCII | get_browser_language
+0x5cb8c | 15 | ASCII | ca_http_header
+0x5cb9c | 13 | ASCII | wget_netgear
+0x5cbac | 21 | ASCII | hijack_get_timestamp
+0x5cbc4 | 20 | ASCII | hijack_netDetecting
+0x5cbd8 | 13 | ASCII | hijack_title
+0x5cbe8 | 12 | ASCII | form_submit
+0x5cbf4 | 20 | ASCII | hijack_apply_result
+0x5cc08 | 16 | ASCII | hijack_language
+0x5cc18 | 21 | ASCII | hijack_keepHijacking
+0x5cc30 | 21 | ASCII | hijack_stopHijacking
+0x5cc48 | 12 | ASCII | deleteFiles
+0x5cc54 | 20 | ASCII | hijack_success_page
+0x5cc68 | 10 | ASCII | new_setup
+0x5cc74 | 14 | ASCII | help_question
+0x5cc84 | 12 | ASCII | region_name
+0x5cc90 | 14 | ASCII | language_list
+0x5cca0 | 22 | ASCII | cfg_get_inverse_value
+0x5ccb8 | 17 | ASCII | get_upgrade_info
+0x5cccc | 7 | ASCII | get_sn
+0x5ccd4 | 16 | ASCII | get_board_hw_id
+0x5cce4 | 19 | ASCII | get_board_model_id
+0x5ccf8 | 10 | ASCII | fw_region
+0x5cd04 | 13 | ASCII | ssid_abg_msg
+0x5cd14 | 18 | ASCII | passphrase_bg_msg
+0x5cd28 | 18 | ASCII | passphrase_ag_msg
+0x5cd3c | 9 | ASCII | box_head
+0x5cd48 | 8 | ASCII | box_end
+0x5cd50 | 9 | ASCII | help_box
+0x5cd5c | 10 | ASCII | help_head
+0x5cd68 | 12 | ASCII | auto_detwan
+0x5cd74 | 10 | ASCII | conn_fail
+0x5cd80 | 15 | ASCII | bas_ether_info
+0x5cd90 | 16 | ASCII | wlacl_items_xss
+0x5cda0 | 15 | ASCII | det_wan_status
+0x5cdb0 | 16 | ASCII | rm_detwan_files
+0x5cdc0 | 13 | ASCII | sectype_pass
+0x5cdd0 | 30 | ASCII | list_repeater_wireless_device
+0x5cdf0 | 19 | ASCII | list_attach_device
+0x5ce04 | 14 | ASCII | wps_lock_flag
+0x5ce14 | 9 | ASCII | wps_menu
+0x5ce20 | 15 | ASCII | get_link_value
+0x5ce30 | 21 | ASCII | mobile_ca_wl_network
+0x5ce48 | 20 | ASCII | ca_connect_page_set
+0x5ce5c | 23 | ASCII | mobile_wait_for_search
+0x5ce74 | 17 | ASCII | checking_network
+0x5ce88 | 16 | ASCII | wizard_help_box
+0x5ce98 | 9 | ASCII | conf_set
+0x5cea4 | 14 | ASCII | conn_flag_set
+0x5ceb4 | 18 | ASCII | ca_get_wl_sectype
+0x5cec8 | 21 | ASCII | use_browser_language
+0x5cee0 | 17 | ASCII | set_New_Language
+0x5cef4 | 16 | ASCII | current_setting
+0x5cf04 | 18 | ASCII | get_wl_passpharse
+0x5cf18 | 10 | ASCII | lan_alive
+0x5cf24 | 16 | ASCII | option_disabled
+0x5cf34 | 16 | ASCII | option_selected
+0x5cf44 | 14 | ASCII | radio_checked
+0x5cf54 | 12 | ASCII | time_format
+0x5cf60 | 13 | ASCII | time_format1
+0x5cf70 | 16 | ASCII | sch_day_checked
+0x5cf80 | 24 | ASCII | wireless_schedule_items
+0x5cf98 | 23 | ASCII | wireless_schedule_json
+0x5cfb0 | 10 | ASCII | http_head
+0x5cfbc | 16 | ASCII | login_timestamp
+0x5cfcc | 17 | ASCII | login_timestamp2
+0x5cfe0 | 11 | ASCII | form_apply
+0x5cfec | 14 | ASCII | form_register
+0x5cffc | 11 | ASCII | form_admin
+0x5d008 | 10 | ASCII | form_func
+0x5d014 | 8 | ASCII | top_bar
+0x5d01c | 16 | ASCII | top_bar_no_lang
+0x5d02c | 10 | ASCII | cur_menus
+0x5d038 | 12 | ASCII | page_footer
+0x5d044 | 10 | ASCII | alert_upg
+0x5d050 | 12 | ASCII | start_debug
+0x5d05c | 21 | ASCII | list_extender_device
+0x5d078 | 7 | ASCII | German
+0x5d080 | 21 | ASCII | /www/languages-gr.js
+0x5d098 | 8 | ASCII | Deutsch
+0x5d0a4 | 21 | ASCII | /www/languages-pr.js
+0x5d0c8 | 21 | ASCII | /www/languages-jp.js
+0x5d0f0 | 21 | ASCII | /www/languages-ko.js
+0x5d114 | 21 | ASCII | /www/languages-ru.js
+0x5d140 | 8 | ASCII | Spanish
+0x5d148 | 21 | ASCII | /www/languages-sp.js
+0x5d170 | 7 | ASCII | French
+0x5d178 | 21 | ASCII | /www/languages-fr.js
+0x5d19c | 8 | ASCII | Italian
+0x5d1a4 | 21 | ASCII | /www/languages-it.js
+0x5d1bc | 9 | ASCII | Italiano
+0x5d1cc | 8 | ASCII | Swedish
+0x5d1d4 | 21 | ASCII | /www/languages-sv.js
+0x5d1ec | 8 | ASCII | Svenska
+0x5d1f8 | 6 | ASCII | Dutch
+0x5d200 | 21 | ASCII | /www/languages-nl.js
+0x5d218 | 11 | ASCII | Nederlands
+0x5d224 | 6 | ASCII | Greek
+0x5d22c | 21 | ASCII | /www/languages-el.js
+0x5d25c | 6 | ASCII | Czech
+0x5d264 | 21 | ASCII | /www/languages-cs.js
+0x5d28c | 7 | ASCII | Polish
+0x5d294 | 21 | ASCII | /www/languages-pl.js
+0x5d2ac | 7 | ASCII | Polski
+0x5d2b8 | 10 | ASCII | Hungarian
+0x5d2c4 | 21 | ASCII | /www/languages-hu.js
+0x5d2dc | 7 | ASCII | Magyar
+0x5d2e8 | 9 | ASCII | Romanian
+0x5d2f4 | 21 | ASCII | /www/languages-ro.js
+0x5d318 | 8 | ASCII | coun_af
+0x5d320 | 8 | ASCII | coun_as
+0x5d328 | 8 | ASCII | coun_au
+0x5d330 | 8 | ASCII | coun_ca
+0x5d338 | 8 | ASCII | coun_is
+0x5d340 | 8 | ASCII | coun_jp
+0x5d348 | 8 | ASCII | coun_ko
+0x5d350 | 8 | ASCII | coun_mx
+0x5d358 | 8 | ASCII | coun_sa
+0x5d360 | 8 | ASCII | coun_us
+0x5d368 | 6 | ASCII | china
+0x5d374 | 8 | ASCII | coun_me
+0x5d37c | 6 | ASCII | india
+0x5d384 | 9 | ASCII | malaysia
+0x5d394 | 12 | ASCII | EXT_STR0554
+0x5d3a4 | 12 | ASCII | EXT_STR0522
+0x5d3b4 | 12 | ASCII | EXT_STR0560
+0x5d3c4 | 8 | ASCII | coun_ru
+0x5d3cc | 10 | ASCII | singapore
+0x5d3dc | 12 | ASCII | EXT_STR0544
+0x5d3e8 | 17 | ASCII | coun_middle_east
+0x5d480 | 6 | ASCII | admin
+0x5d488 | 7 | ASCII | remote
+0x5d490 | 7 | ASCII | br-lan
+0x5d498 | 65 | ASCII | ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+0x5d4dc | 19 | ASCII | /tmp/AUTH_nullpass
+0x5d4f0 | 14 | ASCII | http_username
+0x5d504 | 20 | ASCII | /tmp/AUTH_http_auth
+0x5d518 | 19 | ASCII | /tmp/AUTH_login_ip
+0x5d530 | 21 | ASCII | /tmp/AUTH_login_time
+0x5d548 | 35 | ASCII | [%s login failure] from source %s,
+0x5d56c | 27 | ASCII | [%s login] from source %s,
+0x5d588 | 20 | ASCII | /tmp/AUTH_login_mac
+0x5d59c | 20 | ASCII | /tmp/AUTH_multi_mac
+0x5d5b0 | 20 | ASCII | /tmp/AUTH_login_dev
+0x5d5c4 | 22 | ASCII | /tmp/AUTH_cur_browser
+0x5d5dc | 13 | ASCII | /tmp/mcookie
+0x5d5ec | 9 | ASCII | dsessid=
+0x5d5f8 | 16 | ASCII | Authinfo:%s, %s
+0x5d608 | 7 | ASCII | pos:%s
+0x5d610 | 26 | ASCII | Checking by client IP ...
+0x5d62c | 21 | ASCII | login_ip:%s, from:%s
+0x5d644 | 7 | ASCII | Basic 
+0x5d64c | 13 | ASCII | guest_enable
+0x5d65c | 15 | ASCII | http_guestname
+0x5d66c | 14 | ASCII | http_guestpwd
+0x5d67c | 6 | ASCII | email
+0x5d684 | 9 | ASCII | password
+0x5d690 | 20 | ASCII | weak_password_check
+0x5d6a4 | 16 | ASCII | hid_remember_me
+0x5d6b4 | 12 | ASCII | EXT_STR0692
+0x5d6c0 | 11 | ASCII | multiLogin
+0x5d6cc | 19 | ASCII | multi_user_warning
+0x5d6e0 | 15 | ASCII | "confirm":"%s"
+0x5d6f0 | 11 | ASCII | ts_old:%ld
+0x5d6fc | 13 | ASCII | manageby_gui
+0x5d70c | 28 | ASCII | "session":"%s", "tmp":"%ld"
+0x5d728 | 15 | ASCII | limit_internet
+0x5d738 | 24 | ASCII | accessScheduleAlert.htm
+0x5d750 | 14 | ASCII | register_flag
+0x5d760 | 16 | ASCII | www.netgear.com
+0x5d770 | 17 | ASCII | /tmp/ping_result
+0x5d784 | 17 | ASCII | Invalid request!
+0x5d798 | 13 | ASCII | new_username
+0x5d7a8 | 8 | ASCII | new_pwd
+0x5d7b0 | 15 | ASCII | no_need_secure
+0x5d7c0 | 22 | ASCII | rootap_link_status_2g
+0x5d7d8 | 22 | ASCII | rootap_link_status_5g
+0x5d7f0 | 14 | ASCII | PWD_question1
+0x5d800 | 14 | ASCII | PWD_question2
+0x5d810 | 16 | ASCII | /tmp/matched_sn
+0x5d820 | 13 | ASCII | pwd_timezone
+0x5d830 | 17 | ASCII | answer_not_match
+0x5d844 | 11 | ASCII | first_name
+0x5d850 | 14 | ASCII | have_reg_info
+0x5d860 | 7 | ASCII | adjust
+0x5d868 | 13 | ASCII | update to %s
+0x5d878 | 11 | ASCII | unauth.cgi
+0x5d884 | 22 | ASCII | securityquestions.cgi
+0x5d89c | 19 | ASCII | passwd_reset_again
+0x5d8b0 | 10 | ASCII | last_name
+0x5d8bc | 15 | ASCII | register_email
+0x5d8cc | 7 | ASCII | contry
+0x5d8d4 | 14 | ASCII | purchase_date
+0x5d8e4 | 15 | ASCII | first_use_date
+0x5d8f4 | 10 | ASCII | sendEmail
+0x5d900 | 11 | ASCII | send_email
+0x5d90c | 9 | ASCII | bookmark
+0x5d918 | 33 | ASCII | wlconf eth1 start  >/dev/console
+0x5d93c | 44 | ASCII | /www/cgi-bin/firewall.sh stop >/dev/console
+0x5d968 | 31 | ASCII | /sbin/printhosts >/dev/console
+0x5d988 | 42 | ASCII | /etc/init.d/net-lan restart >/dev/console
+0x5d9b4 | 45 | ASCII | /www/cgi-bin/firewall.sh start >/dev/console
+0x5d9e4 | 17 | ASCII | lastRebootReason
+0x5d9f8 | 27 | ASCII | /tmp/reboot  >/dev/console
+0x5da14 | 31 | ASCII | wlan updateconf > /dev/console
+0x5da34 | 60 | ASCII | /sbin/wlan down > /dev/console;/sbin/wlan up > /dev/console
+0x5da70 | 40 | ASCII | wlan radio 11g --coext on >/dev/console
+0x5da98 | 41 | ASCII | wlan radio 11g --coext off >/dev/console
+0x5dac4 | 46 | ASCII | wlan down >/dev/console;wlan up >/dev/console
+0x5daf4 | 25 | ASCII | cmd_wps, before system.\n
+0x5db10 | 43 | ASCII | /bin/sh /sbin/wps_button_gui >/dev/console
+0x5db3c | 23 | ASCII | cmd_wps, push button.\n
+0x5db54 | 20 | ASCII | /tmp/wps_client_pin
+0x5db68 | 11 | ASCII | /sbin/wlan
+0x5db74 | 13 | ASCII | --client_pin
+0x5db84 | 18 | ASCII | cmd_wps, pin num\n
+0x5db98 | 34 | ASCII | wlan wps --wps_stop >/dev/console
+0x5dbbc | 17 | ASCII | cmd_wps, cancle\n
+0x5dbd0 | 26 | ASCII | /proc/sys/kernel/hostname
+0x5dbec | 38 | ASCII | /etc/init.d/lltd start  >/dev/console
+0x5dc14 | 48 | ASCII | /www/cgi-bin/firewall.sh restart  >/dev/console
+0x5dc44 | 40 | ASCII | /etc/init.d/dnsmasq stop  >/dev/console
+0x5dc6c | 41 | ASCII | /etc/init.d/dnsmasq start  >/dev/console
+0x5dc98 | 7 | ASCII | led_on
+0x5dca0 | 43 | ASCII | /usr/sbin/led_all_action on > /dev/console
+0x5dccc | 44 | ASCII | /usr/sbin/led_all_action off > /dev/console
+0x5dcf8 | 10 | ASCII | conf_time
+0x5dd04 | 7 | ASCII | pcTime
+0x5dd0c | 33 | ASCII | killall ntpclient > /dev/console
+0x5dd38 | 8 | ASCII | cmd: %s
+0x5dd44 | 10 | ASCII | /bin/date
+0x5dd54 | 11 | ASCII | /bin/touch
+0x5dd60 | 18 | ASCII | /tmp/manual_clock
+0x5dd74 | 18 | ASCII | wireless schedule
+0x5dd88 | 30 | ASCII | /sbin/cmdsched > /dev/console
+0x5dda8 | 46 | ASCII | /sbin/cmdsched_wlan_status 11g > /dev/console
+0x5ddd8 | 16 | ASCII | wlg_onoff_sched
+0x5dde8 | 37 | ASCII | wlan schedule 11g off > /dev/console
+0x5de10 | 36 | ASCII | wlan schedule 11g on > /dev/console
+0x5de34 | 40 | ASCII | /etc/init.d/cron restart > /dev/console
+0x5de5c | 38 | ASCII | /sbin/set-countryregion >/dev/console
+0x5de84 | 14 | ASCII | wl_acl_enable
+0x5de94 | 21 | ASCII | iwpriv ath0 maccmd 3
+0x5deac | 21 | ASCII | iwpriv ath0 maccmd 2
+0x5dec4 | 21 | ASCII | iwpriv ath1 maccmd 3
+0x5dedc | 21 | ASCII | iwpriv ath1 maccmd 2
+0x5def4 | 11 | ASCII | wlaclist%d
+0x5df00 | 17 | ASCII | /usr/sbin/iwpriv
+0x5df1c | 7 | ASCII | addmac
+0x5df24 | 18 | ASCII | 00:00:00:00:00:00
+0x5df40 | 8 | ASCII | kickmac
+0x5df48 | 21 | ASCII | iwpriv ath0 maccmd 0
+0x5df60 | 21 | ASCII | iwpriv ath1 maccmd 0
+0x5df78 | 50 | ASCII | echo 'start to collect console log' >/dev/console
+0x5dfac | 30 | ASCII | echo '1' > /tmp/collect_debug
+0x5dfcc | 50 | ASCII | /sbin/enable_collect_console_log.sh >/dev/console
+0x5e000 | 15 | ASCII | aws_start_flag
+0x5e010 | 24 | ASCII | /etc/init.d/aws restart
+0x5e028 | 15 | ASCII | bandwidth_type
+0x5e038 | 8 | ASCII | uplimit
+0x5e040 | 10 | ASCII | downlimit
+0x5e04c | 14 | ASCII | ookla_uplimit
+0x5e05c | 16 | ASCII | ookla_downlimit
+0x5e06c | 21 | ASCII | /etc/init.d/lighttpd
+0x5e084 | 43 | ASCII | [ get_download_url ] filename: %s, reg: %s
+0x5e0b0 | 10 | ASCII | /%s/%s/%s
+0x5e0bc | 29 | ASCII | [ get_download_url ] url: %s
+0x5e0dc | 31 | ASCII | /sbin/reboot -f  >/dev/console
+0x5e0fc | 20 | ASCII | /tmp/restore_status
+0x5e110 | 31 | ASCII | [autoup_status] value:%d >> %s
+0x5e130 | 18 | ASCII | /tmp/fileinfo.txt
+0x5e150 | 20 | ASCII | [%d-%d-%d %d:%d:%d]
+0x5e164 | 8 | ASCII | %s[%s]:
+0x5e16c | 8 | ASCII | %-25s [
+0x5e174 | 14 | ASCII | Writing Image
+0x5e184 | 10 | ASCII | %s] %3d%%
+0x5e190 | 17 | ASCII | /tmp/ntp_updated
+0x5e1a4 | 59 | ASCII | Not get NTP time temporarily, save uptime instead. %s > %s
+0x5e1e0 | 18 | ASCII | %d_%d.%d_%d:%d:%d
+0x5e1f4 | 19 | ASCII | save time: %s > %s
+0x5e208 | 17 | ASCII | Not match %s!!!\n
+0x5e21c | 30 | ASCII | The image has bad check-sum!\n
+0x5e23c | 12 | ASCII | reboot_flag
+0x5e248 | 16 | ASCII | fork failed...\n
+0x5e258 | 31 | ASCII | This is the parent process...\n
+0x5e278 | 30 | ASCII | This is the child process...\n
+0x5e298 | 13 | ASCII | /sbin/reboot
+0x5e2a8 | 58 | ASCII | /sbin/ledcontrol -n upgrade -c amber -s on  >/dev/console
+0x5e2e4 | 31 | ASCII | /sbin/run-ramfs  >/dev/console
+0x5e304 | 27 | ASCII | nandwrite --input-skip=128
+0x5e32c | 11 | ASCII | /dev/mtd11
+0x5e338 | 58 | ASCII | /sbin/ledcontrol -n upgrade -c amber -s off >/dev/console
+0x5e374 | 11 | ASCII | upg_status
+0x5e380 | 18 | ASCII | auto_upgrade_flag
+0x5e394 | 19 | ASCII | [upg_image] img:%s
+0x5e3a8 | 16 | ASCII | 1. to check img
+0x5e3b8 | 17 | ASCII | fwupgrade_Method
+0x5e3cc | 32 | ASCII | /bin/rm -rf /tmp/upgrade_method
+0x5e3ec | 39 | ASCII | 2. to write img : ONLY_ONE_IMAGE_FLASH
+0x5e414 | 36 | ASCII | /sbin/fw-upgrade-led  >/dev/console
+0x5e438 | 59 | ASCII | /sbin/ledcontrol -n upgrade -c amber -s off  >/dev/console
+0x5e474 | 16 | ASCII | 4. to unlink %s
+0x5e484 | 22 | ASCII | [upg_image] status:%d
+0x5e49c | 27 | ASCII | /firmware_language_version
+0x5e4b8 | 27 | ASCII | StringTable_NonEnglish_Ver
+0x5e4d4 | 21 | ASCII | md5sum %s > /tmp/md5
+0x5e4ec | 16 | ASCII | /usr/bin/md5sum
+0x5e4fc | 6 | ASCII | %c%d=
+0x5e504 | 18 | ASCII |  malloc failed !\n
+0x5e518 | 16 | ASCII | stringtable.dat
+0x5e528 | 21 | ASCII | /tmp/stringtable.dat
+0x5e540 | 27 | ASCII | ping netgear_domain failed
+0x5e55c | 42 | ASCII | Download stringtable.dat successfully!!!\n
+0x5e588 | 21 | ASCII | updates1.netgear.com
+0x5e5a0 | 14 | ASCII | /tmp/auto_url
+0x5e5b0 | 32 | ASCII | echo '1' >/tmp/have_checked_md5
+0x5e5d0 | 21 | ASCII | /tmp/fw_check_status
+0x5e5e8 | 40 | ASCII | fail to download image "%s" from server
+0x5e610 | 16 | ASCII | transfer error\n
+0x5e620 | 14 | ASCII | /tmp/auto_md5
+0x5e630 | 18 | ASCII | Image MD5 failure
+0x5e644 | 11 | ASCII | mtd error\n
+0x5e650 | 6 | ASCII | ww-8m
+0x5e658 | 11 | ASCII | WN3000RPv3
+0x5e664 | 12 | ASCII | %s/%s/%s/%s
+0x5e670 | 27 | ASCII | ftp://updates1.netgear.com
+0x5e68c | 13 | ASCII | fileinfo.txt
+0x5e69c | 46 | ASCII | ftp://updates1.netgear.com/%s/%s/fileinfo.txt
+0x5e6cc | 39 | ASCII | Download fileinfo.txt successfully!!!\n
+0x5e6f4 | 21 | ASCII | %s-%s-language-table
+0x5e70c | 10 | ASCII | -Language
+0x5e718 | 153 | ASCII | ---------------------------------------------\n      language table:  \n	ver =%s\n	file=%s\n	md5 =%s\n	size=%s\n---------------------------------------------\n
+0x5e7b4 | 18 | ASCII | /tmp/lang_version
+0x5e7c8 | 14 | ASCII | /tmp/lang_url
+0x5e7d8 | 14 | ASCII | /tmp/lang_md5
+0x5e7ec | 29 | ASCII | checksum = 0x%02X, len = %d\n
+0x5e80c | 59 | ASCII | At least one of language_read's input parameter is wrong!\n
+0x5e848 | 21 | ASCII | Failed to fopen %s!\n
+0x5e860 | 18 | ASCII | Failed to fseek!\n
+0x5e874 | 31 | ASCII | Failed to fread data from %s!\n
+0x5e894 | 60 | ASCII | At least one of language_write's input parameter is wrong!\n
+0x5e8d0 | 30 | ASCII | Failed to fwrite data to %s!\n
+0x5e8f0 | 19 | ASCII | Failed to open %s\n
+0x5e904 | 39 | ASCII | Could not get MTD device info from %s\n
+0x5e92c | 20 | ASCII | Invalid len value!\n
+0x5e940 | 24 | ASCII | Erasing mtd failed: %s\n
+0x5e958 | 23 | ASCII | Failed to write to %s\n
+0x5e970 | 61 | ASCII | At least one of language_search's input parameter is wrong!\n
+0x5e9b0 | 61 | ASCII | At least one of language_update's input parameter is wrong!\n
+0x5e9f0 | 24 | ASCII | Can not get %s's size!\n
+0x5ea08 | 37 | ASCII | Failed to do language_read from %s!\n
+0x5ea30 | 39 | ASCII | The language gz ball has been broken!\n
+0x5ea60 | 18 | ASCII | failed to chdir!\n
+0x5ea74 | 34 | ASCII | Failed to malloc partition_buff!\n
+0x5ea98 | 31 | ASCII | Failed to do language_update!\n
+0x5eab8 | 37 | ASCII | Failed to do full language_upgrade!\n
+0x5eae0 | 21 | ASCII | Failed to remove %s\n
+0x5eaf8 | 35 | ASCII | Save language table successfully!\n
+0x5eb1c | 39 | ASCII | language table gz ball does not exit!\n
+0x5eb44 | 28 | ASCII | StringTable_download_region
+0x5eb60 | 33 | ASCII | /tmp/multi_lang/language_version
+0x5eb88 | 67 | ASCII | At least one of language_verification's input parameter is wrong!\n
+0x5ebcc | 35 | ASCII | Passed the checksum verification!\n
+0x5ebf0 | 41 | ASCII | Did not pass the checksum verification!\n
+0x5ec1c | 61 | ASCII | At least one of language_reload's input parameter is wrong!\n
+0x5ec5c | 38 | ASCII | Failed to pass language_verification\n
+0x5ec84 | 20 | ASCII | It is invalid len!\n
+0x5ec98 | 36 | ASCII | Failed to do language_write to %s!\n
+0x5ecbc | 9 | ASCII | /bin/tar
+0x5ecd4 | 12 | ASCII | 's/%s/%s/g'
+0x5ece0 | 9 | ASCII | /bin/sed
+0x5ecf0 | 27 | ASCII | It is not a valid region!\n
+0x5ed0c | 31 | ASCII | The abbreviation of %s is %s!\n
+0x5ed2c | 18 | ASCII | Failed to chdir!\n
+0x5ed40 | 32 | ASCII | Failed to malloc partition_buff
+0x5ed60 | 41 | ASCII | Didn't find the language table we need!\n
+0x5ed8c | 29 | ASCII | Failed to do language_read!\n
+0x5edac | 31 | ASCII | Failed to do language_reload!\n
+0x5edcc | 72 | ASCII | /bin/mv /tmp/netgear-language-table /tmp/pre_language_table > /dev/null
+0x5ee14 | 84 | ASCII | dd if=/tmp/pre_language_table of=/tmp/language_table.tar.gz bs=1 skip=0 > /dev/null
+0x5ee68 | 48 | ASCII | /bin/rm -rf /tmp/pre_language_table > /dev/null
+0x5ee98 | 54 | ASCII | Download /tmp/netgear-language-table successfully!!!\n
+0x5eed0 | 18 | ASCII | record cookie: %s
+0x5eee4 | 9 | ASCII | t_cookie
+0x5eef0 | 16 | ASCII | set t_cookie=%s
+0x5ef00 | 46 | ASCII | Error: can't start to restore configuration!\n
+0x5ef30 | 13 | ASCII | http_auth:%s
+0x5ef40 | 12 | ASCII | new_auth:%s
+0x5ef4c | 15 | ASCII | update_time_ra
+0x5ef5c | 29 | ASCII | [autoup_write_image] ret: %d
+0x5ef7c | 24 | ASCII | [download_new_firmware]
+0x5ef94 | 32 | ASCII | [download_new_firmware] ret: %d
+0x5efb4 | 19 | ASCII | [firmware_upgrade]
+0x5efc8 | 27 | ASCII | [firmware_upgrade] ret: %d
+0x5efe4 | 37 | ASCII | [ download_fileinfo ] reg_folder: %s
+0x5f00c | 47 | ASCII | [ download_fileinfo ] retry !!! reg_folder: %s
+0x5f03c | 11 | ASCII | check_time
+0x5f048 | 16 | ASCII | internet valid\n
+0x5f058 | 27 | ASCII | ping NETGEAR_DOMAIN failed
+0x5f074 | 39 | ASCII | [ERROR] Download fileinfo.txt fail!!!\n
+0x5f09c | 22 | ASCII | iconv fileinfo failed
+0x5f0b4 | 6 | ASCII | Major
+0x5f0c4 | 140 | ASCII | ---------------------------------------------\n	firmware:\n	ver =%s\n	file=%s\n	md5 =%s\n	size=%s\n---------------------------------------------\n
+0x5f150 | 18 | ASCII | /tmp/auto_version
+0x5f164 | 15 | ASCII | /tmp/auto_size
+0x5f174 | 16 | ASCII | installfwstatus
+0x5f184 | 44 | ASCII | Current firmware version:%s, new version:%s
+0x5f1b0 | 25 | ASCII | rm -rf /tmp/have_new_img
+0x5f1cc | 25 | ASCII | rm -rf /tmp/auto_version
+0x5f1e8 | 39 | ASCII | [autoup_control_file] check_status: %d
+0x5f210 | 21 | ASCII | [check_new_firmware]
+0x5f228 | 45 | ASCII | d2 -c general[0].RegionName %s >/dev/console
+0x5f258 | 28 | ASCII | d2 -c general[0].RegionName
+0x5f274 | 21 | ASCII | [set_region] %s (%s)
+0x5f28c | 11 | ASCII | CHECK_AUTO
+0x5f298 | 22 | ASCII | CHECK_ON_DEMAND_UPAPP
+0x5f2b0 | 20 | ASCII | CHECK_ON_DEMAND_GUI
+0x5f2c4 | 36 | ASCII | [ get_call_reason ] call_reason: %s
+0x5f2e8 | 23 | ASCII | /tmp/cloud_upgrade_url
+0x5f300 | 24 | ASCII | /tmp/cloud_upgrade_path
+0x5f318 | 80 | ASCII | [get_cloud_url] Try to get url No.%d time!!!!!! call_reason(%s) module_name(%s)
+0x5f368 | 24 | ASCII | /tmp/cloud_backend_info
+0x5f380 | 27 | ASCII | /usr/sbin/control-firmware
+0x5f39c | 42 | ASCII | [get_cloud_url] not get API Result cat %s
+0x5f3c8 | 9 | ASCII | No Error
+0x5f3d4 | 16 | ASCII | 	1 No Error: %s
+0x5f3e4 | 23 | ASCII | /tmp/cloud_backend_log
+0x5f3fc | 11 | ASCII | 	[LOG]: %s
+0x5f408 | 8 | ASCII | "url":"
+0x5f410 | 32 | ASCII | 	Successfully receive url: "%s"
+0x5f430 | 8 | ASCII | Error: 
+0x5f438 | 13 | ASCII | 	2 Error: %s
+0x5f448 | 10 | ASCII | Dal Error
+0x5f454 | 24 | ASCII | Library not Initialized
+0x5f46c | 19 | ASCII | Connection Timeout
+0x5f480 | 25 | ASCII | Cannot Connect to Server
+0x5f49c | 18 | ASCII | Not a Valid Input
+0x5f4b0 | 23 | ASCII | Library Internal Error
+0x5f4c8 | 28 | ASCII | No URL Received From Server
+0x5f4e4 | 7 | ASCII | 	3 EOF
+0x5f4ec | 12 | ASCII | 	4 continue
+0x5f4f8 | 44 | ASCII | [ get_cloud_url ] (%s) try %d time, ret: %d
+0x5f524 | 41 | ASCII | cur_major(%s %s %s), new_major(%s %s %s)
+0x5f550 | 57 | ASCII | [have_important_patches] curver: %s, newver: %s, ret: %d
+0x5f58c | 29 | ASCII | [check_and_upgrade] type: %s
+0x5f5ac | 30 | ASCII | firmware upgrade: daily check
+0x5f5cc | 58 | ASCII | [check_and_upgrade] >> ERROR in Step 1: download fileinfo
+0x5f608 | 58 | ASCII | [check_and_upgrade] >> ERROR in Step 2: download firmware
+0x5f644 | 52 | ASCII | [check_and_upgrade] >> ERROR in Step 3: write image
+0x5f678 | 38 | ASCII | [check_and_upgrade] type: %s, ret: %d
+0x5f6a0 | 10 | ASCII | /dev/mtd7
+0x5f6ac | 13 | ASCII | AABBCCDDXXXX
+0x5f6bc | 19 | ASCII | language_table.tar
+0x5f6d0 | 22 | ASCII | language_table.tar.gz
+0x5f70c | 7 | ASCII | normal
+0x5f72c | 7 | ASCII | Danish
+0x5f748 | 10 | ASCII | Slovenian
+0x5f758 | 11 | ASCII | Portuguese
+0x5f770 | 8 | ASCII | Finnish
+0x5f77c | 7 | ASCII | Slovak
+0x5f788 | 10 | ASCII | Brazilian
+0x5f798 | 8 | ASCII | Turkish
+0x5f7b0 | 22 | ASCII | /tmp/upgrade_fail_log
+0x5f7d0 | 26 | ASCII | /tmp/upgrade_fail_log.old
+0x5f7f0 | 6 | ASCII | false
+0x5f834 | 14 | ASCII | /proc/net/arp
+0x5f844 | 17 | ASCII | /tmp/port_status
+0x5f858 | 21 | ASCII | /etc/ppp/ppp0-status
+0x5f878 | 14 | ASCII | /tmp/bpa_info
+0x5f888 | 13 | ASCII | wan_pptp_mtu
+0x5f898 | 13 | ASCII | wan_dhcp_mtu
+0x5f8a8 | 14 | ASCII | wan_pppoe_mtu
+0x5f8b8 | 13 | ASCII | wan_l2tp_mtu
+0x5f8c8 | 15 | ASCII | wan_mulppp_mtu
+0x5f8d8 | 14 | ASCII | internet_type
+0x5f8e8 | 18 | ASCII | internet_ppp_type
+0x5f8fc | 18 | ASCII | /tmp/wds_conflict
+0x5f910 | 9 | ASCII | Received
+0x5f91c | 30 | ASCII | ifconfig >/tmp/test_enable_ap
+0x5f93c | 15 | ASCII | /tmp/enable_ap
+0x5f94c | 15 | ASCII | /sbin/ifconfig
+0x5f95c | 6 | ASCII | |grep
+0x5f964 | 7 | ASCII | ^wifi0
+0x5f96c | 7 | ASCII | ^wifi1
+0x5f974 | 28 | ASCII | /proc/net/ip_conntrack_scan
+0x5f990 | 8 | ASCII | TCP/UDP
+0x5f998 | 16 | ASCII | wan_dhcp_server
+0x5f9a8 | 15 | ASCII | /tmp/sn-setted
+0x5f9b8 | 40 | ASCII | update_extender_status.sh >/dev/console
+0x5f9e0 | 13 | ASCII | /tmp/rate_2g
+0x5f9f0 | 13 | ASCII | /tmp/rate_5g
+0x5fa00 | 9 | ASCII | \n ts:%ld
+0x5fa0c | 10 | ASCII | /bin/echo
+0x5fa18 | 18 | ASCII | Extr_local_mac:%s
+0x5fa2c | 28 | ASCII | NETGEAR_Extr_%s_%s_password
+0x5fa48 | 25 | ASCII | NETGEAR_Extr_password:%s
+0x5fa64 | 26 | ASCII | /tmp/extr_extender_passwd
+0x5fa84 | 80 | ASCII | md5sum /tmp/extr_extender_passwd | cut -f1 -d' ' >/tmp/extr_extender_md5_passwd
+0x5fad4 | 30 | ASCII | /tmp/extr_extender_md5_passwd
+0x5faf4 | 14 | ASCII | passwd_md5:%s
+0x5fb04 | 20 | ASCII | [is_valid_wep_5] %s
+0x5fb18 | 21 | ASCII | [is_valid_wep_13] %s
+0x5fb30 | 18 | ASCII | [is_valid_wep] %s
+0x5fb44 | 34 | ASCII | [is_common_ipaddr] %s, pattern:%s
+0x5fb68 | 105 | ASCII | ^((25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9]).){3}(25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])$
+0x5fbd4 | 22 | ASCII | Invalid IP Address:%s
+0x5fbec | 19 | ASCII | [is_valid_ipv4] %s
+0x5fc00 | 23 | ASCII | Invalid subnet mask:%s
+0x5fc18 | 22 | ASCII | [is_valid_sectype] %s
+0x5fc30 | 23 | ASCII | [is_valid_run_test] %s
+0x5fc48 | 28 | ASCII | [is_valid_wep_auth_type] %s
+0x5fc6c | 7 | ASCII | Shared
+0x5fc74 | 10 | ASCII | Automatic
+0x5fc80 | 23 | ASCII | [is_valid_wep_auth] %s
+0x5fc98 | 22 | ASCII | [is_valid_wep_len] %s
+0x5fcb8 | 23 | ASCII | [is_valid_wep_encr] %s
+0x5fcd0 | 47 | ASCII | [is_valid_psk] str(%s) len(%d) psk(%s) len(%d)
+0x5fd00 | 21 | ASCII | [is_valid_region] %s
+0x5fd18 | 57 | ASCII | reg->code(%s) reg->abbr(%s) reg->abbr3(%s) reg->name(%s)
+0x5fd54 | 36 | ASCII | [get_region_code] name(%s) code(%s)
+0x5fd78 | 12 | ASCII | region_flag
+0x5fd84 | 9 | ASCII | DISABLED
+0x5fd90 | 26 | ASCII | [is_valid_region] str(%s)
+0x5fdac | 39 | ASCII | [is_valid_ssid] %s - %s - %s len:%d-%d
+0x5fdd4 | 42 | ASCII | [is_valid_devName] %s - %s - %s len:%d-%d
+0x5fe00 | 52 | ASCII | [is_valid_ssid] str is %s \n ssid is  %s \n len:%d-%d
+0x5fe34 | 64 | ASCII | [is_valid_soap_wpa_password] str is %s \n pwd is  %s \n len:%d-%d
+0x5fe74 | 13 | ASCII | WPA-PSK-TKIP
+0x5fe84 | 12 | ASCII | WPA-PSK-AES
+0x5fe90 | 14 | ASCII | WPA2-PSK-TKIP
+0x5fea0 | 13 | ASCII | WPA2-PSK-AES
+0x5feb0 | 8 | ASCII | WPA-PSK
+0x5feb8 | 26 | ASCII | WPA-PSK-TKIP|WPA2-PSK-AES
+0x5fed4 | 17 | ASCII | WPA-PSK/WPA2-PSK
+0x5fee8 | 17 | ASCII | config_timestamp
+0x5fefc | 26 | ASCII | [is_valid_sche_select] %s
+0x5ff18 | 34 | ASCII | [is_valid_pc_time] %s, pattern:%s
+0x5ff3c | 104 | ASCII | ^('([1-9][0-9]{3})-(0[0-9]|1[0-2])-([0-2][0-9]|3[0-1]) (24:00|((([01][0-9])|(2[0-3])):([0-5][0-9])))')$
+0x5ffa4 | 37 | ASCII | [is_valid_wadv_schedule] %s, pattern
+0x5ffcc | 83 | ASCII | ^(([0-9]|[1-3][0-9]|4[0-8])-([0-9]|[1-3][0-9]|4[0-8])-(Daily|([0-6],){0,6}[0-6]))$
+0x60020 | 7 | ASCII | GMT+12
+0x60028 | 7 | ASCII | GMT+11
+0x60030 | 7 | ASCII | GMT+10
+0x60038 | 6 | ASCII | GMT+9
+0x60040 | 6 | ASCII | GMT+8
+0x60048 | 6 | ASCII | GMT+7
+0x60050 | 6 | ASCII | GMT+6
+0x60058 | 6 | ASCII | GMT+5
+0x60060 | 6 | ASCII | GMT+4
+0x60068 | 9 | ASCII | GMT+3:30
+0x60074 | 6 | ASCII | GMT+3
+0x6007c | 6 | ASCII | GMT+2
+0x60084 | 6 | ASCII | GMT+1
+0x6008c | 6 | ASCII | GMT-1
+0x60094 | 6 | ASCII | GMT-2
+0x6009c | 6 | ASCII | GMT-3
+0x600a4 | 6 | ASCII | GMT-4
+0x600ac | 6 | ASCII | GMT-5
+0x600b4 | 9 | ASCII | GMT-5:30
+0x600c0 | 6 | ASCII | GMT-6
+0x600c8 | 6 | ASCII | GMT-7
+0x600d0 | 6 | ASCII | GMT-8
+0x600d8 | 6 | ASCII | GMT-9
+0x600e0 | 7 | ASCII | GMT-10
+0x600e8 | 7 | ASCII | GMT-11
+0x600f0 | 7 | ASCII | GMT-12
+0x600f8 | 7 | ASCII | GMT-13
+0x60100 | 9 | ASCII | %s_error
+0x6010c | 16 | ASCII | /tmp/ping_error
+0x6011c | 27 | ASCII | ping -c %d %s > %s 2> %s &
+0x60138 | 19 | ASCII | /usr/sbin/dni_ping
+0x6014c | 25 | ASCII | ping -c %d %s > %s 2> %s
+0x60168 | 13 | ASCII | Unknown host
+0x60178 | 23 | ASCII | Network is unreachable
+0x60190 | 12 | ASCII | bad address
+0x6019c | 21 | ASCII | Cannot connect to %s
+0x601b4 | 41 | ASCII | file /tmp/ping_result can not be opened\n
+0x601e4 | 18 | ASCII | [is_valid_1_4] %s
+0x601f8 | 30 | ASCII | [is_printable_str] %s len(%d)
+0x60218 | 24 | ASCII | [is_valid_conf_mode] %s
+0x60238 | 7 | ASCII | Africa
+0x60254 | 10 | ASCII | Australia
+0x60268 | 7 | ASCII | Europe
+0x60274 | 6 | ASCII | Japan
+0x60284 | 6 | ASCII | Korea
+0x60294 | 7 | ASCII | Mexico
+0x602a4 | 14 | ASCII | South America
+0x602b8 | 7 | ASCII | Russia
+0x602c4 | 14 | ASCII | United States
+0x602d4 | 14 | ASCII | North America
+0x602e8 | 7 | ASCII | Canada
+0x602f8 | 6 | ASCII | China
+0x60304 | 6 | ASCII | India
+0x60314 | 9 | ASCII | Malaysia
+0x6032c | 33 | ASCII | Middle East(Algeria/Syria/Yemen)
+0x60364 | 31 | ASCII | Middle East(Iran/Lebanon/Qatar
+0x60390 | 41 | ASCII | Middle East(Turkey/Egypt/Tunisia/Kuwait)
+0x603d0 | 26 | ASCII | Middle East(Saudi Arabia)
+0x603f4 | 34 | ASCII | Middle East(United Arab Emirates)
+0x6041c | 10 | ASCII | Singapore
+0x60430 | 7 | ASCII | Taiwan
+0x6043c | 12 | ASCII | Middle East
+0x6045d | 11 | ASCII | wwwnetgear
+0x60474 | 17 | ASCII | 0123456789ABCDEF
+0x60490 | 36 | ASCII | /tmp/ping_result can not be opened\n
+0x604b4 | 7 | ASCII | QUIT\r\n
+0x604bc | 7 | ASCII | %-25s[
+0x604d0 | 12 | ASCII |  | %7.2fK/s
+0x604e8 | 6 | ASCII |  %7dK
+0x604f0 | 33 | ASCII | Can't resovle the host : %s IP!\n
+0x60514 | 21 | ASCII | \nHost: %s, Inet: %s\n
+0x6052c | 7 | ASCII | socket
+0x60534 | 28 | ASCII | Can't connect to HOST: %s!\n
+0x60550 | 23 | ASCII | url_init string is %s\n
+0x60568 | 11 | ASCII | null erro\n
+0x60574 | 7 | ASCII | ftp://
+0x60580 | 20 | ASCII | get ftp type error\n
+0x60594 | 10 | ASCII | anonymous
+0x605a0 | 9 | ASCII | sp erro\n
+0x605ac | 12 | ASCII | init error\n
+0x605b8 | 29 | ASCII | Can't open the output file!\n
+0x605dc | 6 | ASCII | USER 
+0x605ec | 6 | ASCII | PASS 
+0x605f4 | 9 | ASCII | TYPE I\r\n
+0x60608 | 7 | ASCII | PASV\r\n
+0x60614 | 26 | ASCII | connect to %s:%u failed!\n
+0x60630 | 25 | ASCII | PORT %d,%d,%d,%d,%d,%d\r\n
+0x6064c | 6 | ASCII | SIZE 
+0x60658 | 6 | ASCII | RETR 
+0x60674 | 13 | ASCII | unknown size
+0x60688 | 7 | ASCII | ] %7dK
+0x60690 | 46 | ASCII | %d bytes transferred in %.2f sec (%.2fk/sec)\n
+0x606c0 | 44 | ASCII | %d bytes transferred in less than a second\n
+0x60704 | 55 | ASCII | DNS-LOOKUP: no dns server address in /tmp/resolv.conf\n
+0x6073c | 20 | ASCII | DNS-LOOKUP dns : %s
+0x60750 | 14 | ASCII | /tmp/xxx-2008
+0x60760 | 37 | ASCII | [download_transfer] path:%s, file:%s
+0x60788 | 39 | ASCII | https://http.fw.updates1.netgear.com%s
+0x607b0 | 6 | ASCII | HTTPS
+0x607b8 | 16 | ASCII | fw_download_url
+0x607c8 | 19 | ASCII | invalid url: %s!!!
+0x607dc | 16 | ASCII | url=%s,file=%s\n
+0x607ec | 16 | ASCII | /tmp/curl_error
+0x607fc | 14 | ASCII | /usr/bin/curl
+0x6080c | 9 | ASCII | --capath
+0x60818 | 15 | ASCII | /etc/ssl/certs
+0x60838 | 18 | ASCII | --connect-timeout
+0x60850 | 8 | ASCII | --retry
+0x60858 | 35 | ASCII | cat /tmp/curl_error > /dev/console
+0x6087c | 41 | ASCII | convert unicode file to ASCII file fail!
+0x608a8 | 15 | ASCII | File not found
+0x608b8 | 35 | ASCII | download fileinfo.txt from %s fail
+0x608dc | 8 | ASCII | Changes
+0x608e4 | 18 | ASCII | uhttp-upgrade.img
+0x608f8 | 28 | ASCII | download image from %s fail
+0x60914 | 42 | ASCII | grep "404 Not Found" %s > /tmp/curl_error
+0x60940 | 10 | ASCII | /bin/grep
+0x6094c | 14 | ASCII | 404 Not Found
+0x60b60 | 39 | ASCII | wlan radio %s --channel > /tmp/wl_freq
+0x60b88 | 13 | ASCII | /tmp/wl_freq
+0x60b98 | 10 | ASCII | --channel
+0x60ba4 | 15 | ASCII | /tmp/jwt_local
+0x60bb4 | 151 | ASCII | HTTP/1.0 200 OK\r\nContent-Length: %d\r\nContent-Type: text/xml; charset="UTF-8"\r\nServer: Linux/2.6.15 uhttpd/1.0.0 soap/1.0\r\nSet-Cookie: jwt_local=%s\r\n\r\n
+0x60c4c | 125 | ASCII | HTTP/1.0 200 OK\r\nContent-Length: %d\r\nContent-Type: text/xml; charset="UTF-8"\r\nServer: Linux/2.6.15 uhttpd/1.0.0 soap/1.0\r\n\r\n
+0x60ccc | 27 | ASCII | [###SOAP Response###]\n %s\n
+0x60ce8 | 107 | ASCII | <m:%sResponse xmlns:m="urn:NETGEAR-ROUTER:service:%s:1"></m:%sResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x60d54 | 29 | ASCII | XML:====================\n%s\n
+0x60d74 | 7 | ASCII | :Body>
+0x60d88 | 34 | ASCII | Reach the End of arguments list.\n
+0x60dac | 41 | ASCII | NOT Found the end of the argument name!\n
+0x60dd8 | 6 | ASCII | </%s>
+0x60de8 | 33 | ASCII | %02d name=%s value=%s value2=%s\n
+0x60e0c | 47 | ASCII | Too many arguments, NEED to adjust the value!\n
+0x60e40 | 15 | ASCII | ParseSoapItems
+0x60e50 | 12 | ASCII | UserOptions
+0x60e5c | 15 | ASCII | new_sold_board
+0x60e6c | 14 | ASCII | set_simple_TC
+0x60e7c | 17 | ASCII | agree_collect_TC
+0x60e90 | 14 | ASCII | agree_full_TC
+0x60ea0 | 14 | ASCII | UserOptionsTC
+0x60eb0 | 17 | ASCII | SetUserOptionsTC
+0x60ec4 | 13 | ASCII | DeviceConfig
+0x60ed4 | 11 | ASCII | SOAPLogout
+0x60ee0 | 9 | ASCII | Username
+0x60eec | 13 | ASCII | auth_enhance
+0x60efc | 39 | ASCII |  soaplogin  passwd=%s, evp_password=%s
+0x60f24 | 12 | ASCII | soap_method
+0x60f34 | 10 | ASCII | soap_sync
+0x60f40 | 13 | ASCII | manageby_app
+0x60f50 | 10 | ASCII | SOAPLogin
+0x60f5c | 45 | ASCII | /usr/sbin/soap_save_config.sh > /dev/console
+0x60f8c | 12 | ASCII | mdns_joined
+0x60f98 | 17 | ASCII | updateservice -s
+0x60fac | 201 | ASCII | <m:GetConfigurationTimestampResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <NewTimestamp>%s</NewTimestamp>\r\n</m:GetConfigurationTimestampResponse>\r\n<ResponseCode>000</ResponseCode>\r\n
+0x61078 | 12 | ASCII | NewUsername
+0x61084 | 12 | ASCII | NewPassword
+0x61090 | 16 | ASCII | name:%s,pwd:%s\n
+0x610a0 | 137 | ASCII | <m:AuthenticateResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1"></m:AuthenticateResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x6112c | 359 | ASCII | <m:GetDeviceIPAddressResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <NewAddressMode>%d</NewAddressMode>\r\n    <NewStaticAddress>%s</NewStaticAddress>\r\n    <NewStaticSubnet>%s</NewStaticSubnet>\r\n    <NewStaticGateway>%s</NewStaticGateway>\r\n    <NewStaticDNS>%s</NewStaticDNS>\r\n</m:GetDeviceIPAddressResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x61294 | 12 | ASCII | NewTimeZone
+0x612a0 | 18 | ASCII | NewDaylightSaving
+0x612b4 | 6 | ASCII | GMT%s
+0x612bc | 17 | ASCII | ntpserver_select
+0x612d0 | 10 | ASCII | ntpadjust
+0x612dc | 138 | ASCII | <m:SetTimeZoneResponse    xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1"></m:SetTimeZoneResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x61368 | 10 | ASCII | NewEnable
+0x61374 | 17 | ASCII | installby_guiapp
+0x61388 | 10 | ASCII | SetEnable
+0x61394 | 161 | ASCII | <m:RebootResponse    xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <RebootTime>%d</RebootTime>\r\n</m:RebootResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x61438 | 21 | ASCII | /tmp/soap-config.lrp
+0x61450 | 21 | ASCII | /tmp/soap-base64.cfg
+0x61468 | 120 | ASCII | </NewConfigFile></m:GetConfigInfoResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n</SOAP-ENV:Body>\r\n</SOAP-ENV:Envelope>\r\n
+0x614e0 | 122 | ASCII | HTTP/1.0 200 OK\r\nContent-Length: %d\r\nContent-Type: text/xml; charset="%s"\r\nServer: Linux/2.6.15 uhttpd/1.0.0 soap/1.0\r\n\r\n
+0x6155c | 15 | ASCII | NewAddressMode
+0x6156c | 17 | ASCII | NewStaticAddress
+0x61580 | 16 | ASCII | NewStaticSubnet
+0x61590 | 17 | ASCII | NewStaticGateway
+0x615a4 | 13 | ASCII | NewStaticDNS
+0x615b4 | 149 | ASCII | <m:SetDeviceIPAddressResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1"></m:SetDeviceIPAddressResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x6164c | 15 | ASCII | NewLoaddefault
+0x6165c | 171 | ASCII | <m:LoaddefaultResponse    xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <RebootTime>%d</RebootTime>\r\n</m:LoaddefaultResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x61708 | 8 | ASCII | YesOrNo
+0x61710 | 183 | ASCII | <m:UpdateNewFirmwareResponse    xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <RebootTime>%d</RebootTime>\r\n</m:UpdateNewFirmwareResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x617c8 | 9 | ASCII | fw_param
+0x617d4 | 18 | ASCII | soap_check_new_fw
+0x617e8 | 18 | ASCII | @@@@@@ -SIGUSR2 4
+0x617fc | 253 | ASCII | <m:CheckNewFirmwareResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <CurrentVersion>%s</CurrentVersion>\r\n    <NewVersion>%s</NewVersion>\r\n    <ReleaseNote>%s</ReleaseNote>\r\n</m:CheckNewFirmwareResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x618fc | 13 | ASCII | SerialNumber
+0x6190c | 18 | ASCII | SecurityQuestion1
+0x61920 | 8 | ASCII | Answer1
+0x61928 | 18 | ASCII | SecurityQuestion2
+0x6193c | 8 | ASCII | Answer2
+0x61944 | 19 | ASCII | ResetAdminPassword
+0x61958 | 13 | ASCII | NewTimestamp
+0x61968 | 26 | ASCII | SetConfigurationTimestamp
+0x61984 | 20 | ASCII | CheckDurationSecond
+0x61998 | 17 | ASCII | CheckNewFirmware
+0x619ac | 20 | ASCII | CheckAppNewFirmware
+0x619c0 | 226 | ASCII | <m:%sResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <CurrentVersion>%s</CurrentVersion>\r\n    <NewVersion>%s</NewVersion>\r\n    <ReleaseNote>%s</ReleaseNote>\r\n</m:%sResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x61aa4 | 34 | ASCII | child process exit before timeout
+0x61ac8 | 18 | ASCII | /tmp/soap_action_
+0x61ae4 | 18 | ASCII | NewEnableRecovery
+0x61af8 | 12 | ASCII | OldPassword
+0x61b04 | 21 | ASCII | NewSecurityQuestion1
+0x61b1c | 21 | ASCII | NewSecurityQuestion2
+0x61b34 | 11 | ASCII | NewAnswer1
+0x61b40 | 11 | ASCII | NewAnswer2
+0x61b4c | 20 | ASCII | UpdateAdminPassword
+0x61b60 | 55 | ASCII | updateadminpassword input password=%s, evp password=%s
+0x61b98 | 13 | ASCII | soap_setting
+0x61ba8 | 12 | ASCII | SetPassword
+0x61bb4 | 12 | ASCII | CreateAdmin
+0x61bc0 | 20 | ASCII | /tmp/soap_action_%d
+0x61bd4 | 24 | ASCII | \n ###[soap_action()]###
+0x61bec | 23 | ASCII | soap is running action
+0x61c04 | 17 | ASCII | /tmp/server_busy
+0x61c18 | 55 | ASCII | \n ### Call Soap Sync script /usr/sbin/wlan_soap.sh ###
+0x61c50 | 23 | ASCII | /usr/sbin/wlan_soap.sh
+0x61c68 | 72 | ASCII | \n ### Call Soap APP script /usr/sbin/wlan_soap.sh app >/dev/console ###
+0x61cb0 | 31 | ASCII | wlan_soap.sh app >/dev/console
+0x61cd0 | 40 | ASCII | wlan_soap.sh check 2G+5G > /dev/console
+0x61cf8 | 37 | ASCII | wlan_soap.sh check 5G > /dev/console
+0x61d20 | 37 | ASCII | wlan_soap.sh check 2G > /dev/console
+0x61d48 | 36 | ASCII | /usr/sbin/update_user >/dev/console
+0x61d6c | 52 | ASCII | update_extender_status.sh device_name >/dev/console
+0x61da0 | 12 | ASCII | soap_action
+0x61dac | 22 | ASCII | ConfigurationFinished
+0x61dc4 | 10 | ASCII | NewStatus
+0x61dd0 | 15 | ASCII | RebootRequired
+0x61de4 | 195 | ASCII | <m:ConfigurationFinishedResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">       <ResponseTime>%s</ResponseTime>\r\n</m:ConfigurationFinishedResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x61eac | 18 | ASCII | FF:FF:FF:FF:FF:FF
+0x61ec0 | 13 | ASCII | FFFFFFFFFFFF
+0x61ed0 | 13 | ASCII | 000000000000
+0x61ee0 | 17 | ASCII | block_device_mac
+0x61ef4 | 17 | ASCII | allow_device_mac
+0x61f10 | 241 | ASCII | <m:GetInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <BlankState>%s</BlankState>\r\n    <NewTimeZone>%s</NewTimeZone>\r\n    <NewDaylightSaving>%s</NewDaylightSaving>\r\n</m:GetInfoResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62004 | 18 | ASCII | ntp_hidden_select
+0x62018 | 263 | ASCII | <m:GetTimeZoneInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">    <NewTimeZone>%s</NewTimeZone>\r\n    <NewDaylightSaving>%s</NewDaylightSaving>\r\n    <NewIndexValue>%s</NewIndexValue>\r\n</m:GetTimeZoneInfoResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62124 | 28 | ASCII | Can't open %s for writing.\n
+0x62140 | 22 | ASCII | /tmp/soap-restore.lrp
+0x62158 | 14 | ASCII | NewConfigFile
+0x62168 | 17 | ASCII | SetConfiguration
+0x6217c | 21 | ASCII | ConfigurationStarted
+0x62194 | 7 | ASCII | Reboot
+0x6219c | 12 | ASCII | SetTimeZone
+0x621a8 | 16 | ASCII | GetTimeZoneInfo
+0x621b8 | 18 | ASCII | UpdateNewFirmware
+0x621cc | 12 | ASCII | Loaddefault
+0x621d8 | 19 | ASCII | SetDeviceIPAddress
+0x621ec | 19 | ASCII | GetDeviceIPAddress
+0x62200 | 13 | ASCII | Authenticate
+0x62210 | 14 | ASCII | GetConfigInfo
+0x62220 | 8 | ASCII | GetInfo
+0x62228 | 26 | ASCII | GetConfigurationTimestamp
+0x62250 | 24 | ASCII | DevConfig_GetConfigInfo
+0x62268 | 24 | ASCII | CheckNewFirmware_Result
+0x62284 | 17 | ASCII | soap_device_name
+0x62298 | 12 | ASCII | netbiosname
+0x622a4 | 11 | ASCII | DeviceInfo
+0x622b0 | 21 | ASCII | SetNetgearDeviceName
+0x622c8 | 434 | ASCII | <m:GetSupportFeatureListXMLResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1">       <newFeatureList><features>\r\n               <NameNTGRDevice>1.0</NameNTGRDevice>\r\n               <SupportXMLEncoded>1.0</SupportXMLEncoded>\r\n               <SpeedTest>2.0</SpeedTest>\r\n               <TCAcceptance>1.0</TCAcceptance>\r\n       </features></newFeatureList>\r\n</m:GetSupportFeatureListXMLResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x6247c | 130 | ASCII | <m:GetSysLogResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1"></m:GetSysLogResponse>\r\n<ResponseCode>900</ResponseCode>\r\n
+0x62500 | 104 | ASCII | rm -rf /tmp/br-lan_macinfo /tmp/sta_dev /tmp/virtual_macmap /tmp/netscan/attach_device /tmp/macmap_list
+0x62568 | 44 | ASCII | brctl showmacs br-lan > /tmp/br-lan_macinfo
+0x62594 | 171 | ASCII | wlanconfig ath0 list sta>/tmp/sta_dev; wlanconfig ath1 list sta>>/tmp/sta_dev; wlanconfig ath2 list sta >> /tmp/sta_dev; /usr/bin/killall -SIGUSR2 net-scan  >/dev/console
+0x62640 | 43 | ASCII | /usr/sbin/update_virtualmac > /dev/console
+0x6266c | 51 | ASCII | /usr/sbin/killall -SIGUSR1 net-scan > /dev/console
+0x626a0 | 51 | ASCII | /usr/sbin/get_wifi_attach_device.sh > /dev/console
+0x626d4 | 102 | ASCII | <m:GetAttachDevice2Response xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1">    <NewAttachDevice>\r\n
+0x6273c | 25 | ASCII | /tmp/attach_devices_json
+0x62758 | 9 | ASCII | extender
+0x6276c | 12 | ASCII | soap_signal
+0x62788 | 9 | ASCII | connType
+0x62794 | 221 | ASCII |     <Device>\r\n    <IP>%s</IP>\r\n    <Name>%s</Name>\r\n    <MAC>%s</MAC>\r\n    <ConnectionType>%s</ConnectionType>\r\n    <SSID>%s</SSID>\r\n    <Linkspeed>%s</Linkspeed>\r\n    <SignalStrength>%s</SignalStrength>\r\n    </Device>\r\n
+0x62874 | 95 | ASCII |     </NewAttachDevice>\r\n    \r\n</m:GetAttachDevice2Response>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x628d4 | 26 | ASCII | killall -SIGUSR1 net-scan
+0x628f0 | 13 | ASCII | /tmp/att_dev
+0x62900 | 8 | ASCII | stainfo
+0x62908 | 27 | ASCII | /tmp/netscan/attach_device
+0x62924 | 9 | ASCII | 02:0F:B5
+0x62930 | 7 | ASCII | rootAP
+0x62938 | 6 | ASCII | wired
+0x62940 | 23 | ASCII | @%d;%s;%s;%s;%s;%s;%d;
+0x62958 | 197 | ASCII | <m:GetAttachedDeviceResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1">    <AttachededDeviceList>%s</AttachededDeviceList>\r\n</m:GetAttachedDeviceResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62a20 | 192 | ASCII | <m:GetSysUpTimeResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1">    <SysUpTime>%02lu:%02lu:%02lu:%02lu:%02lu</SysUpTime>\r\n</m:GetSysUpTimeResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62ae0 | 18 | ASCII | /tmp/Seria_Number
+0x62af4 | 462 | ASCII | <m:GetInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceInfo:1">    <ModelName>%s</ModelName>\r\n    <Description>NETGEAR Wireless Extender</Description>\r\n    <SerialNumber>%s</SerialNumber>\r\n    <Firmwareversion>%s</Firmwareversion>\r\n    <Hardwareversion>%s</Hardwareversion>\r\n    <FirstUseDate>2013-09-30T01:10:03+01:00</FirstUseDate>\r\n    <DeviceName>%s</DeviceName>\r\n    <DeviceMode>%d</DeviceMode>\r\n</m:GetInfoResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62cc4 | 13 | ASCII | GetSysUpTime
+0x62cd4 | 18 | ASCII | GetAttachedDevice
+0x62ce8 | 17 | ASCII | GetAttachDevice2
+0x62cfc | 10 | ASCII | GetSysLog
+0x62d08 | 25 | ASCII | GetSupportFeatureListXML
+0x62d24 | 184 | ASCII | <m:Is5GSupportedResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <New5GSupported>%d</New5GSupported>\r\n</m:Is5GSupportedResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62ddc | 8 | ASCII | 2.4G,5G
+0x62de4 | 33 | ASCII | /sbin/wlan_scan  >/dev/console &
+0x62e08 | 199 | ASCII | <m:GetAPInfoByRadiosStartResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <ScanningTime>%s</ScanningTime>\r\n</m:GetAPInfoByRadiosStartResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x62ed0 | 192 | ASCII | <m:GetWirelessRegionResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <WirelessRegion>%s</WirelessRegion>\r\n</m:GetWirelessRegionResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x62f90 | 9 | ASCII | NewRadio
+0x62fa8 | 31 | ASCII | %sMbps, %sMbps, %sMbps, %sMbps
+0x62fd8 | 185 | ASCII | <m:GetWirelessModeResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <WirelessMode>%s</WirelessMode>\r\n</m:GetWirelessModeResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x63094 | 169 | ASCII | Africa,Asia,Australia,Canada,China,Europe,India,Japan,Korea,Malaysia,Mexico,Turkey,Saudi Arabia,United Arab Emirates,Russia,Singapore,South America,Taiwan,United States
+0x63140 | 208 | ASCII | <m:GetWirelessRegionListResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <WirelessRegionList>%s</WirelessRegionList>\r\n</m:GetWirelessRegionListResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x63210 | 9 | ASCII | Extender
+0x6321c | 12 | ASCII | sta_wl_ssid
+0x63228 | 16 | ASCII | 12345678NETGEAR
+0x63238 | 13 | ASCII | sta_wla_ssid
+0x63248 | 19 | ASCII | 12345678NETGEAR-5G
+0x6325c | 313 | ASCII | <m:GetExtenderModeResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <New2GRadioMode>%s</New2GRadioMode>\r\n    <New5GRadioMode>%s</New5GRadioMode>\r\n    <New5G1RadioMode></New5G1RadioMode>\r\n    <NewBondEthernet>5G</NewBondEthernet>\r\n</m:GetExtenderModeResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x63398 | 16 | ASCII | NewExtenderMode
+0x633a8 | 15 | ASCII | New2GRadioMode
+0x633b8 | 15 | ASCII | New5GRadioMode
+0x633c8 | 16 | ASCII | NewBondEthernet
+0x633d8 | 17 | ASCII | Internet Surfing
+0x633ec | 13 | ASCII | primaryradio
+0x633fc | 9 | ASCII | FastLane
+0x63408 | 8 | ASCII | Station
+0x63410 | 148 | ASCII | <m:SetExtenderModeResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1"></m:SetExtenderModeResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x634a4 | 145 | ASCII | <m:GetAPInfo xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <APList>%s</APList>\r\n</m:GetAPInfo>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x63538 | 18 | ASCII | WLANConfiguration
+0x6354c | 12 | ASCII | Set5GEnable
+0x63578 | 16 | ASCII | region_code=%s\n
+0x63588 | 16 | ASCII | wla_simple_mode
+0x63598 | 6 | ASCII | Auto,
+0x635a0 | 8 | ASCII | NewBand
+0x635a8 | 207 | ASCII | <m:GetAvailableChannelResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewAvailableChannel>%s</NewAvailableChannel>\r\n</m:GetAvailableChannelResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x63678 | 7 | ASCII | 54Mbps
+0x63680 | 8 | ASCII | 216Mbps
+0x63688 | 8 | ASCII | 347Mbps
+0x63690 | 8 | ASCII | 800Mbps
+0x63698 | 10 | ASCII | Connected
+0x636a4 | 18 | ASCII | Failed to connect
+0x636c0 | 14 | ASCII | sta_temp_ssid
+0x636d0 | 21 | ASCII | /tmp/link_status_tmp
+0x636e8 | 17 | ASCII | sta_temp_sectype
+0x636fc | 18 | ASCII | sta_wla_temp_ssid
+0x63710 | 24 | ASCII | /tmp/link_status_5g_tmp
+0x63728 | 19 | ASCII | wla_hidden_channel
+0x6373c | 21 | ASCII | sta_wla_temp_sectype
+0x63754 | 437 | ASCII | <m:GetRouterWLANVerifyResultResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewSSID>%s</NewSSID>\r\n    <NewLinkRate>%s</NewLinkRate>\r\n    <NewStatus>%s</NewStatus>\r\n    <NewChannel>%s</NewChannel>\r\n    <NewWirelessMode>%sMbps</NewWirelessMode>\r\n    <NewEncryptionModes>%s</NewEncryptionModes>\r\n    <NewWLANMACAddress>%s</NewWLANMACAddress>\r\n</m:GetRouterWLANVerifyResultResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x6390c | 15 | ASCII | sta_wl_sectype
+0x6391c | 12 | ASCII | wla_channel
+0x63928 | 16 | ASCII | sta_wla_sectype
+0x63938 | 452 | ASCII | <m:GetRouterWLANInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewEnable>%s</NewEnable>\r\n    <NewSSID>%s</NewSSID>\r\n    <NewLinkRate>%s</NewLinkRate>\r\n    <NewStatus>%s</NewStatus>\r\n    <NewChannel>%s</NewChannel>\r\n    <NewWirelessMode>%sMbps</NewWirelessMode>\r\n    <NewEncryptionModes>%s</NewEncryptionModes>\r\n    <NewWLANMACAddress>%s</NewWLANMACAddress>\r\n</m:GetRouterWLANInfoResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x63afc | 8 | ASCII | Enabled
+0x63b04 | 8 | ASCII | Disable
+0x63b0c | 18 | ASCII | wl_hidden_channel
+0x63b20 | 436 | ASCII | <m:GetWLANInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewEnable>%s</NewEnable>\r\n    <NewSSID>%s</NewSSID>\r\n    <NewLinkRate>%s</NewLinkRate>\r\n    <NewStatus>%s</NewStatus>\r\n    <NewChannel>%s</NewChannel>\r\n    <NewWirelessMode>%s</NewWirelessMode>\r\n    <NewEncryptionModes>%s</NewEncryptionModes>\r\n    <NewWLANMACAddress>%s</NewWLANMACAddress>\r\n</m:GetWLANInfoResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x63cdc | 17 | ASCII | /tmp/mac_addr_5g
+0x63cf0 | 582 | ASCII | <m:Get5GInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewEnable>%s</NewEnable>\r\n    <NewSSIDBroadcast>%s</NewSSIDBroadcast>\r\n    <NewStatus>%s</NewStatus>\r\n    <NewSSID>%s</NewSSID>\r\n    <NewRegion>%s</NewRegion>\r\n    <NewChannel>%s</NewChannel>\r\n    <NewWirelessMode>%sMbps</NewWirelessMode>\r\n    <NewBasicEncryptionModes>%s</NewBasicEncryptionModes>\r\n    <NewWEPAuthType>%s</NewWEPAuthType>\r\n    <NewWPAEncryptionModes>%s</NewWPAEncryptionModes>\r\n    <NewWLANMACAddress>%s</NewWLANMACAddress>\r\n</m:Get5GInfoResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x63f38 | 12 | ASCII | wpa_aes_psk
+0x63f44 | 14 | ASCII | wpa2_tkip_psk
+0x63f54 | 8 | ASCII | sta_wl_
+0x63f5c | 9 | ASCII | sta_wla_
+0x63f68 | 203 | ASCII | <m:GetRouterWLANWPAInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewWPAPassphrase>%s</NewWPAPassphrase>\r\n</m:GetRouterWLANWPAInfoResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x64034 | 191 | ASCII | <m:GetWLANWPAInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewWPAPassphrase>%s</NewWPAPassphrase>\r\n</m:GetWLANWPAInfoResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x640f4 | 7 | ASCII | %s,%d\n
+0x640fc | 198 | ASCII | <m:GetWPASecurityKeysResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewWPAPassphrase>%s</NewWPAPassphrase>\r\n</m:GetWPASecurityKeysResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x641c4 | 202 | ASCII | <m:Get5GWPASecurityKeysResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewWPAPassphrase>%s</NewWPAPassphrase>\r\n</m:Get5GWPASecurityKeysResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x64290 | 12 | ASCII | wl_same_sec
+0x6429c | 13 | ASCII | wla_same_sec
+0x642ac | 14 | ASCII | wl0.1_wpa_psk
+0x642bc | 15 | ASCII | wla0.1_wpa_psk
+0x642cc | 10 | ASCII | ca_finish
+0x642d8 | 10 | ASCII | sta_temp_
+0x642e4 | 14 | ASCII | sta_wla_temp_
+0x642f4 | 24 | ASCII | SetRouterWLANNoSecurity
+0x6430c | 8 | ASCII | NewSSID
+0x64314 | 11 | ASCII | NewChannel
+0x64320 | 16 | ASCII | NewWirelessMode
+0x64330 | 10 | ASCII | NewVerify
+0x6433c | 215 | ASCII | <m:SetRouterWLANNoSecurityResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">       <VerifyResponseCode>0</VerifyResponseCode>\r\n</m:SetRouterWLANNoSecurityResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x64414 | 11 | ASCII | sta_wl_key
+0x64420 | 21 | ASCII | sta_wl_weppassphrase
+0x64438 | 12 | ASCII | sta_wl_auth
+0x64444 | 12 | ASCII | sta_wla_key
+0x64450 | 22 | ASCII | sta_wla_weppassphrase
+0x64468 | 13 | ASCII | sta_wla_auth
+0x64478 | 11 | ASCII | wla0.1_key
+0x64484 | 19 | ASCII | sta_wla_wep_64_key
+0x64498 | 20 | ASCII | sta_wla_wep_128_key
+0x644ac | 32 | ASCII | SetRouterWLANWPAPSKByPassphrase
+0x644cc | 22 | ASCII | NewWPAEncryptionModes
+0x644e4 | 17 | ASCII | NewWPAPassphrase
+0x644f8 | 231 | ASCII | <m:SetRouterWLANWPAPSKByPassphraseResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">       <VerifyResponseCode>0</VerifyResponseCode>\r\n</m:SetRouterWLANWPAPSKByPassphraseResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x645e4 | 17 | ASCII | /tmp/mac_addr_2g
+0x645f8 | 578 | ASCII | <m:GetInfoResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <NewEnable>%s</NewEnable>\r\n    <NewSSIDBroadcast>%s</NewSSIDBroadcast>\r\n    <NewStatus>%s</NewStatus>\r\n    <NewSSID>%s</NewSSID>\r\n    <NewRegion>%s</NewRegion>\r\n    <NewChannel>%s</NewChannel>\r\n    <NewWirelessMode>%sMbps</NewWirelessMode>\r\n    <NewBasicEncryptionModes>%s</NewBasicEncryptionModes>\r\n    <NewWEPAuthType>%s</NewWEPAuthType>\r\n    <NewWPAEncryptionModes>%s</NewWPAEncryptionModes>\r\n    <NewWLANMACAddress>%s</NewWLANMACAddress>\r\n</m:GetInfoResponse>\r\n<ResponseCode>0</ResponseCode>\r\n
+0x6483c | 18 | ASCII | NewWirelessRegion
+0x64850 | 18 | ASCII | SetWirelessRegion
+0x64864 | 19 | ASCII | /tmp/scan_setup_2G
+0x64878 | 19 | ASCII | /tmp/scan_setup_5G
+0x6488c | 20 | ASCII | /tmp/scan_result_5G
+0x648a0 | 22 | ASCII | /tmp/scan_result_2.4G
+0x648b8 | 25 | ASCII | \n<Radio>\n<Band>%s</Band>
+0x648d4 | 6 | ASCII | %s=%s
+0x648e0 | 7 | ASCII | %s#&%s
+0x648ec | 7 | ASCII | Legacy
+0x648f4 | 6 | ASCII | GN40P
+0x648fc | 6 | ASCII | GN40M
+0x6490c | 166 | ASCII | \n<SSIDGroup>\n<SSID>%s</SSID>\n<SecurityMode>%s</SecurityMode>\n<OperationMode>%s</OperationMode>\n<Channel>%s</Channel>\n<SignalStrength>%s</SignalStrength>\n</SSIDGroup>
+0x649b4 | 10 | ASCII | \n</Radio>
+0x649c0 | 224 | ASCII | <m:GetAPInfoByRadiosResultResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <APListXML>\r\n    <APList>%s</APList>\r\n    </APListXML>\r\n</m:GetAPInfoByRadiosResultResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n
+0x64aa0 | 26 | ASCII | %sMbps,%sMbps,%sMbps,Auto
+0x64abc | 33 | ASCII | %sMbps,%sMbps,%sMbps,%sMbps,Auto
+0x64ae0 | 185 | ASCII | <m:GetSupportModeResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1">    <SupportModes>%s</SupportModes>\r\n</m:GetSupportModeResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n
+0x64b9c | 26 | ASCII | SetWLANWPAPSKByPassphrase
+0x64bb8 | 10 | ASCII | NewRegion
+0x64bc4 | 18 | ASCII | SetWLANNoSecurity
+0x64bd8 | 12 | ASCII | GetWLANInfo
+0x64be4 | 10 | ASCII | GetAPInfo
+0x64bf0 | 14 | ASCII | Is5GSupported
+0x64c00 | 19 | ASCII | GetWPASecurityKeys
+0x64c14 | 21 | ASCII | Get5GWPASecurityKeys
+0x64c2c | 16 | ASCII | GetWirelessMode
+0x64c3c | 15 | ASCII | GetSupportMode
+0x64c4c | 16 | ASCII | SetExtenderMode
+0x64c5c | 16 | ASCII | GetExtenderMode
+0x64c6c | 22 | ASCII | GetWirelessRegionList
+0x64c84 | 18 | ASCII | GetWirelessRegion
+0x64c98 | 15 | ASCII | GetWLANWPAInfo
+0x64ca8 | 21 | ASCII | GetRouterWLANWPAInfo
+0x64cc0 | 18 | ASCII | GetRouterWLANInfo
+0x64cd4 | 20 | ASCII | GetAvailableChannel
+0x64ce8 | 26 | ASCII | GetRouterWLANVerifyResult
+0x64d04 | 20 | ASCII | Set5GWLANNoSecurity
+0x64d18 | 28 | ASCII | Set5GWLANWPAPSKByPassphrase
+0x64d34 | 28 | ASCII | SetAdvancedWirelessSettings
+0x64d50 | 10 | ASCII | Get5GInfo
+0x64d5c | 23 | ASCII | GetAPInfoByRadiosStart
+0x64d74 | 24 | ASCII | GetAPInfoByRadiosResult
+0x64d8c | 57 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,136,140
+0x64dc8 | 93 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140,149,153,157,161,165
+0x64e28 | 85 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,149,153,157,161
+0x64e80 | 77 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,149,153,157,161
+0x64ed0 | 81 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,132,136,140,149,153,157,161,165
+0x64f24 | 69 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,132,136,149,153,157,161
+0x64f6c | 61 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,149,153,157,161
+0x64fac | 73 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136,140
+0x64ff8 | 69 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,132,136
+0x65040 | 61 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128
+0x65080 | 29 | ASCII | Auto,36,40,44,48,52,56,60,64
+0x650a0 | 81 | ASCII | Auto,36,40,44,48,52,56,60,64,100,104,108,112,116,120,124,128,149,153,157,161,165
+0x650f4 | 49 | ASCII | Auto,36,40,44,48,52,56,60,64,149,153,157,161,165
+0x65128 | 45 | ASCII | Auto,36,40,44,48,52,56,60,64,149,153,157,161
+0x65158 | 25 | ASCII | Auto,149,153,157,161,165
+0x65174 | 21 | ASCII | Auto,149,153,157,161
+0x6518c | 61 | ASCII | Auto,36,40,44,48,52,56,60,64,132,136,140,149,153,157,161,165
+0x651cc | 53 | ASCII | Auto,36,40,44,48,52,56,60,64,132,136,149,153,157,161
+0x65204 | 90 | ASCII | Auto,36,40,44,48,56,60,64,100,104,108,112,116,120,124,128,132,136,140,149,153,157,161,165
+0x65260 | 12 | ASCII | 36,40,44,48
+0x6526c | 32 | ASCII | 36,40,44,48,149,153,157,161,165
+0x6528c | 28 | ASCII | 36,40,44,48,149,153,157,161
+0x652a8 | 56 | ASCII | 36,40,44,48,52,56,60,64,132,136,140,149,153,157,161,165
+0x652e0 | 48 | ASCII | 36,40,44,48,52,56,60,64,132,136,149,153,157,161
+0x65310 | 40 | ASCII | 36,40,44,48,52,56,60,64,149,153,157,161
+0x65338 | 35 | ASCII | Auto,1,2,3,4,5,6,7,8,9,10,11,12,13
+0x6535c | 29 | ASCII | Auto,1,2,3,4,5,6,7,8,9,10,11
+0x65380 | 13 | ASCII | WPA-PSK|TKIP
+0x65390 | 16 | ASCII | WPA-PSK|Unknown
+0x653a0 | 16 | ASCII | WPA-PSK|AES-CCM
+0x653b0 | 18 | ASCII | WPA/WPA2-PSK|TKIP
+0x653c4 | 21 | ASCII | WPA/WPA2-PSK|AES-CCM
+0x653dc | 21 | ASCII | WPA/WPA2-PSK|Unknown
+0x65400 | 30 | ASCII | WLANConfig_GetWPASecurityKeys
+0x65420 | 22 | ASCII | New2040MHzCoexistence
+0x65438 | 17 | ASCII | NewSSIDBroadcast
+0x6544c | 19 | ASCII | New5GSSIDBroadcast
+0x65460 | 17 | ASCII | NewTransmitPower
+0x65474 | 19 | ASCII | New5GTransmitPower
+0x65488 | 16 | ASCII | wl_disablecoext
+0x65498 | 11 | ASCII | wl_txpower
+0x654a4 | 12 | ASCII | wla_txpower
+0x654b0 | 174 | ASCII | <m:SetAdvancedWirelessSettingsResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1"></m:SetAdvancedWirelessSettingsResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n
+0x65560 | 174 | ASCII | <m:Set5GWLANWPAPSKByPassphraseResponse xmlns:m="urn:NETGEAR-ROUTER:service:WLANConfiguration:1"></m:Set5GWLANWPAPSKByPassphraseResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n
+0x65610 | 18 | ASCII | NetgearNTExtender
+0x65624 | 25 | ASCII | username:%s, password:%s
+0x65640 | 13 | ASCII | soap_last_ip
+0x65654 | 17 | ASCII | soap_last_access
+0x65668 | 8 | ASCII | NewType
+0x65670 | 11 | ASCII | NewContext
+0x6567c | 19 | ASCII | /tmp/soap_last_mac
+0x65698 | 44 | ASCII | [%s][%s] soap_auth MAC[%s], have_auth = %d\n
+0x656c4 | 11 | ASCII | ConfigSync
+0x656d0 | 16 | ASCII | ParentalControl
+0x656e0 | 17 | ASCII | soap_auth_method
+0x656f4 | 31 | ASCII | -------parse new auth success.
+0x65714 | 70 | ASCII | -------support old auth, new auth failed, skip update mac/agnet file.
+0x6575c | 23 | ASCII | -------parse old auth.
+0x65774 | 25 | ASCII | -------old auth success.
+0x65790 | 24 | ASCII | -------old auth failed.
+0x657a8 | 28 | ASCII | ---------delete mac--------
+0x657c4 | 8 | ASCII | '/%s/d'
+0x657cc | 22 | ASCII | Add mac [%s] AUTH OK\n
+0x657e4 | 27 | ASCII | /tmp/soap_block_table.lock
+0x65800 | 22 | ASCII | /tmp/soap_block_table
+0x65818 | 46 | ASCII | net-cgi--------------open block file failed!\n
+0x65848 | 13 | ASCII | count%d=%d;\n
+0x65858 | 13 | ASCII | agent%d=%s;\n
+0x65868 | 11 | ASCII | mac%d=%s;\n
+0x65874 | 19 | ASCII | locked_time%d=%d;\n
+0x65888 | 24 | ASCII | /tmp/soap_sessions.lock
+0x658a0 | 19 | ASCII | /tmp/soap_sessions
+0x658b4 | 52 | ASCII | net-cgi--------------jwt open session file failed!\n
+0x658e8 | 12 | ASCII | idle%d=%d;\n
+0x658f4 | 13 | ASCII | token%d=%s;\n
+0x65904 | 14 | ASCII | expire%d=%d;\n
+0x6591c | 6 | ASCII | agent
+0x65924 | 6 | ASCII | token
+0x6592c | 7 | ASCII | expire
+0x65934 | 49 | ASCII | {"exp":"%ld","iss":"www.netgear.com","sub":"%s"}
+0x65968 | 6 | ASCII | %s.%s
+0x65970 | 17 | ASCII | 0123456789abcdef
+0x65984 | 28 | ASCII | {"typ":"JWT","alg":"HS256"}
+0x659a0 | 11 | ASCII | jwt_local=
+0x659ac | 6 | ASCII | count
+0x659b4 | 12 | ASCII | locked_time
+0x65a44 | 7 | ASCII | .!8M,m
+0x65a50 | 7 | ASCII | e\nsTvj\n
+0x65a85 | 8 | ASCII | 7l'HwL4
+0x65ac8 | 22 | ASCII | first disgest is: %s\n
+0x65ae0 | 23 | ASCII | second disgest is: %s\n
+0x65af8 | 14 | ASCII | sta_wla_key%s
+0x65b08 | 17 | ASCII | sta_wla_wpa1_psk
+0x65b1c | 17 | ASCII | sta_wla_wpa2_psk
+0x65b30 | 17 | ASCII | sta_wla_wpas_psk
+0x65b44 | 29 | ASCII | --------- generate passwd:%s
+0x65b64 | 29 | ASCII | --------- base NewContext:%s
+0x65b84 | 13 | ASCII | sta_wl_key%s
+0x65b94 | 16 | ASCII | sta_wl_wpa1_psk
+0x65ba4 | 16 | ASCII | sta_wl_wpa2_psk
+0x65bb4 | 16 | ASCII | sta_wl_wpas_psk
+0x65be0 | 39 | ASCII | SOAP Len:%d Action:%s Method:%s IP:%s\n
+0x65c08 | 22 | ASCII | seamless_roaming_flag
+0x65c20 | 10 | ASCII | 127.0.0.1
+0x65c30 | 7 | ASCII | Delete
+0x65c38 | 7 | ASCII | Enable
+0x65c40 | 7 | ASCII | Update
+0x65c54 | 32 | ASCII | is_set_api(%d) config_state(%d)
+0x65c74 | 12 | ASCII | AdvancedQoS
+0x65c80 | 18 | ASCII | ExecuteSoapAction
+0x65ca0 | 28 | ASCII | Can't open %s for reading!\n
+0x65cbc | 28 | ASCII | Can't open %s for writing!\n
+0x65ce0 | 65 | ASCII | ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+0x66130 | 28 | ASCII | ps | grep %s | grep -v grep
+0x6614c | 18 | ASCII | www.speedtest.net
+0x66160 | 36 | ASCII | [check_process_running] cmd(%s) > 1
+0x66184 | 7 | ASCII | Action
+0x6618c | 19 | ASCII | streamboost_enable
+0x661a0 | 40 | ASCII | streamboost setbw 1000000000 1000000000
+0x661c8 | 28 | ASCII | /tmp/ookla_speedtest_result
+0x661e4 | 11 | ASCII | /bin/ookla
+0x661f0 | 62 | ASCII | --configurl=http://www.speedtest.net/api/embed/netgear/config
+0x66230 | 15 | ASCII | --tracelevel=1
+0x66240 | 12 | ASCII | streamboost
+0x6624c | 6 | ASCII | setbw
+0x66254 | 118 | ASCII | /bin/ookla --configurl=http://www.speedtest.net/api/embed/netgear/config --tracelevel=1 > /tmp/ookla_speedtest_result
+0x662cc | 26 | ASCII |  !!! run speed test: (%s)
+0x662e8 | 13 | ASCII | Lasttesttime
+0x662f8 | 14 | ASCII | killall ookla
+0x66308 | 35 | ASCII | rm -rf /tmp/ookla_speedtest_result
+0x6632c | 192 | ASCII | <m:SetOOKLASpeedTestStartResponse    xmlns:m="urn:NETGEAR-ROUTER:service:AdvancedQoS:1"></m:SetOOKLASpeedTestStartResponse>\r\n<ResponseCode>%d</ResponseCode>\r\n<NewErrorCode>%d</NewErrorCode>\r\n
+0x663ec | 41 | ASCII | \n [get_speedtest_result]running line(%s)
+0x66418 | 12 | ASCII | Upload test
+0x66424 | 14 | ASCII | Download test
+0x66434 | 42 | ASCII | \n [get_speedtest_result]!running line(%s)
+0x66460 | 8 | ASCII | latency
+0x66468 | 7 | ASCII | upload
+0x66470 | 9 | ASCII | download
+0x6647c | 56 | ASCII | [get_speedtest_result] ping(%d),uprate(%f),downrate(%f)
+0x664b4 | 289 | ASCII | <m:GetOOKLASpeedTestResultResponse    xmlns:m="urn:NETGEAR-ROUTER:service:AdvancedQoS:1">    <NewOOKLAUplinkBandwidth>%.2f</NewOOKLAUplinkBandwidth>\r\n    <NewOOKLADownlinkBandwidth>%.2f</NewOOKLADownlinkBandwidth>\r\n</m:GetOOKLASpeedTestResultResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n
+0x665d8 | 24 | ASCII | GetOOKLASpeedTestResult
+0x665f0 | 11 | ASCII | first_flag
+0x665fc | 22 | ASCII | show_speedtest_result
+0x66624 | 18 | ASCII | ookla_averageping
+0x66638 | 324 | ASCII | <m:GetOOKLASpeedTestResultResponse    xmlns:m="urn:NETGEAR-ROUTER:service:AdvancedQoS:1">    <NewOOKLAUplinkBandwidth>%.2f</NewOOKLAUplinkBandwidth>\r\n    <NewOOKLADownlinkBandwidth>%.2f</NewOOKLADownlinkBandwidth>\r\n    <AveragePing>%d</AveragePing>\r\n</m:GetOOKLASpeedTestResultResponse>\r\n<ResponseCode>%03d</ResponseCode>\r\n
+0x6677c | 23 | ASCII | SetOOKLASpeedTestStart
+0x667b8 | 6 | ASCII | &amp;
+0x667c0 | 7 | ASCII | &apos;
+0x667c8 | 7 | ASCII | &quot;
+0x667d0 | 17 | ASCII | /tmp/upnp_pmlist
+0x667e4 | 9 | ASCII | ; @#$&*!
+0x667f4 | 42 | ASCII | /usr/sbin/net-wall restart  >/dev/console
+0x66820 | 27 | ASCII | %s;%s;%s;%s;%s;%s; @#$&*!\n
+0x66844 | 12 | ASCII | %d.%d.%d.%d
+0x66850 | 52 | ASCII | ping -c 4 updates1.netgear.com > /tmp/ping_result &
+0x66884 | 60 | ASCII | ping -c 4 http.fw.updates1.netgear.com > /tmp/ping_result &
+0x668c0 | 8 | ASCII | sleep 3
+0x668c8 | 15 | ASCII | ca_country.htm
+0x668d8 | 15 | ASCII | ca_welcome.htm
+0x668e8 | 25 | ASCII | BRS_full_conditions.html
+0x66904 | 20 | ASCII | secure_password.htm
+0x66918 | 14 | ASCII | enable_wizard
+0x66928 | 15 | ASCII | hidden_wlan_ca
+0x66938 | 11 | ASCII | never_flag
+0x66944 | 38 | ASCII | <script> location.href="%s"</script>\n
+0x6696c | 40 | ASCII | /usr/sbin/wget_netgear > /dev/console &
+0x66994 | 133 | ASCII | <html>\n<head>\n<script language="javascript" type="text/javascript">this.location.href = "%s";</script></head>\n<body>\n</body></html>\n
+0x66a1c | 27 | ASCII | <title>NETGEAR %s </title>
+0x66a38 | 56 | ASCII | <form method="post" action="/%s.cgi?/%s timestamp=%s">\n
+0x66a70 | 26 | ASCII | dns-hijack  >/dev/console
+0x66a8c | 27 | ASCII | file %s can not be opened\n
+0x66aa8 | 23 | ASCII | hijack_refresh_counter
+0x66ac8 | 8 | ASCII | success
+0x66ad0 | 85 | ASCII | <script language="javascript" type="text/javascript" src="language/%s.js"></script>\n
+0x66b28 | 90 | ASCII | <script language="javascript" type="text/javascript" src="language/RU_flow.js"></script>\n
+0x66b84 | 93 | ASCII | <script language="javascript" type="text/javascript" src="language/RU_flow_en.js"></script>\n
+0x66be4 | 978 | ASCII | <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html>\n<head>\n<title>NETGEAR %s</title>\n<meta http-equiv="content-type" content="text/html; charset=UTF-8" />\n<link rel="stylesheet" type="text/css" href="style/hijack_style.css" />\n<script language="javascript" type="text/javascript" src="script/brs_hijack.js"></script>\n<script language="javascript" type="text/javascript">\nvar lanip = "%s";\n</script>\n</head>\n<body>\n<div id="page_container">\n<div id="header">\n<iframe id="header_frame" allowtransparency="true" height="112px" width="980px" scrolling="no" frameborder="0" class="header_frame" src="BRS_top.html">\n</iframe>\n</div>\n<div class="wizard_body_container">\n<iframe id="content_frame" allowtransparency="true" height="100%%" width="100%%" scrolling="no" frameborder="0" class="body_frame" src="BRS_wanlan_conflict.html">\n</iframe>\n</div>\n<div class="bottom_margin"></div>\n</div>\n</body>\n</html>\n
+0x66fb8 | 7 | ASCII | toppic
+0x66fc0 | 282 | ASCII | <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">\n<html>\n<head>\n<script language="javascript" type="text/javascript" >\nthis.location.href = "BRS_wanlan_conflict.html";\n</script>\n</head>\n<body>\n</body>\n</html>\n
+0x670dc | 13 | ASCII | <html><head>
+0x670ec | 35 | ASCII | <link rel="stylesheet" href="%s">\n
+0x67110 | 67 | ASCII | <script language=javascript type=text/javascript src=%s></script>\n
+0x67154 | 153 | ASCII | <title>NETGEAR %s </title><meta http-equiv=content-type content='text/html; charset=%s'>\n<meta content="MSHTML 6.00.2800.1141" name="GENERATOR"></head>\n
+0x671f0 | 12 | ASCII | EXT_STR0919
+0x671fc | 10 | ASCII | user_name
+0x67208 | 11 | ASCII | login_mark
+0x67214 | 610 | ASCII | <li class="loginAlert">\n	%s</li><li>	<input type="email" class="email" name="email_auth" id="userId" placeholder="%s" maxlength="255"  style="color: #AAAAAA;" autocomplete="off" />\n</li>\n<li>\n	<input type="password" class="password" name="passwd_auth" id="password" placeholder="%s" maxlength="32" autocomplete="off" />\n</li>\n<li class="checkboxRow">\n	<input type="checkbox" name="remember_func" id="rememberMe" />\n	<label for="rememberMe"></label>\n	<label class="checkBoxLabel" for="rememberMe">%s</label>\n</li>\n<li>\n	<input type="button" class="btn primary" value="%s" id="loginBt" name="login_bt" />\n</li>\n
+0x67478 | 17 | ASCII | user_passwd_help
+0x6748c | 68 | ASCII | <li>\n<a href="/user_passwd_help.html" id="userPwdHelp">%s</a></li>\n
+0x674d0 | 17 | ASCII | guiinstall_start
+0x674e4 | 14 | ASCII | new_ext_setup
+0x674f4 | 111 | ASCII | <li>\n<input type="button" class="btn wide secondary" value="%s" id="newExtSetup" name="newext_setup" />\n</li>\n
+0x67564 | 15 | ASCII | PWD_question%s
+0x67574 | 11 | ASCII | quest%s_%s
+0x67580 | 10 | ASCII | /dev/mtd0
+0x6758c | 19 | ASCII | hid_disable_remind
+0x675a0 | 12 | ASCII | must_secure
+0x675ac | 39 | ASCII | /usr/sbin/update_user > /dev/console &
+0x675d4 | 143 | ASCII | <form id="%s" name="%s" action="/%s?/%s timestamp=%s" method="post" autocomplete="off">\n<input type="hidden" name="submit_flag" value="%s" />\n
+0x67664 | 136 | ASCII | <div class="%s">\n<div class="title">&nbsp;<b>%s</b></div>\n<table class="box" width="100%%" border="0" cellpadding="0" cellspacing="3">\n
+0x676ec | 57 | ASCII | <tr><td>&nbsp;</td><td>&nbsp;</td></tr>\n</table>\n</div>\n
+0x67728 | 217 | ASCII | <html><head><link rel="stylesheet" href="../style/help.css">\n<title>NETGEAR Extender</title><meta http-equiv="content-type" content="text/html; charset=UTF-8">\n<meta content="MSHTML 6.00.2800.1141" name="GENERATOR">\n
+0x67804 | 12 | ASCII | help_center
+0x67810 | 15 | ASCII | help_show_hide
+0x67820 | 1037 | ASCII | <div id=help style="display: none">\n		<iframe name="help_iframe" id="helpframe" src="/help/%s_help.html" allowtransparency="true" width="100%%" frameborder="0" >\n		</iframe>\n</div>\n\n<div id="help_switch" class="close_help" >\n	<img class="help_switch_img" src="image/help/help-bar.gif"><script>\nvar help_flag=0;\nif(isIE()){\n	show_hidden_help(1);\n	var frame_div = top.document.getElementById("formframe_div");\n	frame_div.onresize =  function(){\n		if( help_flag == 0 )  show_hidden_help(1);\n		else{show_hidden_help(--help_flag);help_flag++;}\n};}\nif(get_browser() == "Opera"){\n	window.onresize =  function(){\n		if( help_flag == 0 )  show_hidden_help(1);\n		else{show_hidden_help(--help_flag);help_flag++;}\n};}\n</script>\n<div id="help_space" onclick="show_hidden_help(help_flag); help_flag++;"></div>\n<div id="help_center">%s</div>\n<div id="help_button" onclick="show_hidden_help(help_flag); help_flag++;"></div>\n<div id="help_show_hidden"><a href="javascript:void(0)" onclick="show_hidden_help(help_flag); help_flag++;">%s</a></div>\n</div>	\n
+0x67c30 | 1126 | ASCII | <div id="help" style="display: none">\n		<iframe name="help_iframe" id="helpframe" src="/help/%s_help.html" allowtransparency="true" width="100%%" frameborder="0" >\n		</iframe>\n</div>\n\n<div id=help_switch class="close_help" >\n	 <img class="help_switch_img" src="image/help/help-bar.gif"><script>\nvar help_flag=0;\nif(isIE()){\n	show_hidden_help_top_button(1);\n	var frame_div = top.document.getElementById("formframe_div");\n	frame_div.onresize =  function(){\n		if( help_flag == 0 )  show_hidden_help_top_button(1);\n		else{show_hidden_help_top_button(--help_flag);help_flag++;}\n};}\nif(get_browser() == "Opera"){\n	window.onresize =  function(){\n		if( help_flag == 0 )  show_hidden_help_top_button(1);\n		else{show_hidden_help_top_button(--help_flag);help_flag++;}\n};}\n</script>\n<div id="help_space" onclick="show_hidden_help_top_button(help_flag); help_flag++;"></div>\n<div id="help_center">%s</div>\n<div id="help_button" onclick="show_hidden_help_top_button(help_flag); help_flag++;"></div>\n<div id="help_show_hidden"><a href="javascript:void(0)" onclick="show_hidden_help_top_button(help_flag); help_flag++;">%s</a></div>\n</div>	\n
+0x68098 | 36 | ASCII | <link rel="stylesheet" href="/%s">\n
+0x680bc | 104 | ASCII | <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">\n
+0x68124 | 14 | ASCII | css/dtree.css
+0x68134 | 13 | ASCII | css/main.css
+0x68144 | 28 | ASCII | <script src='%s'></script>\n
+0x68160 | 149 | ASCII | <title>NETGEAR</title><meta http-equiv=content-type content='text/html; charset=%s'>\n<meta content="MSHTML 6.00.2800.1141" name="GENERATOR"></head>\n
+0x681f8 | 26 | ASCII | <body bgcolor="#ffffff">\n
+0x68214 | 51 | ASCII | <body onLoad="loadhelp('%s');" bgcolor="#ffffff">\n
+0x68248 | 58 | ASCII | <form method="post" action="/func.cgi?/%s timestamp=%s">\n
+0x68284 | 53 | ASCII | <input type="hidden" name="submit_flag" value="%s">\n
+0x682bc | 66 | ASCII | <table width="100%%" border="0" cellpadding="0" cellspacing="3">\n
+0x68300 | 43 | ASCII | <tr><td colSpan="2"><h1>%s</h1></td></tr>\n
+0x6832c | 46 | ASCII | <body onLoad="loadvalue();" bgcolor=#ffffff>\n
+0x6835c | 76 | ASCII | <form method="POST" action="/apply.cgi?/%s timestamp=%s" target=formframe>\n
+0x683a8 | 49 | ASCII | <input type=hidden name=submit_flag value="%s">\n
+0x683dc | 75 | ASCII | <form method="POST" action="/apply.cgi?/%s timestamp=%s" target=IA_frame>\n
+0x68428 | 30 | ASCII | <body onLoad="loadvalue();">\n
+0x68448 | 59 | ASCII | <form method="POST" action="/apply.cgi?/%s timestamp=%s">\n
+0x68484 | 74 | ASCII | <body onkeydown="KeyDown(event);" onLoad="loadvalue();" bgcolor=#ffffff>\n
+0x684d0 | 82 | ASCII | <body bgcolor=#ffffff>\n<form method="POST" action="/apply.cgi?/%s timestamp=%s">\n
+0x68524 | 24 | ASCII | <body bgcolor=#ffffff>\n
+0x6853c | 9 | ASCII | EX6400v2
+0x68548 | 7 | ASCII | EX6420
+0x68550 | 7 | ASCII | EX6410
+0x68558 | 22 | ASCII | wifi_range_ext_6400v2
+0x68570 | 7 | ASCII | EX6250
+0x68578 | 20 | ASCII | wifi_range_ext_6250
+0x6858c | 7 | ASCII | EX6400
+0x68594 | 20 | ASCII | wifi_range_ext_6400
+0x685a8 | 7 | ASCII | EX7300
+0x685b0 | 20 | ASCII | wifi_range_ext_7300
+0x685c4 | 937 | ASCII | <!DOCTYPE html>\n<!--[if IE 8]>         <html class="no-js ie8"> <![endif]-->\n<!--[if IE 9]>         <html class="no-js ie9"> <![endif]-->\n<!--[if gt IE 9]><!--> <html class="no-js">     <!--<![endif]-->\n<head>\n	<meta charset="utf-8">\n<!--[if IE 8]>\n	<meta http-equiv="X-UA-Compatible" content="IE=8,chrome=1">\n<![endif]-->\n<!--[if IE 9]>\n	<meta http-equiv="X-UA-Compatible" content="IE=9,chrome=1">\n<![endif]-->\n<!--[if gt IE 9]>\n	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">\n<![endif]-->\n	<meta name="renderer" content="webkit">\n	<meta name="description" content="">\n	<meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">\n	<link rel="stylesheet" href="/css/main.css">\n<!--[if IE 8]>\n	<link rel="stylesheet" href="/css/main_ie8.css">\n<![endif]-->\n	<script src="/js/jquery.min.js"></script>\n	<script src="/js/lang.js"></script>\n	<script src="/js/init.js"></script>\n
+0x68970 | 17 | ASCII | /%simg/%s/%s.css
+0x68984 | 10 | ASCII | /tmp/www/
+0x68990 | 48 | ASCII | 	<link rel="stylesheet" href="/img/%s/%s.css">\n
+0x689c0 | 39 | ASCII | 	<script>var diff_product=1;</script>\n
+0x689e8 | 17 | ASCII | %s is not exist!
+0x689fc | 37 | ASCII | 	<link rel="stylesheet" href="/%s">\n
+0x68a24 | 30 | ASCII | 	<script src="/%s"></script>\n
+0x68a44 | 28 | ASCII | 	<title>%s</title>\n</head>\n
+0x68a60 | 68 | ASCII | <script>\n$.TS="%s";\nvar session_id="%s",\nno_auth = "%s";\n</script>\n
+0x68aa4 | 67 | ASCII | <script>\n$.TS="%s";\nvar session_id="%s",\nno_auth = "1";\n</script>\n
+0x68ae8 | 39 | ASCII | <script>\nvar httphost="%s";\n</script>\n
+0x68b10 | 9 | ASCII | EX7300v2
+0x68b1c | 7 | ASCII | EX7320
+0x68b24 | 22 | ASCII | wifi_range_ext_7300v2
+0x68b3c | 9 | ASCII | EX6200v2
+0x68b48 | 20 | ASCII | wifi_range_ext_6200
+0x68b5c | 15 | ASCII | wifi_range_ext
+0x68b6c | 10 | ASCII | auto_mark
+0x68b78 | 87 | ASCII | 						<li><a id="%s" href="javascript:void($.switch_language('%s','%s'))">%s</a></li>\n
+0x68bd0 | 10 | ASCII | <script>\n
+0x68bdc | 48 | ASCII | var host_name="%s";\nvar have_wireless_an="%d";\n
+0x68c0c | 115 | ASCII | var have_wireless_an2="%d";\nvar tnc_request_flag="%d";\nvar security_enhance_flag="%d";\nvar have_virtual_mac="%d";\n
+0x68c80 | 30 | ASCII | var have_guest_network="%d";\n
+0x68ca0 | 20 | ASCII | var confMode="%s";\n
+0x68cb4 | 63 | ASCII | <img src="img/loading-on-white.gif" style="display: none;" />\n
+0x68cf4 | 24 | ASCII | <div id="fixedHeader">\n
+0x68d0c | 9 | ASCII | langForm
+0x68d18 | 539 | ASCII | 	<input type="hidden" name="hidden_lang_avi" id="hiddenLangAvi" />\n		<div class="mask">\n			<div class="container">\n				<header>\n					<img id="logo" src="img/logos/genie.png" alt="Netgear genie logo" />\n					<nav id="language">\n						<a href="#"><span class="downArrow"></span><span id="curLang">%s</span></a>\n						<ul>\n							<li><a id="auto" href="javascript:void($.switch_language('Auto','%s'))">%s</a></li>\n%s						</ul>\n					</nav>\n					<p id="byline">%s</p>\n				</header>\n			</div>\n		</div>\n	</form>\n</div><!-- end fixed header -->\n
+0x68f34 | 156 | ASCII | <script>\nvar host_name="%s";\nvar have_wireless_an="%d";\nvar have_wireless_an2="%d";\nvar have_guest_network="%d";\nvar security_enhance_flag="%d";\n</script>\n
+0x68fd0 | 46 | ASCII | <script>\nvar hardware_switch="%d";\n</script>\n
+0x69000 | 221 | ASCII | 	<div class="mask">\n		<div class="container">\n			<header>\n					<img id="logo" src="img/logos/genie.png" alt="Netgear genie logo" />\n				<p id="byline">%s</p>\n			</header>\n		</div>\n	</div>\n</div><!-- end fixed header -->\n
+0x690e0 | 113 | ASCII | <div id="hardware_switch_mode">\n	<div class="container">\n		<div class="main simpleChoiceWrapper" align="center">
+0x69154 | 12 | ASCII | EXT_STR0682
+0x69160 | 12 | ASCII | EXT_STR0299
+0x6916c | 110 | ASCII | 			<h1 class='margin_bottom_20'>%s<a class='modal' href='ca_welcomeNote.htm' id='learnMore'>&nbsp%s</a></h1>\n
+0x691dc | 12 | ASCII | EXT_STR0681
+0x691e8 | 9 | ASCII | EX6150v2
+0x691f4 | 78 | ASCII | 			<div><img class="img6100" src="img/product6150.png" height="320" /></div>\n
+0x69244 | 9 | ASCII | EX6100v2
+0x69250 | 78 | ASCII | 			<div><img class="img6100" src="img/product6100.png" height="320" /></div>\n
+0x692a0 | 59 | ASCII | 			<div><img src="img/product1.png" height="300" /></div>\n
+0x692dc | 12 | ASCII | setup_later
+0x692e8 | 253 | ASCII | 		</div><!-- end main -->\n	</div><!-- end container -->\n</div>\n<div id="fixedFooter">\n	<div class="container">\n		<footer>\n			<div class="centerButtons"><div class="welcomeButtons">\n					<a class="btn secondary" href="status.htm" id="setupLater">%s</a>\n
+0x693e8 | 78 | ASCII | 				<a id="nextStep" class="btn primary" href="ca_access_connect.htm">%s</a>\n
+0x69438 | 49 | ASCII | 				<a id="nextStep" class="btn primary">%s</a>\n
+0x6946c | 69 | ASCII | 			</div></div>\n		</footer>\n	</div>\n</div><!-- end fixed footer -->\n
+0x694b4 | 16 | ASCII | dnintg-expanded
+0x694c4 | 16 | ASCII | expanded active
+0x694d4 | 17 | ASCII | dnintg-collapsed
+0x694e8 | 10 | ASCII | collapsed
+0x694f4 | 16 | ASCII |  class="active"
+0x69504 | 15 | ASCII | accessSchedule
+0x69514 | 9 | ASCII | fastLane
+0x69520 | 70 | ASCII | <div class="sidebar">\n<div class="mainNavWrap">\n<ul class="mainNav">\n
+0x69568 | 7 | ASCII | </ul>\n
+0x69570 | 78 | ASCII | <li class="%s"><a id="%s"><span id="%sSpan">%s</span><i class="%s"> </i></a>\n
+0x695c0 | 6 | ASCII | <ul>\n
+0x695c8 | 46 | ASCII | <li%s><a id="%s" class="blueCol">%s</a></li>\n
+0x695f8 | 40 | ASCII | <li%s><a id="%s" href="%s">%s</a></li>\n
+0x69620 | 33 | ASCII | </ul>\n</li>\n</ul>\n</div>\n</div>\n
+0x69644 | 38 | ASCII | http://support.netgear.com/product/%s
+0x6966c | 12 | ASCII | EXT_STR0590
+0x69678 | 12 | ASCII | EXT_STR0591
+0x69684 | 12 | ASCII | EXT_STR0592
+0x69690 | 12 | ASCII | EXT_STR0593
+0x6969c | 12 | ASCII | EXT_STR0594
+0x696a8 | 17 | ASCII | help_and_support
+0x696bc | 10 | ASCII | docu_href
+0x696c8 | 10 | ASCII | docu_head
+0x696d4 | 15 | ASCII | online_support
+0x696e4 | 13 | ASCII | extender_faq
+0x696f4 | 12 | ASCII | EXT_STR0595
+0x69700 | 14 | ASCII | tnc_tos_title
+0x69710 | 11 | ASCII | tnc_policy
+0x6971c | 12 | ASCII | EXT_STR0596
+0x69728 | 8 | ASCII | go_mark
+0x69730 | 1439 | ASCII | <div class="promo">\n<div><img src="img/content/wifiPromo.jpg" alt="" />\n<div class="textWrap">\n<h3>%s</h3>\n<p>%s</p>\n<a id="installAppLink" href="https://play.google.com/store/apps/details?id=com.netgear.WiFiAnalytics" target="apps">%s</a>\n</div>\n</div>\n<div>\n<img src="img/content/helpPromo.jpg" alt="" />\n<div class="textWrap">\n<h3>%s</h3>\n<p>%s</p>\n<a id="needHelpLink" href="http://support.netgear.com/general/contact/default.aspx" target="need_help">%s</a>\n</div>\n</div>\n</div>\n<div id="fancyFooter">\n<div class="container">\n<footer>\n<ul class="footerNav">\n<li><a id="helpLink" target="_blank" href="%s">%s</a></li>\n<li><a id="docLink" target="_blank" href="%s">%s</a></li>\n<li><a id="supportLink" target="_blank" href="http://support.netgear.com">%s</a></li>\n<li><a id="faqLink" target="_blank" href="http://kb.netgear.com/app/answers/detail/a_id/23568">%s</a></li>\n<li><a id="licenseLink" target="_blank" href="license.htm">%s</a></li>\n<li><a target="_blank" href="https://www.netgear.com/about/terms-and-condistions">%s</a></li>\n<li><a target="_blank" href="https://www.netgear.com/about/privacy-policy">%s</a></li>\n</ul>\n<div class="search">\n<div class="searchWrap">\n<label for="footerSearchField">%s</label>\n<input id="footerSearchField" type="text" size="" name="footer_search_field" placeholder="%s" />\n<input type="button" value="%s" id="searchBtn" />\n<div class="dnintg-search"> </div>\n</div>\n</div>\n</footer>\n</div>\n</div>\n
+0x69cd0 | 15 | ASCII | stalist_Status
+0x69ce0 | 14 | ASCII | wireless_head
+0x69cf0 | 17 | ASCII | wifiSettings.htm
+0x69d04 | 13 | ASCII | wifiSettings
+0x69d14 | 12 | ASCII | EXT_STR0666
+0x69d20 | 19 | ASCII | connectDevices.htm
+0x69d34 | 16 | ASCII | connectedDevice
+0x69d44 | 16 | ASCII | pwdSettings.htm
+0x69d54 | 12 | ASCII | pwdSettings
+0x69d60 | 11 | ASCII | other_head
+0x69d6c | 19 | ASCII | backUpSettings.htm
+0x69d80 | 14 | ASCII | otherSettings
+0x69d90 | 14 | ASCII | upgrade_head2
+0x69da0 | 9 | ASCII | fwUpdate
+0x69dac | 12 | ASCII | EXT_STR0579
+0x69dc0 | 12 | ASCII | EXT_STR0580
+0x69dcc | 19 | ASCII | accessSchedule.htm
+0x69de0 | 12 | ASCII | EXT_STR0899
+0x69dec | 8 | ASCII | led.htm
+0x69df4 | 15 | ASCII | web_management
+0x69e04 | 16 | ASCII | webServices.htm
+0x69e14 | 12 | ASCII | webServices
+0x69e20 | 12 | ASCII | EXT_STR0582
+0x69e2c | 13 | ASCII | fastLane.htm
+0x69e3c | 12 | ASCII | EXT_STR0260
+0x69e48 | 14 | ASCII | clientWps.htm
+0x69e58 | 10 | ASCII | clientWps
+0x69e64 | 12 | ASCII | logout_head
+0x69e70 | 12 | ASCII | logout.html
+0x69e80 | 22 | ASCII | /tmp/board_wan_mac_5g
+0x69e98 | 19 | ASCII | /tmp/board_lan_mac
+0x69eac | 8 | ASCII | AP mode
+0x69eb4 | 14 | ASCII | Extender mode
+0x69ec4 | 38 | ASCII | /sbin/debug_dutinfo.sh > /dev/console
+0x69eec | 12 | ASCII | hid_boot_up
+0x69ef8 | 14 | ASCII | debug_boot_up
+0x69f08 | 19 | ASCII | hid_wanlan_capture
+0x69f1c | 20 | ASCII | /tmp/wanlan_capture
+0x69f30 | 15 | ASCII | store_location
+0x69f40 | 24 | ASCII | /tmp/debug_store_locate
+0x69f58 | 13 | ASCII | hid_debug_ra
+0x69f68 | 11 | ASCII | hid_telnet
+0x69f74 | 16 | ASCII | hid_mirrortolan
+0x69f84 | 16 | ASCII | debug_mirror_on
+0x69f94 | 21 | ASCII | /tmp/debug_mirror_on
+0x69fac | 30 | ASCII | mirror.sh 1 on > /dev/console
+0x69fcc | 31 | ASCII | mirror.sh 1 off > /dev/console
+0x69fec | 20 | ASCII | hid_beacon_interval
+0x6a000 | 7 | ASCII | wl_bcn
+0x6a008 | 60 | ASCII | /usr/sbin/update_extender_status.sh dtim_bcn > /dev/console
+0x6a044 | 9 | ASCII | hid_dtim
+0x6a050 | 8 | ASCII | wl_dtim
+0x6a058 | 18 | ASCII | hid_enable_mumimo
+0x6a06c | 6 | ASCII | wl_bf
+0x6a074 | 7 | ASCII | wla_bf
+0x6a080 | 7 | ASCII | Israel
+0x6a088 | 12 | ASCII | lan_wps_oob
+0x6a094 | 19 | ASCII | wla0.1_bss_enabled
+0x6a0a8 | 13 | ASCII | refresh_page
+0x6a0b8 | 11 | ASCII | ap_setting
+0x6a0c4 | 13 | ASCII | smartConnect
+0x6a0d4 | 14 | ASCII | smart_connect
+0x6a0e4 | 10 | ASCII | enableExt
+0x6a0f0 | 11 | ASCII | enable_ext
+0x6a0fc | 9 | ASCII | autoSync
+0x6a108 | 11 | ASCII | ether_band
+0x6a114 | 11 | ASCII | wifiRegion
+0x6a120 | 13 | ASCII | wifi5GHzSSID
+0x6a130 | 13 | ASCII | wifiAPMode5g
+0x6a140 | 12 | ASCII | wla_ap_mode
+0x6a14c | 20 | ASCII | wifiSSIDBroadcast5g
+0x6a160 | 12 | ASCII | wifiCoext5g
+0x6a16c | 17 | ASCII | wla_disablecoext
+0x6a180 | 10 | ASCII | wifiPwd5g
+0x6a18c | 17 | ASCII | wifiSecOptions5g
+0x6a1a0 | 15 | ASCII | wla_wps_status
+0x6a1b0 | 14 | ASCII | wps_lock_down
+0x6a1c0 | 17 | ASCII | wifi5GHzPassword
+0x6a1d4 | 15 | ASCII | wla_apply_flag
+0x6a1ec | 11 | ASCII | wl_acl_num
+0x6a1f8 | 13 | ASCII | endis_wl_wps
+0x6a208 | 19 | ASCII | wla_access_ctrl_on
+0x6a21c | 14 | ASCII | endis_wla_wps
+0x6a22c | 14 | ASCII | wifiEnablePIN
+0x6a23c | 15 | ASCII | wifiDisablePIN
+0x6a24c | 21 | ASCII | wps_pin_attack_check
+0x6a264 | 13 | ASCII | numOfEntries
+0x6a274 | 19 | ASCII | wps_pin_attack_num
+0x6a288 | 25 | ASCII | wps_pin_history_failures
+0x6a2a4 | 13 | ASCII | wl0.1_closed
+0x6a2b4 | 14 | ASCII | wps_perm_lock
+0x6a2c4 | 10 | ASCII | wps_addER
+0x6a2d0 | 14 | ASCII | wla_endis_pin
+0x6a2e0 | 35 | ASCII | /sbin/genr_ssid_key  >/dev/console
+0x6a304 | 18 | ASCII | wl0.1_bss_enabled
+0x6a318 | 15 | ASCII | wifiSecOptions
+0x6a328 | 15 | ASCII | wifiWEPEncrStr
+0x6a338 | 15 | ASCII | wifi2GHzKeyNum
+0x6a348 | 12 | ASCII | wifiWEPKey1
+0x6a354 | 8 | ASCII | wl_key1
+0x6a35c | 12 | ASCII | wifiWEPKey2
+0x6a368 | 8 | ASCII | wl_key2
+0x6a370 | 12 | ASCII | wifiWEPKey3
+0x6a37c | 8 | ASCII | wl_key3
+0x6a384 | 12 | ASCII | wifiWEPKey4
+0x6a390 | 8 | ASCII | wl_key4
+0x6a398 | 16 | ASCII | wifiWEPAuthType
+0x6a3a8 | 17 | ASCII | wifi2GHzPassword
+0x6a3bc | 14 | ASCII | wl_apply_flag
+0x6a3cc | 13 | ASCII | wifi2GHzSSID
+0x6a3dc | 11 | ASCII | wifiAPMode
+0x6a3e8 | 18 | ASCII | wifiSSIDBroadcast
+0x6a3fc | 10 | ASCII | wifiCoext
+0x6a408 | 8 | ASCII | wifiPwd
+0x6a410 | 18 | ASCII | hidd_coexist_flag
+0x6a424 | 23 | ASCII | hidd_wifi_restart_flag
+0x6a43c | 20 | ASCII | wl_wifi_restart_tag
+0x6a450 | 10 | ASCII | ip_assign
+0x6a45c | 13 | ASCII | changeIPFlag
+0x6a46c | 16 | ASCII | etherDHCPAssign
+0x6a47c | 8 | ASCII | devName
+0x6a484 | 12 | ASCII | runTestFlag
+0x6a490 | 12 | ASCII | etherIPAddr
+0x6a49c | 12 | ASCII | etherSubnet
+0x6a4a8 | 13 | ASCII | etherGateway
+0x6a4b8 | 14 | ASCII | etherDNSAddr1
+0x6a4c8 | 13 | ASCII | enable_dhcpd
+0x6a4d8 | 15 | ASCII | etherDHCPStart
+0x6a4e8 | 11 | ASCII | dhcp_start
+0x6a4f4 | 13 | ASCII | etherDHCPEnd
+0x6a504 | 9 | ASCII | dhcp_end
+0x6a510 | 17 | ASCII | accessCtrlToggle
+0x6a524 | 12 | ASCII | devTotalNum
+0x6a530 | 14 | ASCII | wifiNewItem%d
+0x6a540 | 6 | ASCII | %s %s
+0x6a548 | 55 | ASCII | Connected Devices: Parameters error, please try again!
+0x6a580 | 6 | ASCII | onoff
+0x6a588 | 17 | ASCII | hidden_ntpserver
+0x6a59c | 19 | ASCII | time-h.netgear.com
+0x6a5b0 | 19 | ASCII | time-a.netgear.com
+0x6a5c4 | 19 | ASCII | time-b.netgear.com
+0x6a5d8 | 19 | ASCII | time-c.netgear.com
+0x6a5ec | 19 | ASCII | time-d.netgear.com
+0x6a600 | 9 | ASCII | GMT-9:30
+0x6a60c | 19 | ASCII | time-e.netgear.com
+0x6a620 | 19 | ASCII | time-f.netgear.com
+0x6a634 | 9 | ASCII | GMT-5:50
+0x6a640 | 19 | ASCII | time-g.netgear.com
+0x6a654 | 11 | ASCII | ntpserver1
+0x6a660 | 11 | ASCII | ntpserver2
+0x6a66c | 29 | ASCII | GMT,M3.2.0/2:00,M11.1.0/2:00
+0x6a68c | 29 | ASCII | GMT,M4.1.0/2:00,M10.5.0/2:00
+0x6a6ac | 29 | ASCII | GMT,M3.5.0/2:00,M10.5.0/2:00
+0x6a6cc | 29 | ASCII | GMT,M10.5.0/2:00,M3.5.0/2:00
+0x6a6ec | 20 | ASCII | schedule_apply_flag
+0x6a700 | 19 | ASCII | wladv_schedule_old
+0x6a714 | 25 | ASCII | wireless_time_schedule%d
+0x6a730 | 40 | ASCII | The extender can support only 21 items!
+0x6a758 | 14 | ASCII | schedule_list
+0x6a770 | 23 | ASCII | wireless_time_schedule
+0x6a788 | 37 | ASCII | You could not add a same rule twice!
+0x6a7b0 | 41 | ASCII | The extender can support only 21 items.!
+0x6a7dc | 9 | ASCII | del_item
+0x6a7e8 | 28 | ASCII | Failed to delete this rule!
+0x6a804 | 57 | ASCII | ** [config_wifi_settings] ** change_2g: %d, change_5g:%d
+0x6a840 | 51 | ASCII | Wifi Settings: Parameters error, please try again!
+0x6a874 | 22 | ASCII | ca_extender_setup.htm
+0x6a88c | 26 | ASCII | hid_fastlane_surfing_type
+0x6a8a8 | 22 | ASCII | hid_furfing_mode_type
+0x6a8c0 | 12 | ASCII | save_status
+0x6a8cc | 21 | ASCII | auto_update_enable_2
+0x6a8e4 | 12 | ASCII | ra_enable_2
+0x6a8f0 | 17 | ASCII | hidden_enable_ap
+0x6a904 | 12 | ASCII | hidden_ssid
+0x6a910 | 12 | ASCII | wifiChannel
+0x6a91c | 11 | ASCII | clientMode
+0x6a928 | 22 | ASCII | wladv_schedule_enable
+0x6a940 | 10 | ASCII | sys_clock
+0x6a94c | 8 | ASCII | pc_time
+0x6a954 | 13 | ASCII | schedule_off
+0x6a964 | 17 | ASCII | wifiWEPEncrStr5g
+0x6a978 | 15 | ASCII | wifi5GHzKeyNum
+0x6a988 | 14 | ASCII | wifiWEPKey5g1
+0x6a998 | 9 | ASCII | wla_key1
+0x6a9a4 | 14 | ASCII | wifiWEPKey5g2
+0x6a9b4 | 9 | ASCII | wla_key2
+0x6a9c0 | 14 | ASCII | wifiWEPKey5g3
+0x6a9d0 | 9 | ASCII | wla_key3
+0x6a9dc | 14 | ASCII | wifiWEPKey5g4
+0x6a9ec | 9 | ASCII | wla_key4
+0x6a9f8 | 18 | ASCII | wifiWEPAuthType5g
+0x6aa0c | 16 | ASCII | wla_wep_64_key1
+0x6aa1c | 16 | ASCII | wla_wep_64_key2
+0x6aa2c | 16 | ASCII | wla_wep_64_key3
+0x6aa3c | 16 | ASCII | wla_wep_64_key4
+0x6aa4c | 17 | ASCII | wla_wep_128_key1
+0x6aa60 | 17 | ASCII | wla_wep_128_key2
+0x6aa74 | 17 | ASCII | wla_wep_128_key3
+0x6aa88 | 17 | ASCII | wla_wep_128_key4
+0x6aa9c | 14 | ASCII | wifiChannel5g
+0x6aaac | 13 | ASCII | clientMode5g
+0x6aabc | 14 | ASCII | wl0.1_macmode
+0x6aacc | 14 | ASCII | wl0.1_maclist
+0x6aadc | 11 | ASCII | wl_macmode
+0x6aae8 | 6 | ASCII | allow
+0x6aaf0 | 11 | ASCII | wl_maclist
+0x6aafc | 12 | ASCII | select_edit
+0x6ab08 | 15 | ASCII | wl_acl_editnum
+0x6ab18 | 9 | ASCII | this_mac
+0x6afe0 | 23 | ASCII | auto_check_for_upgrade
+0x6aff8 | 8 | ASCII | timeset
+0x6b000 | 10 | ASCII | timereset
+0x6b00c | 11 | ASCII | "reset":""
+0x6b018 | 11 | ASCII | verify_pwd
+0x6b024 | 25 | ASCII | Password does not match!
+0x6b040 | 19 | ASCII | hid_answer1_change
+0x6b054 | 19 | ASCII | hid_answer2_change
+0x6b068 | 38 | ASCII | /sbin/cmdftp restart > /dev/console &
+0x6b090 | 37 | ASCII | /usr/sbin/update_smb >/dev/console &
+0x6b0b8 | 11 | ASCII | serial_num
+0x6b0c4 | 19 | ASCII | enter_answer_again
+0x6b0d8 | 16 | ASCII | last_error_ans1
+0x6b0e8 | 16 | ASCII | last_error_ans2
+0x6b0f8 | 13 | ASCII | https_enable
+0x6b108 | 20 | ASCII | https_enable_change
+0x6b11c | 12 | ASCII | force_https
+0x6b12c | 9 | ASCII | WPS_type
+0x6b138 | 12 | ASCII | Push Button
+0x6b144 | 23 | ASCII | /tmp/wps_process_state
+0x6b15c | 23 | ASCII | WPS pin length error!\n
+0x6b174 | 16 | ASCII | WPS pin error!\n
+0x6b184 | 11 | ASCII | PIN Number
+0x6b190 | 9 | ASCII | pinRetry
+0x6b19c | 11 | ASCII | hidden_PIN
+0x6b1a8 | 14 | ASCII | jp_multiPPPoE
+0x6b1b8 | 15 | ASCII | string_enabled
+0x6b1c8 | 22 | ASCII | Enable_GUIStringTable
+0x6b1e0 | 11 | ASCII | ntp_server
+0x6b1ec | 26 | ASCII | /usr/sbin/dsyslog restart
+0x6b208 | 17 | ASCII | killall -9 crond
+0x6b21c | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT-1
+0x6b244 | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT-8
+0x6b26c | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT-4
+0x6b294 | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT-9
+0x6b2b8 | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT-0
+0x6b2dc | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT+8
+0x6b300 | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT+5
+0x6b324 | 36 | ASCII | crond -c /tmp/etc/crontabs -T GMT+3
+0x6b348 | 39 | ASCII | crond -c /tmp/etc/crontabs -T GMT-5:30
+0x6b374 | 37 | ASCII | crond -c /tmp/etc/crontabs -T GMT-10
+0x6b39c | 16 | ASCII | hidden_lang_avi
+0x6b3ac | 20 | ASCII | "lang_in_flash":"1"
+0x6b3c0 | 17 | ASCII | Invalid Request!
+0x6b3d4 | 44 | ASCII | "lang_in_flash":"0", "form":"%s", "to":"%s"
+0x6b400 | 32 | ASCII | Invalid selected languge value!
+0x6b420 | 20 | ASCII | auto_upg_nowan_head
+0x6b434 | 16 | ASCII | ml_failDownload
+0x6b444 | 9 | ASCII | SELECTED
+0x6b450 | 12 | ASCII | /tmp/wpspin
+0x6b45c | 15 | ASCII | not_configured
+0x6b46c | 13 | ASCII | wlan_mode_%s
+0x6b47c | 23 | ASCII | var wlan_mode_1="%s";\n
+0x6b494 | 23 | ASCII | var wlan_mode_2="%s";\n
+0x6b4ac | 23 | ASCII | var wlan_mode_3="%s";\n
+0x6b4c4 | 26 | ASCII | var an_wlan_mode_1="%s";\n
+0x6b4e0 | 26 | ASCII | var an_wlan_mode_2="%s";\n
+0x6b4fc | 26 | ASCII | var an_wlan_mode_3="%s";\n
+0x6b51c | 16 | ASCII | get_channel 11g
+0x6b52c | 16 | ASCII | get_channel 11a
+0x6b540 | 12 | ASCII | Auto ( %s )
+0x6b54c | 76 | ASCII | sed -n '12p' /proc/sys/net/ath0/status | awk -F 'M' '{print $1}'> /tmp/mode
+0x6b598 | 12 | ASCII | %d(p)+%d(s)
+0x6b5a4 | 9 | ASCII | Auto(%d)
+0x6b5b0 | 66 | ASCII | sed -n '8p' /tmp/conn_status | awk -F 'M' '{print $1}'> /tmp/mode
+0x6b5f4 | 9 | ASCII | auto(%d)
+0x6b600 | 8 | ASCII | sec_off
+0x6b608 | 8 | ASCII | sec_wep
+0x6b610 | 8 | ASCII | sec_wpa
+0x6b618 | 9 | ASCII | sec_wpa2
+0x6b624 | 9 | ASCII | sec_wpas
+0x6b630 | 19 | ASCII | sec_wpa_enterprise
+0x6b644 | 11 | ASCII | wl0.1_key1
+0x6b650 | 44 | ASCII | var wireless_schedule_array = new Array();\n
+0x6b67c | 35 | ASCII | wireless_schedule_array[%d]="%s";\n
+0x6b6a0 | 31 | ASCII | var wireless_schedule_num=%d;\n
+0x6b6c0 | 17 | ASCII | { "item": "%s" }
+0x6b6d4 | 17 | ASCII | /tmp/mdns_result
+0x6b6e8 | 35 | ASCII | var extender_device%d='%s*%s*%s';\n
+0x6b70c | 29 | ASCII | var extender_device_num=%d;\n
+0x6b72c | 29 | ASCII | /usr/sbin/radardetect_cli -f
+0x6b74c | 6 | ASCII | HT20:
+0x6b754 | 19 | ASCII | var dfs_radar_20=[
+0x6b768 | 6 | ASCII | HT40:
+0x6b770 | 6 | ASCII | {}];\n
+0x6b778 | 19 | ASCII | var dfs_radar_40=[
+0x6b78c | 6 | ASCII | HT80:
+0x6b794 | 19 | ASCII | var dfs_radar_80=[
+0x6b7a8 | 7 | ASCII | HT160:
+0x6b7b0 | 20 | ASCII | var dfs_radar_160=[
+0x6b7c4 | 9 | ASCII | channel:
+0x6b7d0 | 8 | ASCII | expire:
+0x6b7d8 | 29 | ASCII | {"channel":%s, "expire":%s},
+0x6b7f8 | 20 | ASCII | dfs_radar_20=[{}];\n
+0x6b80c | 20 | ASCII | dfs_radar_40=[{}];\n
+0x6b820 | 20 | ASCII | dfs_radar_80=[{}];\n
+0x6b834 | 21 | ASCII | dfs_radar_160=[{}];\n
+0x6b84c | 10 | ASCII | red block
+0x6b858 | 10 | ASCII | red clock
+0x6b864 | 13 | ASCII | orange block
+0x6b874 | 13 | ASCII | orange clock
+0x6b884 | 7 | ASCII | orange
+0x6b88c | 12 | ASCII | green block
+0x6b898 | 12 | ASCII | green clock
+0x6b8a4 | 6 | ASCII | green
+0x6b8ac | 8 | ASCII | disable
+0x6b8b4 | 12 | ASCII | gray noplug
+0x6b8c8 | 14 | ASCII | /tmp/eth_link
+0x6b8d8 | 11 | ASCII | green_dark
+0x6b8e4 | 9 | ASCII | red_dark
+0x6b8f0 | 12 | ASCII | orange_dark
+0x6b900 | 22 | ASCII | download_confile_fail
+0x6b924 | 62 | ASCII | [online_image_status] tol_size: %d, act_size: %d > %d percent
+0x6b964 | 16 | ASCII | no_new_version2
+0x6b974 | 16 | ASCII | auto_upg_nowan2
+0x6b984 | 20 | ASCII | upg_md5_check_error
+0x6b998 | 19 | ASCII | upg_download_error
+0x6b9ac | 16 | ASCII | client_con_mark
+0x6b9bc | 19 | ASCII | client_discon_mark
+0x6b9d0 | 12 | ASCII | accesspoint
+0x6b9dc | 17 | ASCII | dnintg-four-bars
+0x6b9f0 | 18 | ASCII | dnintg-three-bars
+0x6ba04 | 16 | ASCII | dnintg-two-bars
+0x6ba14 | 15 | ASCII | dnintg-no-bars
+0x6ba24 | 13 | ASCII | closerRouter
+0x6ba34 | 15 | ASCII | closerExtender
+0x6ba44 | 15 | ASCII | /tmp/led_color
+0x6ba54 | 18 | ASCII | /tmp/client_color
+0x6ba68 | 13 | ASCII | wlan stainfo
+0x6ba78 | 18 | ASCII | led color is: %s\n
+0x6ba8c | 33 | ASCII | var rootap_link_status_2g="%s";\n
+0x6bab0 | 18 | ASCII | /tmp/led_color_5g
+0x6bac4 | 33 | ASCII | var rootap_link_status_5g="%s";\n
+0x6bae8 | 33 | ASCII | var client_link_status_2g="%s";\n
+0x6bb0c | 21 | ASCII | /tmp/client_color_5g
+0x6bb24 | 33 | ASCII | var client_link_status_5g="%s";\n
+0x6bb48 | 29 | ASCII | var access_point_mode="%d";\n
+0x6bb68 | 29 | ASCII | var wla_sche_wan_state="1";\n
+0x6bb88 | 29 | ASCII | var wla_sche_wan_state="0";\n
+0x6bba8 | 21 | ASCII | 5G led color is: %s\n
+0x6bbc0 | 18 | ASCII | /tmp/ip_status_5g
+0x6bbd4 | 15 | ASCII | dnintg-one-bar
+0x6bbe4 | 14 | ASCII | dnintg-locked
+0x6bbf4 | 14 | ASCII | dnintg-unlock
+0x6bc04 | 9 | ASCII | off_mark
+0x6bc10 | 9 | ASCII | yes_mark
+0x6bc1c | 8 | ASCII | no_mark
+0x6bc24 | 10 | ASCII | Static IP
+0x6bc4c | 21 | ASCII | wan_ether_wan_assign
+0x6bc64 | 20 | ASCII | /tmp/dhcpd_hostlist
+0x6bc78 | 27 | ASCII | var deviceIP_name%d="%s";\n
+0x6bc94 | 27 | ASCII | var deviceIP_name_num=%d;\n
+0x6bcb0 | 28 | ASCII | var tnc_request_flag="%d";\n
+0x6bccc | 9 | ASCII | session=
+0x6bcd8 | 16 | ASCII | var sess="A%s";
+0x6bce8 | 13 | ASCII | var sess="";
+0x6bcf8 | 15 | ASCII | /tmp/ping_reso
+0x6bd40 | 7 | ASCII | ******
+0x6bd4c | 41 | ASCII | Firmware detecting, thread create failed
+0x6bd78 | 43 | ASCII | /usr/sbin/wlif_status is_OK  >/dev/console
+0x6bda4 | 20 | ASCII | var link_value=%d;\n
+0x6bdb8 | 21 | ASCII | continue_ca_settings
+0x6bdd0 | 12 | ASCII | try_connect
+0x6bddc | 26 | ASCII | /tmp/scan_result_2.4G.bak
+0x6bdf8 | 24 | ASCII | /tmp/scan_result_5G.bak
+0x6be10 | 13 | ASCII | {\n	"list":[\n
+0x6be30 | 118 | ASCII | 	{"ssid":"%s", "channel":"%s", "signal":"%s", "security":"%s", "sectype":"%s", "mode":"%s", "mac":"%s", "vie":"%s"},\n
+0x6bea8 | 25 | ASCII | @%d;%s;%s;%s;%s;%s;%s;%s
+0x6bec4 | 103 | ASCII | {"ssid":"", "channel":"", "signal":"", "security":"", "sectype":"", "mode":"", "mak":"", "vie":""}]}\n\n
+0x6bf34 | 41 | ASCII | cp /tmp/scan_result /tmp/scan_result.bak
+0x6bf60 | 51 | ASCII | cp /tmp/scan_result_2.4G /tmp/scan_result_2.4G.bak
+0x6bf94 | 47 | ASCII | cp /tmp/scan_result_5G /tmp/scan_result_5G.bak
+0x6bfc4 | 41 | ASCII | cp /tmp/scan_result.bak /tmp/scan_result
+0x6bff0 | 51 | ASCII | cp /tmp/scan_result_2.4G.bak /tmp/scan_result_2.4G
+0x6c024 | 47 | ASCII | cp /tmp/scan_result_5G.bak /tmp/scan_result_5G
+0x6c054 | 15 | ASCII | connect_status
+0x6c064 | 13 | ASCII | summery_show
+0x6c074 | 15 | ASCII | client_setting
+0x6c084 | 29 | ASCII | killall detwan >/dev/console
+0x6c0a4 | 29 | ASCII | /tmp/result_ap_autodetection
+0x6c0c4 | 21 | ASCII | /usr/sbin/dni_detwan
+0x6c0dc | 81 | ASCII | [config_temp_secwep_5g] sec_auth(%s)keylen(%s)wepkeyno(%s)wepkey(%s)wep_auth(%s)
+0x6c130 | 17 | ASCII | sta_wla_tmp_mode
+0x6c144 | 18 | ASCII | sta_wla_temp_auth
+0x6c158 | 20 | ASCII | sta_wla_temp_length
+0x6c16c | 17 | ASCII | sta_wla_temp_key
+0x6c180 | 20 | ASCII | sta_wla_temp_64_key
+0x6c194 | 21 | ASCII | sta_wla_temp_128_key
+0x6c1ac | 78 | ASCII | [config_temp_secwep] sec_auth(%s)keylen(%s)wepkeyno(%s)wepkey(%s)wep_auth(%s)
+0x6c1fc | 13 | ASCII | sta_tmp_mode
+0x6c20c | 14 | ASCII | sta_temp_auth
+0x6c21c | 16 | ASCII | sta_temp_length
+0x6c22c | 13 | ASCII | sta_temp_key
+0x6c23c | 16 | ASCII | sta_temp_64_key
+0x6c24c | 17 | ASCII | sta_temp_128_key
+0x6c260 | 19 | ASCII | sta_wla_temp_key%s
+0x6c274 | 18 | ASCII | sta_wl_key_length
+0x6c288 | 18 | ASCII | sta_wl_wep_64_key
+0x6c29c | 19 | ASCII | sta_wl_wep_128_key
+0x6c2b0 | 15 | ASCII | sta_temp_key%s
+0x6c2c0 | 94 | ASCII | [check_secwep] keylen(%s)wepkeyno(%s)wep_auth(%s)wepkey1(%s)wepkey2(%s)wepkey3(%s)wepkey4(%s)
+0x6c320 | 17 | ASCII | sta_temp_wpa_psk
+0x6c334 | 9 | ASCII | wla_2nd_
+0x6c340 | 16 | ASCII | wla0.12_wpa_psk
+0x6c350 | 14 | ASCII | sta_temp_mode
+0x6c360 | 18 | ASCII | client2GHzSameSec
+0x6c374 | 19 | ASCII | client2GHzSecurity
+0x6c388 | 19 | ASCII | client2GHzPassword
+0x6c39c | 13 | ASCII | 2GHzSecurity
+0x6c3ac | 20 | ASCII | ca_extender_bgn.htm
+0x6c3c0 | 47 | ASCII | WEP Input: Parameters error, please try again!
+0x6c3f0 | 51 | ASCII | WPA-PSK Input: Parameters error, please try again!
+0x6c424 | 13 | ASCII | 5GHzSecurity
+0x6c434 | 11 | ASCII | 2GHzOption
+0x6c440 | 11 | ASCII | 5GHzOption
+0x6c44c | 10 | ASCII | 2GHzRadio
+0x6c458 | 7 | ASCII | manual
+0x6c460 | 10 | ASCII | 5GHzRadio
+0x6c46c | 135 | ASCII | [config_ca_ap_wlan_ssid] >> hidden_sec_security(%s) hidden_sec_security_5g(%s) option_2g(%d) option_5g(%d) manual_2g(%d) manual_5g(%d)
+0x6c4f4 | 13 | ASCII | root2GHzSSID
+0x6c504 | 12 | ASCII | 2GHzChannel
+0x6c510 | 17 | ASCII | sta_temp_channel
+0x6c524 | 9 | ASCII | 2GHzMode
+0x6c530 | 15 | ASCII | client2GHzSSID
+0x6c540 | 13 | ASCII | wl_temp_ssid
+0x6c550 | 8 | ASCII | 2GHzMac
+0x6c558 | 13 | ASCII | sta_wl_bssid
+0x6c568 | 13 | ASCII | sta_wl_radio
+0x6c578 | 18 | ASCII | wl_exist_security
+0x6c58c | 12 | ASCII | 2GHzSectype
+0x6c598 | 17 | ASCII | wl_exist_sectype
+0x6c5ac | 13 | ASCII | root5GHzSSID
+0x6c5bc | 12 | ASCII | 5GHzChannel
+0x6c5c8 | 21 | ASCII | sta_wla_temp_channel
+0x6c5e0 | 9 | ASCII | 5GHzMode
+0x6c5ec | 18 | ASCII | sta_wla_temp_mode
+0x6c600 | 15 | ASCII | client5GHzSSID
+0x6c610 | 8 | ASCII | 5GHzMac
+0x6c618 | 14 | ASCII | wla_sta_bssid
+0x6c628 | 14 | ASCII | sta_wla_radio
+0x6c638 | 19 | ASCII | wla_exist_security
+0x6c64c | 12 | ASCII | 5GHzSectype
+0x6c658 | 18 | ASCII | wla_exist_sectype
+0x6c66c | 11 | ASCII | NtgrRouter
+0x6c678 | 16 | ASCII | tmp_ntgr_router
+0x6c688 | 49 | ASCII | Input Error: Parameters error, please try again!
+0x6c6bc | 14 | ASCII | seamless_band
+0x6c6cc | 50 | ASCII | Client Input: Parameters error, please try again!
+0x6c700 | 12 | ASCII | support_vie
+0x6c70c | 15 | ASCII | lan_ether_dns2
+0x6c71c | 20 | ASCII | apstatic_ip_changed
+0x6c730 | 9 | ASCII | confMode
+0x6c73c | 9 | ASCII | w_region
+0x6c748 | 21 | ASCII | sta_wla_temp_wpa_psk
+0x6c760 | 18 | ASCII | client5GHzSameSec
+0x6c774 | 19 | ASCII | client5GHzSecurity
+0x6c788 | 19 | ASCII | client5GHzPassword
+0x6c79c | 10 | ASCII | wl0.1_key
+0x6c7a8 | 12 | ASCII | 2GHzEncrLen
+0x6c7b4 | 10 | ASCII | 2GHzKeyNo
+0x6c7c0 | 12 | ASCII | 2GHzWepPass
+0x6c7cc | 13 | ASCII | 2GHzAuthType
+0x6c7dc | 18 | ASCII | client2GHzEncrLen
+0x6c7f0 | 17 | ASCII | client2GHzKeyNum
+0x6c804 | 15 | ASCII | client2GHzKey1
+0x6c814 | 15 | ASCII | client2GHzKey2
+0x6c824 | 15 | ASCII | client2GHzKey3
+0x6c834 | 15 | ASCII | client2GHzKey4
+0x6c844 | 19 | ASCII | client2GHzAuthType
+0x6c858 | 19 | ASCII | sta_wla_key_length
+0x6c86c | 18 | ASCII | client5GHzEncrLen
+0x6c880 | 17 | ASCII | client5GHzKeyNum
+0x6c894 | 15 | ASCII | client5GHzKey1
+0x6c8a4 | 15 | ASCII | client5GHzKey2
+0x6c8b4 | 15 | ASCII | client5GHzKey3
+0x6c8c4 | 15 | ASCII | client5GHzKey4
+0x6c8d4 | 19 | ASCII | client5GHzAuthType
+0x6c8e8 | 12 | ASCII | 5GHzEncrLen
+0x6c8f4 | 10 | ASCII | 5GHzKeyNo
+0x6c900 | 12 | ASCII | 5GHzWepPass
+0x6c90c | 13 | ASCII | 5GHzAuthType
+0x6c91c | 25 | ASCII | warning: drop some argv!
+0x6c938 | 34 | ASCII | can not open /dev/null, errno: %s
+0x6c95c | 27 | ASCII | can not open %s, errno: %s
+0x6c978 | 20 | ASCII | can not open %s %s\n
+0x6c98c | 41 | ASCII | dni_system execve failed----------------
+0x6c9c0 | 13 | ASCII | ^.*[a-z]+.*$
+0x6c9d0 | 13 | ASCII | ^.*[A-Z]+.*$
+0x6c9e0 | 13 | ASCII | ^.*[0-9]+.*$
+0x6c9f0 | 15 | ASCII | ^.*(.)\1{2}.*$
+0x6ca00 | 64 | ASCII | ps | grep %s | grep -v grep | grep -v 'sh -c' | grep -E 'S|R|D'
+0x6ca40 | 33 | ASCII | >> kill process(%s %s) of pid %d
+0x6ca64 | 56 | ASCII | ## process(%s %s) is running?(%d) kill?(%d) cur_pid(%d)
+0x6ca9c | 9 | ASCII | pidof %s
+0x6caac | 44 | ASCII | >> kill process(%s) of pid %d (cur_pid: %d)
+0x6cad8 | 48 | ASCII | [show pid]%d: process(%s) pid(%d) (cur_pid: %d)
+0x6cb10 | 6 | ASCII | %s%d=
+0x6cb30 | 6 | ASCII | u%04x
+0x6cb40 | 6 | ASCII | false
+0x7d064 | 155 | ASCII | Cache-Control: must-revalidate\r\nPragma: public\r\nExpires: 0\r\nContent-Type: application/download\r\nContent-Disposition: attachment ; filename=debug-log.zip\r\n
+0x7d264 | 160 | ASCII | Cache-Control: no-cache,no-store\r\nPragma: no-cache\r\nExpires: 0\r\nContent-Type: application/download\r\nContent-Disposition: attachment ; filename=NETGEAR_%s.cfg\r\n
+0x7d304 | 65 | ASCII | Cache-Control: no-cache,no-store\r\nPragma: no-cache\r\nExpires: 0\r\n
+0x7e580 | 213 | ASCII | <?xml version="1.0" encoding="UTF-8"?>\r\n<SOAP-ENV:Envelope\r\n   xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"\r\n   SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">\r\n<SOAP-ENV:Body>\r\n
+0x7e658 | 41 | ASCII | </SOAP-ENV:Body>\r\n</SOAP-ENV:Envelope>\r\n
+0x7e690 | 164 | ASCII | <m:SetConfigurationTimestampResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1"></m:SetConfigurationTimestampResponse>\r\n<ResponseCode>000</ResponseCode>\r\n
+0x7e734 | 312 | ASCII | <?xml version="1.0" encoding="UTF-8"?>\r\n<SOAP-ENV:Envelope\r\n    xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"\r\n    SOAP-ENV:encodingStyle="http://schemas.xmlsoap.org/soap/encoding/">\r\n<SOAP-ENV:Body>\r\n<m:GetConfigInfoResponse    xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">\r\n<NewConfigFile>
+0x7e86c | 154 | ASCII | <m:ConfigurationStartedResponse xmlns:m="urn:NETGEAR-ROUTER:service:DeviceConfig:1">\r\n</m:ConfigurationStartedResponse>\r\n<ResponseCode>0</ResponseCode>\r\n

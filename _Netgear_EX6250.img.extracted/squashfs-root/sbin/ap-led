@@ -1,0 +1,601 @@
+#!/bin/sh
+# 7300v2
+
+last_link=0
+check_n=0
+CLIENT_LINK_LED_GREEN='ledcontrol -n client_link -c green -s on && echo 3 > /tmp/client_link_color'
+CLIENT_LINK_LED_AMBER='ledcontrol -n client_link -c amber -s on && echo 2 > /tmp/client_link_color'
+CLIENT_LINK_LED_RED='ledcontrol -n client_link -c red -s on && echo 1 > /tmp/client_link_color'
+CLIENT_LINK_LED_OFF='ledcontrol -n client_link -c green -s off && echo 0 > /tmp/client_link_color'
+
+ROUTER_LINK_LED_GREEN='ledcontrol -n router_link -c green -s on && echo 3 > /tmp/router_link_color'
+ROUTER_LINK_LED_AMBER='ledcontrol -n router_link -c amber -s on && echo 2 > /tmp/router_link_color'
+ROUTER_LINK_LED_RED='ledcontrol -n router_link -c red -s on && echo 1 > /tmp/router_link_color'
+ROUTER_LINK_LED_OFF='ledcontrol -n router_link -c green -s off && echo 0 > /tmp/router_link_color'
+
+GREEN='echo 3 > /tmp/led_color'
+AMBER='echo 2 > /tmp/led_color'
+RED='echo 1 > /tmp/led_color'
+OFF='echo 0 > /tmp/led_color'
+
+GREEN_5G='echo 3 > /tmp/led_color_5g'
+AMBER_5G='echo 2 > /tmp/led_color_5g'
+RED_5G='echo 1 > /tmp/led_color_5g'
+OFF_5G='echo 0 > /tmp/led_color_5g'
+
+
+ARROW_LEFT_LED_AMBER='ledcontrol -n arrow_left -c amber -s on && echo 2 > /tmp/arrow_left_color'
+ARROW_RIGHT_LED_AMBER='ledcontrol -n arrow_right -c amber -s on && echo 2 > /tmp/arrow_right_color'
+ARROW_LEFT_LED_OFF='ledcontrol -n arrow_left -c amber -s off && echo 0 > /tmp/arrow_left_color'
+ARROW_RIGHT_LED_OFF='ledcontrol -n arrow_right -c amber -s off && echo 0 > /tmp/arrow_right_color'
+
+
+CLIENT_LINK_5G_LED_GREEN='echo 3 > /tmp/client_color_5g'
+CLIENT_LINK_5G_LED_OFF='echo 0 > /tmp/client_color_5g'
+
+
+update_arrow_led_state()
+{
+    router_color=`cat /tmp/router_link_color` 
+    client_color=`cat /tmp/client_link_color`
+
+    client_avg_rate_24g=`cat /tmp/client_avg_rate`
+    client_avg_rate_5g=`cat /tmp/client_avg_rate_5g`
+
+    [ "x$client_avg_rate_24g" = "x" -a "x$client_avg_rate_5g" = "x" ] && return
+    client_avg_rate=$client_avg_rate_24g
+    if [ "x$client_avg_rate_24g" != "x" ]; then
+        if [ "x$client_avg_rate_5g" != "x"  -a $client_avg_rate_24g -lt $client_avg_rate_5g ]; then
+            client_avg_rate=$client_avg_rate_5g
+        fi
+    else
+        client_avg_rate=$client_avg_rate_5g
+    fi
+
+    router_avg_rate_24g=`cat /tmp/router_avg_rate_24g`
+    router_avg_rate_5g=`cat /tmp/router_avg_rate_5g`
+    [ "x$router_avg_rate_24g" = "x" -a "x$router_avg_rate_5g" = "x" ] && return
+    router_avg_rate=$router_avg_rate_24g
+    if [ "x$router_avg_rate_24g" != "x" ]; then
+        if [ "x$router_avg_rate_5g" != "x"  -a $router_avg_rate_24g -lt $router_avg_rate_5g ]; then
+            router_avg_rate=$router_avg_rate_5g
+        fi
+    else
+        router_avg_rate=$client_avg_rate_5g
+    fi
+    
+
+    for i in 1 2 3 4 5
+    do
+        if [ $router_avg_rate -gt $client_avg_rate ]; then
+            #let diff=($router_avg_rate-$client_avg_rate)*1.0/$router_avg_rate
+            let diff=$router_avg_rate-2*$client_avg_rate
+            # diff > 0: ($router_avg_rate-$client_avg_rate)*1.0/$router_avg_rate > 0.5
+            # diff <=0: ($router_avg_rate-$client_avg_rate)*1.0/$router_avg_rate <= 0.5
+            if [ $client_color -lt 2 -a $diff -gt 0 ]; then
+                eval ${ARROW_RIGHT_LED_AMBER}   
+                usleep 500000
+                eval ${ARROW_RIGHT_LED_OFF}   
+                usleep 500000
+            fi
+        elif [ $router_avg_rate -lt $client_avg_rate  ]; then
+            let diff=$client_avg_rate-2*$router_avg_rate
+            #diff > 0: ($client_avg_rate-$router_avg_rate)*1.0/$router_avg_rate > 0.5
+            #diff <=  0: ($client_avg_rate-$router_avg_rate)*1.0/$router_avg_rate <= 0.5
+            if [ $router_color -lt 2 -a $diff -gt 0 ]; then
+                eval ${ARROW_LEFT_LED_AMBER}
+                usleep 500000
+                eval ${ARROW_LEFT_LED_OFF}
+                usleep 500000
+            fi
+        else 
+            eval ${ARROW_LEFT_LED_OFF}
+            eval ${ARROW_RIGHT_LED_OFF}
+        fi
+    done
+
+    
+}
+
+
+sum_rate=0
+avg_rate=0
+current_rate=0
+
+update_led_state()
+{
+#    current_rate=`iwpriv ath0 get_txrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+    wlanconfig ath0 list sta | head -2 | tail -1 | awk '{print $4}' | grep -Eo '[0-9]+' > /tmp/my_all_client_rate
+    wlanconfig ath0 list sta | head -2 | tail -1 | awk '{print $5}' | grep -Eo '[0-9]+' >> /tmp/my_all_client_rate
+    while read onerate
+    do
+        if [ "x$current_rate" = "x" -o "$onerate" -gt "$current_rate" ]; then
+            current_rate=$onerate
+        fi
+    done < /tmp/my_all_client_rate
+
+
+    echo $current_rate > /tmp/my_client_rate
+    let sum_rate=$sum_rate+$current_rate
+
+    if [ $check_n -eq 3 ]; then
+        let avg_rate=sum_rate/3
+        echo $avg_rate > /tmp/client_avg_rate       
+        mode=`/bin/config get wl_simple_mode`
+	[ "$(/bin/cat /tmp/link_status)" = "1" ] && mode=`/bin/config get wl_sta_simple_mode`
+        if [ $mode -eq 1 ]; then         # rate upto 54M
+            if [ $avg_rate -gt 24 ];then
+                eval `echo 3 > /tmp/client_color`
+            elif [ $avg_rate -gt 9 ]; then
+                eval `echo 2 > /tmp/client_color`
+            elif [ $avg_rate -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color`
+            else
+                eval `echo 0 > /tmp/client_color`
+            fi
+        elif [ $mode -eq 2 ]; then      # rate up to 216M
+            if [ $avg_rate -gt 40 ];then
+                eval `echo 3 > /tmp/client_color`
+            elif [ $avg_rate -gt 40 ]; then
+                eval `echo 2 > /tmp/client_color`
+            elif [ $avg_rate -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color`
+            else
+                eval `echo 0 > /tmp/client_color`
+            fi
+        elif [ $mode -eq 3 -o $mode -eq 5 -o $mode -eq 6 ]; then  # rate upto 450M
+            if [ $avg_rate -gt 48 ];then
+                eval `echo 3 > /tmp/client_color`
+            elif [ $avg_rate -gt 30 ]; then
+                eval `echo 2 > /tmp/client_color`
+            elif [ $avg_rate -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color`
+            else
+                eval `echo 0 > /tmp/client_color`
+            fi
+        else
+            if [ $avg_rate -gt 54 ];then     # others
+                eval `echo 3 > /tmp/client_color`
+            elif [ $avg_rate -gt 20 ]; then
+                eval `echo 2 > /tmp/client_color`
+            elif [ $avg_rate -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color`
+            else
+                eval `echo 0 > /tmp/client_color`
+            fi
+        fi
+
+        sum_rate=0
+    fi
+
+}
+
+sum_rate_5g=0
+avg_rate_5g=0
+current_rate_5g=0
+
+update_led_state_5g()
+{
+#    current_rate_5g=`iwpriv ath1 get_txrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+    wlanconfig ath1 list sta | head -2 | tail -1 | awk '{print $4}' | grep -Eo '[0-9]+' > /tmp/my_all_client_rate_5g
+    wlanconfig ath1 list sta | head -2 | tail -1 | awk '{print $5}' | grep -Eo '[0-9]+' >> /tmp/my_all_client_rate_5g
+    while read onerate
+    do
+        if [ "x$current_rate_5g" = "x" -o "$onerate" -gt "$current_rate_5g" ]; then
+            current_rate_5g=$onerate
+        fi
+    done < /tmp/my_all_client_rate_5g
+
+
+    echo $current_rate_5g > /tmp/my_client_rate_5g
+    let sum_rate_5g=$sum_rate_5g+$current_rate_5g
+
+    if [ $check_n -eq 3 ];then
+
+        let avg_rate_5g=sum_rate_5g/3
+        echo $avg_rate_5g > /tmp/client_avg_rate_5g       
+
+        mode=`config get wla_simple_mode`
+	[ "$(/bin/cat /tmp/link_status_5g)" = "1" ] && mode=`/bin/config get wla_sta_simple_mode`
+        if [ $mode -eq 1 ]; then         # rate upto 54M
+            if [ $avg_rate_5g -gt 24 ];then
+                eval `echo 3 > /tmp/client_color_5g`
+            elif [ $avg_rate_5g -gt 9 ]; then
+                eval `echo 2 > /tmp/client_color_5g`
+            elif [ $avg_rate_5g -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color_5g`
+            else
+                eval `echo 0 > /tmp/client_color_5g`
+            fi
+        else
+            if [ $avg_rate_5g -gt 50 ];then     # others
+                eval `echo 3 > /tmp/client_color_5g`
+            elif [ $avg_rate_5g -gt 30 ]; then
+                eval `echo 2 > /tmp/client_color_5g`
+            elif [ $avg_rate_5g -gt 0 ]; then
+                eval `echo 1 > /tmp/client_color_5g`
+            else
+                eval `echo 0 > /tmp/client_color_5g`
+            fi
+        fi
+
+        sum_rate_5g=0
+    fi
+
+
+}
+
+
+
+link_led_action()
+{
+    client_color_24g=`cat /tmp/client_color`
+    client_color_5g=`cat /tmp/client_color_5g`
+    client_color=0
+    if [ "$1" != "0" ]; then
+        if [ $client_color -lt $client_color_24g ];then
+            client_color=$client_color_24g
+        fi
+    fi
+    if [ "$2" != "0" ]; then
+        if [ $client_color -lt $client_color_5g  ]; then
+            client_color=$client_color_5g
+        fi
+    fi
+    [ "$client_color" = "3" ] && eval ${CLIENT_LINK_LED_GREEN}
+    [ "$client_color" = "2" ] && eval ${CLIENT_LINK_LED_AMBER}
+    [ "$client_color" = "1" ] && eval ${CLIENT_LINK_LED_RED}
+    [ "$client_color" = "0" ] && eval ${CLIENT_LINK_LED_OFF}
+
+
+}
+
+router_led_action()
+{
+	remote_rate_tmp=`cat /tmp/ath01/vap_status | head -12 |tail -1`
+
+	if [ "x$remote_rate_tmp" != "x" ]; then
+		remote_rate=`echo ${remote_rate_tmp%M*}`			# 130
+	else 
+		sleep 1
+		eval $OFF
+		continue 
+	fi
+
+	#current_txrate=`iwpriv ath01 get_txrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+	#current_rxrate=`iwpriv ath01 get_rxrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+	current_txrate=`wlanconfig ath01 list sta | head -2 | tail -1 | awk -F ' ' '{print $4}' | awk -F 'M' '{print $1}'`
+	current_rxrate=`wlanconfig ath01 list sta | head -2 | tail -1 | awk -F ' ' '{print $5}' | awk -F 'M' '{print $1}'`
+	
+	local current_rate
+	[ $current_txrate -gt $current_rxrate ] && current_rate=$current_txrate || current_rate=$current_rxrate
+    echo "$current_rate" > /tmp/router_avg_rate_24g
+	
+	wlan_mode=0
+	case "$remote_rate" in
+		11)	
+			wlan_mode=0
+			;;
+		54)	
+			wlan_mode=1
+			;;
+		145 | 130)	
+			wlan_mode=2
+			;;
+		300 | 270)	
+			wlan_mode=3
+			;;
+		65)	
+			wlan_mode=4
+			;;
+		150)	
+			wlan_mode=5
+			;;
+	esac
+
+	if [ $wlan_mode -eq 0 ]; then
+		if [ $current_rate -gt 5 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 2 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 
+	elif [ $wlan_mode -eq 1 ]; then
+		if [ $current_rate -gt 24 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 9 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 
+
+	elif [ $wlan_mode -eq 2 ]; then
+		if [ $current_rate -gt 32 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 19 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 
+	elif [ $wlan_mode -eq 3 ]; then
+		if [ $current_rate -gt 54 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 20 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 
+	elif [ $wlan_mode -eq 4 ]; then
+		if [ $current_rate -gt 26 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 13 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 
+	elif [ $wlan_mode -eq 5 ]; then
+		if [ $current_rate -gt 54 ]; then
+			eval $GREEN
+		elif [ $current_rate -ge 27 ]; then
+			eval $AMBER
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED
+		else
+			eval $OFF
+		fi 	
+	fi 
+}
+
+router_led_action_5g()
+{
+	remote_rate_tmp=`cat /tmp/ath11/vap_status | head -12 |tail -1`
+
+	if [ "x$remote_rate_tmp" != "x" ]; then
+		remote_rate=`echo ${remote_rate_tmp%M*}`			# 130
+	else 
+		sleep 1
+		eval $OFF
+		continue 
+	fi
+
+	#current_txrate=`iwpriv ath11 get_txrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+	#current_rxrate=`iwpriv ath11 get_rxrate | cut -f2 -d':' | sed 's/[ \t ]*$//g'`
+	current_txrate=`wlanconfig ath11 list sta | head -2 | tail -1 | awk -F ' ' '{print $4}' | awk -F 'M' '{print $1}'`
+	current_rxrate=`wlanconfig ath11 list sta | head -2 | tail -1 | awk -F ' ' '{print $5}' | awk -F 'M' '{print $1}'`
+	
+	local current_rate
+	[ $current_txrate -gt $current_rxrate ] && current_rate=$current_txrate || current_rate=$current_rxrate
+    echo "$current_rate" > /tmp/router_avg_rate_5g
+	
+	
+	wlan_mode=0
+	case "$remote_rate" in
+		11)	
+			wlan_mode=0
+			;;
+		54)	
+			wlan_mode=1
+			;;
+		145 | 130)	
+			wlan_mode=2
+			;;
+		300 | 270)	
+			wlan_mode=3
+			;;
+		65)	
+			wlan_mode=4
+			;;
+		150)	
+			wlan_mode=5
+			;;
+	esac
+
+	if [ $wlan_mode -eq 0 ]; then
+		if [ $current_rate -gt 5 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 2 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 
+	elif [ $wlan_mode -eq 1 ]; then
+		if [ $current_rate -gt 24 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 9 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 
+
+	elif [ $wlan_mode -eq 2 ]; then
+		if [ $current_rate -gt 52 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 19 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 
+	elif [ $wlan_mode -eq 3 ]; then
+		if [ $current_rate -gt 108 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 40 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 
+	elif [ $wlan_mode -eq 4 ]; then
+		if [ $current_rate -gt 26 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 13 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 
+	elif [ $wlan_mode -eq 5 ]; then
+		if [ $current_rate -gt 54 ]; then
+			eval $GREEN_5G
+		elif [ $current_rate -ge 27 ]; then
+			eval $AMBER_5G
+		elif [ $current_rate -ge 0 ]; then
+			eval $RED_5G
+		else
+			eval $OFF_5G
+		fi 	
+	fi 
+}
+
+
+router_link_led_action()
+{
+    link_status=`cat /tmp/link_status`
+    link_status_5g=`cat /tmp/link_status_5g`
+    led_link_color=0
+
+    if [ "$link_status" != "0" ]; then
+		router_led_action
+		led_color_24g=`cat /tmp/led_color`
+        if [ $led_link_color -lt $led_color_24g ];then
+            led_link_color=$led_color_24g
+        fi
+	else
+		eval $OFF
+    fi
+
+    if [ "$link_status_5g" != "0" ]; then
+		router_led_action_5g
+		led_color_5g=`cat /tmp/led_color_5g`
+        if [ $led_link_color -lt $led_color_5g  ]; then
+            led_link_color=$led_color_5g
+        fi
+	else
+		eval $OFF_5G
+    fi
+
+    #  for AP MODE
+    if [ "$(/bin/config get wl_conf_mode)" = "0" -a "$(/bin/cat /tmp/ip_status)" = "1" ]; then
+            led_link_color=3
+    fi
+
+    [ "$led_link_color" = "3" ] && eval ${ROUTER_LINK_LED_GREEN} 
+    [ "$led_link_color" = "2" ] && eval ${ROUTER_LINK_LED_AMBER}
+    [ "$led_link_color" = "1" ] && eval ${ROUTER_LINK_LED_RED}
+    [ "$led_link_color" = "0" ] && eval ${ROUTER_LINK_LED_OFF}
+
+
+}
+
+
+
+
+
+while true; do
+    if [ "$(/bin/config get factory_mode)" = "1"  ];then
+    	/bin/sleep 1
+	continue
+    fi
+    sleep 1
+    [ $check_n -eq 3 ] && let check_n=0
+    let check_n=$check_n+1
+
+
+    ap_mode=`cat /tmp/endis_wl_radio`
+    ap_mode_5g=`cat /tmp/endis_wla_radio`
+
+    if [ "$ap_mode" = "1" ];then
+        sta_list=`wlanconfig ath0 list sta | wc -l`
+    else
+        sta_list=0
+    fi
+    if [ "$ap_mode_5g" = "1" ];then
+    	sta_list_5g=`wlanconfig ath1 list sta | wc -l`
+    else
+    	sta_list_5g=0
+    fi
+    ap_list=`wlanconfig ath01 list sta | wc -l`
+    ap_list_5g=`wlanconfig ath11 list sta | wc -l`
+    if [ "$sta_list" != "0" -o "$sta_list_5g" != "0" ] && [ "$ap_list" != "0" -o "$ap_list_5g" != "0" ]; then
+        let all_link_time=$all_link_time+1
+    else
+        let all_link_time=0
+    fi
+
+
+
+    eth_link=`cat /tmp/eth_link`
+    if [ "$sta_list" != "0" -o "$sta_list_5g" != "0" -o "$eth_link" = "1" ]; then
+        if [ "$last_link" = "0" ]; then
+#	    ledcontrol -n wlan -c green -s on
+	    echo 1 > /tmp/check_link
+	    last_link=1
+        fi
+    else
+        if [ "$last_link" = "1" ]; then
+	    ledcontrol -n client_link -c green -s off
+	    echo 0 > /tmp/check_link
+	    last_link=0
+        fi
+    fi
+
+
+#    [ "$sta_list" != "0"  ] && update_led_state || eval `echo 0 > /tmp/client_color`
+#    [ "$sta_list_5g" != "0"  ] && update_led_state_5g || eval `echo 0 > /tmp/client_color_5g`
+
+    if [ "$sta_list" != "0" ]; then
+        update_led_state
+    elif [ ! -d /proc/ath0 -o "$(ifconfig ath0 | grep UP)" = "" ]; then
+        # handle fastlane and radio disable
+        eval `echo -1 > /tmp/client_color`
+        eval `echo -1 > /tmp/client_avg_rate`
+    else
+        eval `echo 0 > /tmp/client_color`
+        eval `echo 0 > /tmp/client_avg_rate`
+    fi
+    if [ "$sta_list_5g" != "0" ]; then
+        update_led_state_5g
+    elif [ ! -d /proc/ath1 -o "$(ifconfig ath1 | grep UP)" = "" ]; then
+        # handle fastlane and radio disable
+        eval `echo -1 > /tmp/client_color_5g`
+        eval `echo -1 > /tmp/client_avg_rate_5g`
+    else
+        eval `echo 0 > /tmp/client_color_5g`
+        eval `echo 0 > /tmp/client_avg_rate_5g`
+    fi
+
+
+    if [ $check_n -eq 3 ]; then
+        #client_link_led
+        link_led_action $sta_list $sta_list_5g   
+
+        #router_link led
+        router_link_led_action
+
+        if [ $all_link_time -gt 0 -a $all_link_time -lt 120 ]; then
+            update_arrow_led_state &
+        fi
+    fi
+
+
+    
+done
+

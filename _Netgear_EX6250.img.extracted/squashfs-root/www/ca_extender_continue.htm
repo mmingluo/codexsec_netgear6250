@@ -1,0 +1,182 @@
+<% http_head("EXT_STR0310", "js/setup.js") %>
+<body class="accesspoint setup">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("continueNetworkForm", "ca_extender_bgn.htm", "ca_ap_wlan") %>
+<input type="hidden" name="2GHzOption" id="2GHzOption" value="" />
+<input type="hidden" name="client2GHzSSID" id="client2GHzSSID" value="" />
+<input type="hidden" name="root2GHzSSID" id="root2GHzSSID" value="" />
+<input type="hidden" name="2GHzSecurity" id="2GHzSecurity" value="" />
+<input type="hidden" name="2GHzChannel" id="2GHzChannel" value="" />
+<input type="hidden" name="2GHzMode" id="2GHzMode" value="" />
+<input type="hidden" name="2GHzPassword" id="2GHzPassword" value="" />
+<input type="hidden" name="2GHzEncrLen" id="2GHzEncrLen" value="" />
+<input type="hidden" name="2GHzKeyNo" id="2GHzKeyNo" value="" />
+<input type="hidden" name="2GHzAuthType" id="2GHzAuthType" value="" />
+<input type="hidden" name="2GHzWepPass" id="2GHzWepPass" value="" />
+
+<input type="hidden" name="5GHzOption" id="5GHzOption" value="" />
+<input type="hidden" name="client5GHzSSID" id="client5GHzSSID" value="" />
+<input type="hidden" name="root5GHzSSID" id="root5GHzSSID" value="" />
+<input type="hidden" name="5GHzSecurity" id="5GHzSecurity" value="" />
+<input type="hidden" name="5GHzChannel" id="5GHzChannel" value="" />
+<input type="hidden" name="5GHzMode" id="5GHzMode" value="" />
+<input type="hidden" name="5GHzPassword" id="5GHzPassword" value="" />
+<input type="hidden" name="5GHzEncrLen" id="5GHzEncrLen" value="" />
+<input type="hidden" name="5GHzKeyNo" id="5GHzKeyNo" value="" />
+<input type="hidden" name="5GHzAuthType" id="5GHzAuthType" value="" />
+<input type="hidden" name="5GHzWepPass" id="5GHzWepPass" value="" />
+
+<script>
+var ts='<% cfg_get("ca_ap_wlan") %>';
+var rootOption = "<% cfg_get("rootap_link_status_2g") %>";
+var linkStatus = "<% cat_file("/tmp/link_status") %>";
+var clientSSID = $.xss_replace("<% cfg_sed_ssid_js("wl_ssid") %>");
+var rootSSIDShow = "<% cfg_sed_ssid_js("sta_wl_ssid") %>";
+var rootSecurity = "<% cfg_get("sta_wl_sectype") %>";
+var rootAuthType = "<% cfg_get("sta_wl_auth") %>";
+var rootEncrLen = "<% cfg_get("sta_wl_key_length") %>";
+var rootKeyNum = "<% cfg_get("sta_wl_key") %>";
+var rootKey1 = ("<% cfg_get("sta_wl_key_length") %>" == "5") ? "<% cfg_sed("sta_wl_wep_64_key1") %>" : "<% cfg_sed("sta_wl_wep_128_key1") %>";
+var rootKey2 = ("<% cfg_get("sta_wl_key_length") %>" == "5") ? "<% cfg_sed("sta_wl_wep_64_key2") %>" : "<% cfg_sed("sta_wl_wep_128_key2") %>";
+var rootKey3 = ("<% cfg_get("sta_wl_key_length") %>" == "5") ? "<% cfg_sed("sta_wl_wep_64_key3") %>" : "<% cfg_sed("sta_wl_wep_128_key3") %>";
+var rootKey4 = ("<% cfg_get("sta_wl_key_length") %>" == "5") ? "<% cfg_sed("sta_wl_wep_64_key4") %>" : "<% cfg_sed("sta_wl_wep_128_key4") %>";
+var rootPassword = $.xss_replace("<% cfg_sed_passphrase_js("sta_temp_wpa_psk") %>");
+var channel = "<% cfg_get("wl_hidden_channel") %>";
+var mode = "<% cfg_get("wl_simple_mode") %>";
+
+var rootOption5g = "<% cfg_get("rootap_link_status_5g") %>";
+var linkStatus5g = "<% cat_file("/tmp/link_status_5g") %>";
+var clientSSID5g = $.xss_replace("<% cfg_sed_ssid_js("wla_ssid") %>");
+var rootSSIDShow5g = "<% cfg_sed_ssid_js("sta_wla_ssid") %>";
+var root5gSecurity = "<% cfg_get("sta_wla_sectype") %>";
+var rootSecurity5g = "<% cfg_get("sta_wla_sectype") %>";
+var rootAuthType5g = "<% cfg_get("sta_wla_auth") %>";
+var rootEncrLen5g = "<% cfg_get("sta_wla_key_length") %>";
+var rootKeyNum5g = "<% cfg_get("sta_wla_key") %>";
+var rootKey5g1 = ("<% cfg_get("sta_wla_key_length") %>" == "5") ? "<% cfg_sed("sta_wla_wep_64_key1") %>" : "<% cfg_sed("sta_wla_wep_128_key1") %>";
+var rootKey5g2 = ("<% cfg_get("sta_wla_key_length") %>" == "5") ? "<% cfg_sed("sta_wla_wep_64_key2") %>" : "<% cfg_sed("sta_wla_wep_128_key2") %>";
+var rootKey5g3 = ("<% cfg_get("sta_wla_key_length") %>" == "5") ? "<% cfg_sed("sta_wla_wep_64_key3") %>" : "<% cfg_sed("sta_wla_wep_128_key3") %>";
+var rootKey5g4 = ("<% cfg_get("sta_wla_key_length") %>" == "5") ? "<% cfg_sed("sta_wla_wep_64_key4") %>" : "<% cfg_sed("sta_wla_wep_128_key4") %>";
+var rootPassword5g = $.xss_replace("<% cfg_sed_passphrase_js("sta_wla_temp_wpa_psk") %>");
+var channel5g = "<% cfg_get("wla_hidden_channel") %>";
+var mode5g = "<% cfg_get("wla_simple_mode") %>";
+
+var lan_mac = "<% cat_file("/tmp/AUTH_login_mac") %>";
+var lan_mac_2g = "<% cat_file("/tmp/mac_addr_ath01") %>";
+var lan_mac_5g = "<% cat_file("/tmp/mac_addr_ath11") %>";
+</script>
+
+<div id="content"> 
+	<div class="container">
+	<div class="main">
+		<h1>$$ca_retry_head</h1>
+		<div class="column first hide">
+			<h2>$$EXT_STR0318</h2>
+				<ul class="formElements">
+					<li class="hdr">$$ca_retry_title</li>
+					<li>$$EXT_STR0313&nbsp;<span id="2GHzSSIDShow"></span></li>
+					<li>$$EXT_STR0314&nbsp;<span id="2GHzSecurityShow"></span></li>
+					<li class="pwdInput wep">
+						<label for="authTypeFail">$$sec_auth:</label>
+						<select name="auth_type_fail" id="authTypeFail">
+							<option value="1">$$sec_share</option>
+							<option value="2" selected>$$sec_auto</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="encrStrFail">$$sec_enc:</label>
+						<select name="encr_str_fail" id="encrStrFail" class="encrStrSel" onChange="$.selectWepEncrStr(this.id);">
+							<option value="5" selected>$$sec_64</option>
+							<option value="13">$$sec_128</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="keyNumFail">$$sec_key:</label>
+						<select name="key_num_fail" id="keyNumFail">
+							<option value="1" selected>$$sec_key1</option>
+							<option value="2">$$sec_key2</option>
+							<option value="3">$$sec_key3</option>
+							<option value="4">$$sec_key4</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="wepPassFail">$$ca_12a_passphrase</label>
+						<input type="text" id="wepPassFail" name="wep_pass_fail" class="continuePwd networkPwd wepPwd" maxlength="64" value="" autocomplete="off" />
+					</li>
+					<li class="pwdInput wpa">
+						<label for="passphrase">$$ca_12a_passphrase</label>
+						<input type="text" id="passphrase" name="passphrase" class="continuePwd networkPwd" maxlength="64" value="" autocomplete="off" />
+					</li>
+				</ul>
+		</div>
+
+		<div class="column second hide">
+			<h2>$$EXT_STR0321</h2>
+				<ul class="formElements">
+					<li class="hdr">$$ca_retry_title</li>
+					<li>$$EXT_STR0313&nbsp;<span id="5GHzSSIDShow"></span></li>
+					<li>$$EXT_STR0314&nbsp;<span id="5GHzSecurityShow"></span></li>
+					<li class="pwdInput wep">
+						<label for="authTypeFail5g">$$sec_auth:</label>
+						<select name="auth_type_fail_5g" id="authTypeFail5g">
+							<option value="1">$$sec_share</option>
+							<option value="2" selected>$$sec_auto</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="encrStrFail5g">$$sec_enc:</label>
+						<select name="encr_str_fail_5g" id="encrStrFail5g" class="encrStrSel" onChange="$.selectWepEncrStr(this.id);">
+							<option value="5" selected>$$sec_64</option>
+							<option value="13">$$sec_128</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="keyNumFail5g">$$sec_key:</label>
+						<select name="key_num_fail_5g" id="keyNumFail5g">
+							<option value="1" selected>$$sec_key1</option>
+							<option value="2">$$sec_key2</option>
+							<option value="3">$$sec_key3</option>
+							<option value="4">$$sec_key4</option>
+						</select>
+					</li>
+					<li class="pwdInput wep">
+						<label for="wepPassFail5g">$$ca_12a_passphrase</label>
+						<input type="text" id="wepPassFail5g" name="wep_pass_fail_5g" class="continuePwd networkPwd wepPwd" maxlength="64" value="" autocomplete="off" />
+					</li>
+					<li class="pwdInput wpa">
+						<label for="passphrase5g">$$ca_12a_passphrase</label>
+						<input type="text" id="passphrase5g" name="passphrase5g" class="continuePwd networkPwd" maxlength="64" value="" autocomplete="off" />
+					</li>
+				</ul>
+		</div>
+	</div>
+	</div>
+	<!-- end container -->
+	<div class="container">
+		<div class="main">
+			<ul>
+				<li>$$ca_correct_passwd</li><li></li>
+				<li>$$ca_info</li><li></li>
+				<li id="show_mac"></li><li></li>
+			</ul>
+		</div>
+	</div>
+</div>
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+		<div class="centerButtons">
+			<div class="processButtons">
+				<a class="btn threebt secondary" id="cancelBt" href="ca_extender_setup.htm">$$cancel_mark</a>
+				<input id="continueBt" name="continue" class="btn threebt primary" type="button" value="$$continue_mark" disabled>
+				<a class="btn threebt secondary" id="skipBt" href="status.htm">$$skip_mark</a>
+			</div>
+		</div>
+		</footer>
+	</div>
+</div>
+<!-- end fixed footer -->
+</form>
+</body>
+</html>

@@ -1,0 +1,104 @@
+#!/bin/sh
+
+[ $(/bin/config get factory_mode) -eq 1 ] && return
+
+action=$1
+
+debugmode=0
+
+status_file_2g='/tmp/ath01/vap_status'
+status_file_5g1='/tmp/ath11/vap_status'
+
+[ "$debugmode" = "1" ] && echo "===enter connectNetgear===" > /dev/console
+[ "$debugmode" = "1" ] && echo "======support_seamless_roaming=$(/bin/config get support_seamless_roaming)======" > /dev/console
+[ "$debugmode" = "1" ] && echo "======ntgr_router=$(/bin/config get ntgr_router)======" > /dev/console
+[ "$debugmode" = "1" ] && echo "======mdns_joined=$(/bin/config get mdns_joined)======" > /dev/console
+
+generate_netgear_router_list()                                                                                                                                                               
+{                                                                                                                                                                                            
+        [ -f /tmp/scan_result_2.4G ] && cat /tmp/scan_result_2.4G  | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' > /tmp/netgear_router_list.tmp                               
+        [ -f /tmp/scan_result_5G ] && cat /tmp/scan_result_5G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        [ -f /tmp/current_scan_result_2G ] && cat /tmp/current_scan_result_2G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        [ -f /tmp/current_scan_result_5G ] && cat /tmp/current_scan_result_5G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        cat  /tmp/netgear_router_list.tmp | sort -u | uniq  > /tmp/netgear_router_list                                                                                                                      
+        rm -rf /tmp/netgear_router_list.tmp                                                                                                                                                  
+}                                                                                                                                                                                            
+
+if [ "x$(cat $status_file_5g1 | grep -o RUN)" = "xRUN" ]; then
+    wifi_5g=1
+    mac_5g=$(iwconfig ath11 2>&1 | grep "Access Point" | awk '{print $NF}')
+    sta_5g=ath11
+    eval "config set rootap_mac=$mac_5g"
+    /sbin/wlan_scan last $sta_5g
+else
+    wifi_5g=0
+fi
+
+if [ "x$(cat $status_file_2g | grep -o RUN)" = "xRUN" ]; then
+    wifi_2g=1
+    mac_2g=$(iwconfig ath01 2>&1 | grep "Access Point" | awk '{print $NF}')
+    if [ "$wifi_5g" = "0" ]; then
+        eval "config set rootap_mac=$mac_2g"
+        /sbin/wlan_scan last ath01
+    fi
+else
+    wifi_2g=0
+fi
+
+if [ "x$action" = "xscan" ]; then
+    exit 0
+fi
+
+# sovle sta channel display error in status page when wps connect rootap sometimes
+if [ "x$(cat $status_file_5g1 | grep -o RUN)" = "xRUN" ]; then
+    config set wla_channel=$(cat /tmp/ath11/vap_status | sed -n '10p' | awk '{print $1}')
+    config set wla_hidden_channel=$(cat /tmp/ath11/vap_status | sed -n '10p' | awk '{print $1}')
+fi
+
+if [ "x$(cat $status_file_2g | grep -o RUN)" = "xRUN" ]; then
+    config set wl_channel=$(cat /tmp/ath01/vap_status | sed -n '10p' | awk '{print $1}')
+    config set wl_hidden_channel=$(cat /tmp/ath01/vap_status | sed -n '10p' | awk '{print $1}')
+fi
+
+rootapmac=$(config get rootap_mac)
+
+generate_netgear_router_list # generate netgear router list
+
+if [ "$wifi_5g" = "1" ]; then
+	# Orbi is NTGR router, but it is not Nighthawk SameSSID System, so orbi is not ntgr_router for extender
+    connectNetgear=`eval "cat /tmp/netgear_router_list | grep -i $rootapmac | grep -io \"00 14 6c info:08 01\""`
+    if [ "$connectNetgear" != "" ]; then
+        [ "$debugmode" = "1" ] && echo "===will set ntgr_router= 5G==" > /dev/console
+        config set ntgr_router=1
+        [ "$debugmode" = "1" ] && [ -f /tmp/.wps_process_ok ] && echo "===.wps_process_ok is exist 5G===" > /dev/console
+        [ -f /tmp/.wps_process_ok -a "x$(/bin/config get support_seamless_roaming)" = "x2" ] && config set support_seamless_roaming=1
+    else
+        config set ntgr_router=0
+        #eval "config set config_timestamp=$(date +%s)"
+    fi
+    rm -rf /tmp/.wps_process_ok
+else
+    if [ "$wifi_2g" = "1" ]; then
+        connectNetgear=`eval "cat /tmp/netgear_router_list | grep -i $rootapmac | grep -io \"00 14 6c info:08 01\""`
+        if [ "$connectNetgear" != "" ]; then
+            [ "$debugmode" = "1" ] && echo "===will set ntgr_router= 2G==" > /dev/console
+            config set ntgr_router=1
+            [ "$debugmode" = "1" ] && [ -f /tmp/.wps_process_ok ] && echo "===.wps_process_ok is exist 2G===" > /dev/console
+            [ -f /tmp/.wps_process_ok -a "x$(/bin/config get support_seamless_roaming)" = "x2" ] && config set support_seamless_roaming=1
+        else
+            config set ntgr_router=0
+            #eval "config set config_timestamp=$(date +%s)"
+        fi
+        rm -rf /tmp/.wps_process_ok
+    fi
+fi    
+
+
+[ "$debugmode" = "1" ] && echo "===leave connectNetgear===" > /dev/console
+[ "$debugmode" = "1" ] && echo "======support_seamless_roaming=$(/bin/config get support_seamless_roaming)======" > /dev/console
+[ "$debugmode" = "1" ] && echo "======ntgr_router=$(/bin/config get ntgr_router)======" > /dev/console
+[ "$debugmode" = "1" ] && echo "======mdns_joined=$(/bin/config get mdns_joined)======" > /dev/console
+
+
+config commit
+

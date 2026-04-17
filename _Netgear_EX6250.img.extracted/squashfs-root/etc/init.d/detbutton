@@ -1,0 +1,21 @@
+#!/bin/sh /etc/rc.common
+START=75
+
+start() {
+	# Start detbutton
+
+	echo "button_detect init .." > /dev/console
+	/sbin/button_detect &
+
+	#sleep 2s to read slide button status
+	#sleep 2
+}
+
+stop() {
+	killall button_detect
+}
+
+restart() {
+	stop
+	start
+}

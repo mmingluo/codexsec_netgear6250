@@ -1,0 +1,38 @@
+<% http_head("EXT_STR0263","js/apmode.js") %>
+<body class='accesspoint setup'>
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<form id="apNoConnectForm" action="#" method="post" target="">
+<div id='content'>
+	<div class="container">
+		<div class="main">
+			<h1 class="error">$$EXT_STR0266</h1>
+			<ul class="reasons">
+				<li class="hdr">$$EXT_STR0266</li>
+				<li>$$EXT_STR0267</li>
+				<li>$$EXT_STR0268</li>
+			</ul>
+			<ul class="formElements">
+				<li class="hdr">$$EXT_STR0269</li>
+				<li><label><input type="radio" name="disconn_issue" id="restarted" value="0" checked>&nbsp;&nbsp;$$EXT_STR0270</label></li>
+				<li><label><input type="radio" name="disconn_issue" id="etherProblem" value="1">&nbsp;&nbsp;$$EXT_STR0271</label></li>
+				<li><label><input type="radio" name="disconn_issue" id="none" value="2">&nbsp;&nbsp;$$EXT_STR0272</label></li>
+			</ul>
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+		<div class='centerButtons'>
+			<div class="processButtons">
+				<a class="btn secondary" id="backStep" href="ca_welcome.htm">$$EXT_STR0247</a>
+				<input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0273">
+			</div>
+		</div>	    
+		</footer>
+	</div>
+</div><!-- end fixed footer -->
+</form>
+</body>
+</html>

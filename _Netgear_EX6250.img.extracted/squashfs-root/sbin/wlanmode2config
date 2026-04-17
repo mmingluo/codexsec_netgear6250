@@ -1,0 +1,51 @@
+#!/bin/sh
+DEBUG=0
+change_table_2g="
+    1   11ng \n
+    2   11nght20 \n
+    3   11nght40plus \n
+    4   11b \n
+    5   11nght40minus \n
+    6   11nght40 \n
+    *   11nght20 \n
+"
+
+change_table_5g="
+    1   11a \n
+    2   11naht20 \n
+    3   11naht40plus 11naht40minus 11naht20 11naht40 \n
+    7   11acvht20 \n
+    8   11acvht40plus 11acvht40minus 11acvht40 11acvht20 \n
+    9   11acvht80 \n
+    10  11acvht80_80 \n
+    11  11acvht160 \n
+    *   11acvht40minus \n
+"
+
+wirelessmode2config(){
+    return # do not need config mode for ap interface , otherwise it can lead to status page ap display wrong speed information 
+    band=$1
+    wmode=$2
+    [ $DEBUG -eq 1 ] && echo "==band=$band==wmode=$wmode=="
+    line=$(eval "echo -e \$change_table_${band}g | /bin/grep $wmode")
+    if [ "x$?" = "x0" ]; then
+        wconfig=$(echo $line | awk '{print $1}')
+    else
+        echo "mode error"
+        exit
+    fi
+    
+    if [ "x$band" = "x2" ]; then
+        eval "config set wl_simple_mode=$wconfig"
+        [ $DEBUG -eq 1 ] && echo "=$band=wconfig=$wconfig=="
+    elif [ "x$band" = "x5" ]; then
+        eval "config set wla_simple_mode=$wconfig"
+        eval "config set wla_2nd_simple_mode=$wconfig"
+        [ $DEBUG -eq 1 ] && echo "=$band=wconfig=$wconfig=="
+    else
+        echo "argument error"
+        exit
+    fi
+}
+
+wirelessmode2config $1 $2

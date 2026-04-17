@@ -1,0 +1,14 @@
+#!/bin/sh 
+
+if [ "x$(/bin/config get wl_conf_mode)" = "x2" ]; then 
+	return 0
+fi
+
+new_eth_link=`cat /tmp/eth_link`  # 1 / 0
+last_eth_link=`cat /tmp/eth_link_last`  # 1 / 0
+
+if [ "x$new_eth_link" != "x$last_eth_link" ]; then
+	killall -SIGUSR1 udhcpc
+	echo $new_eth_link > /tmp/eth_link_last # update and save stauts
+fi
+

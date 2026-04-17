@@ -1,0 +1,8 @@
+local	hex_temperature_org=`i2cget -y -f 0 0x4a 0x0 w`
+local	high_temp=`echo $hex_temperature_org | cut -c 5-6`
+local	low_temp=`echo $hex_temperature_org | cut -c 3-4`
+local	hex_temperature=0x$high_temp$low_temp
+local	dec_temperature=`echo $(($hex_temperature))`		# hex to dec
+local	temperature=$(($dec_temperature/32/8))			# transfore as PCT2075D data sheet
+
+echo $temperature

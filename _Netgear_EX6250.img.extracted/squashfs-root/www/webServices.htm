@@ -1,0 +1,46 @@
+<% http_head("webServices", "js/web.js") %>
+<body class="wifiCoverage postSetup twoColumns">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+if ( typeof(diff_product) != "undefined" && typeof(host_name) != "undefined" && diff_product == 1) {
+	document.write("<img class='hide' src='img/"+host_name+"/product2.png' />");
+}
+var enable_force_https="<% cfg_get("force_https") %>";
+</script>
+<div class="container sliderWrap">
+<% cur_menus("webServices") %>
+<div id="slider">
+	<div class="main clearfix">
+
+	<h1>$$web_management</h1>
+	<% form_admin("webForm", "webServices.htm", "web_service") %>
+	<% save_timestamp("web_service") %>
+	<input type="hidden" name="https_enable" id="https_enable">
+	<input type="hidden" name="https_enable_change" id="https_enable_change">
+		<ul>
+		 <li><hr /></li>
+		<li>
+		<input type="checkbox" name="https_enable_check" id="https_enable_check" value="0" <% radio_checked("force_https", "1") %> />
+		<label for="https_enable_check"></label>
+		<label for="https_enable_check" class="checkBoxLabel">Always Use HTTPS to Access Extender</label>
+		</li>
+		<li><hr /></li>
+		</ul>
+		<div class="formButtons bottom">
+			<div class="mobileFooter">
+				<div class="mobileCenterButtons">
+					<div>
+						<input class="btn primary" type="button" name="save_bt" id="saveBt" value="$$EXT_STR0245">
+						<input class="btn secondary" type="button" name="reset_bt" id="resetBt" value="$$EXT_STR0246">
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div> <!-- end main -->
+<% page_footer() %>
+</div> <!-- end slider -->
+</div> <!-- end container -->
+</body>
+</html>

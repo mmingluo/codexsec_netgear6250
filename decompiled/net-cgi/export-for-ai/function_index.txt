@@ -1,0 +1,66 @@
+# Function Index
+# Total exported functions: 6
+#================================================================================
+
+================================================================================
+Function: .floor
+Address: 0x55c20
+File: 55C20.c
+
+Called by (1 callers):
+  - 0x55c10 (.config_match)
+
+Calls: none
+
+================================================================================
+Function: .__errno_location
+Address: 0x55c30
+File: 55C30.c
+
+Called by (1 callers):
+  - 0x55c20 (.floor) -> 55C20.c
+
+Calls: none
+
+================================================================================
+Function: .EVP_MD_CTX_create
+Address: 0x55c40
+File: 55C40.c
+
+Called by (1 callers):
+  - 0x55c30 (.__errno_location) -> 55C30.c
+
+Calls: none
+
+================================================================================
+Function: .strcmp
+Address: 0x55c50
+File: 55C50.c
+
+Called by (1 callers):
+  - 0x55c40 (.EVP_MD_CTX_create) -> 55C40.c
+
+Calls: none
+
+================================================================================
+Function: .ftell
+Address: 0x55c60
+File: 55C60.c
+
+Called by (1 callers):
+  - 0x55c50 (.strcmp) -> 55C50.c
+
+Calls: none
+
+================================================================================
+Function: .term_proc
+Address: 0x55c80
+File: 55C80.c
+
+Called by (2 callers):
+  - 0xb130 (start)
+  - 0x55c60 (.ftell) -> 55C60.c
+
+Calls (1 callees):
+  - 0xb190 (sub_B190)
+

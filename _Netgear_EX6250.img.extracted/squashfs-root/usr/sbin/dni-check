@@ -1,0 +1,34 @@
+#!/bin/sh
+
+
+# fix sometimes issue that wpa_supplicant is exit; 
+# it is difficult to be replicated
+check_wpa_supplicant()
+{
+	if [ "$(/bin/config get wl_conf_mode)" = "2" ];then
+		if [ "x$(/bin/config get fastlane_surfing_type)" = "x0" ];then
+			if [ ! -f "/var/run/wpa_supplicant-global.pid" ] || [ $(ps -www | grep "wpa_supplicant-global.pid" | grep -v grep | wc -l) -eq 0 ]; then
+				echo "wpa_supplicant restart" > /dev/console
+				wpa_supplicant -g /var/run/wpa_supplicantglobal -B -P /var/run/wpa_supplicant-global.pid
+				sleep 1 # wait wpa_supplicant init
+				for ifname in ath01 ath11; do
+					[ -f "/var/run/wpa_supplicant-$ifname.lock" ] &&
+						rm /var/run/wpa_supplicant-$ifname.lock
+					wpa_cli -g /var/run/wpa_supplicantglobal interface_add  $ifname /var/run/wpa_supplicant-$ifname.conf athr /var/run/wpa_supplicant-$ifname "" br-lan
+					touch /var/run/wpa_supplicant-$ifname.lock
+				done
+			fi
+		fi
+		return 0
+	fi
+}
+
+while [ 1 ]
+do
+	[ "x$(pidof boxlogin)" = "x" ] && { boxlogin & } 
+
+	check_wpa_supplicant
+
+	sleep 20
+done
+

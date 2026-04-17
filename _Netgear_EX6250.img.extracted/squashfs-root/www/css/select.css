@@ -1,0 +1,160 @@
+.dk_container {
+	cursor: pointer;
+	margin-bottom: 10px;
+	outline: none;
+	width: 100%;
+}
+.dk_toggle {
+	background-color: #fff;
+	color: #7d706c;
+	border: 1px solid #7D706C;
+	overflow: hidden;
+	padding: 0 10px 0 5px;
+	line-height: 40px;
+	text-decoration: none;
+	-webkit-transition: 0.25s;
+	-moz-transition: 0.25s;
+	-o-transition: 0.25s;
+	transition: 0.25s;
+	-webkit-backface-visibility: hidden;
+	width: 100%;
+	border-radius: 5px;
+}
+.dk_label {
+	overflow: hidden;
+	display: inline-block;
+    line-height: 120%;
+    padding: 5px 1px 1px 0;
+}
+.dk_toggle:active {
+	background-color: #fff;
+	outline: none;
+}
+.dk_toggle:active .select-icon {
+	border-left-color: transparent;
+}
+.dk_toggle:hover, .dk_toggle:focus, .dk_focus .dk_toggle {
+	border-color: #7d706c;
+}
+.select-icon {
+	position: absolute;
+	right: 5px;
+	top: 0;
+	width: 40px;
+	-webkit-transition: 0.25s;
+	-moz-transition: 0.25s;
+	-o-transition: 0.25s;
+	transition: 0.25s;
+	-webkit-backface-visibility: hidden;
+	display: inline-block;
+	width: 0;
+	height: 0;
+	border: 5px solid transparent;
+	border-top-color: #595a5a;
+	margin-left: 5px;
+	top: 18px;
+	background-color: #fff;
+}
+.dk_open {
+	z-index: 10;
+}
+.dk_open .dk_toggle {
+	background-color: #fff;
+}
+.dk_options {
+	padding-top: 14px;
+	border: 1px solid #7D706C;
+	border-top: 0 none;
+}
+.dk_options li {
+	padding-bottom: 0;
+}
+.dk_options a {
+	color: #7D706C;
+	display: block;
+	padding: 5px 9px;
+	text-decoration: none;
+}
+.dk_options a:hover {
+	background-color: #3399FF;
+	color: #fff;
+}
+.dk_option_current a,
+.dk_open .dk_options.dk_hover .dk_option_current a:hover {
+	background-color: #3399FF;
+	color: #fff;
+}
+.dk_options_inner {
+	background-color: #fff;
+	margin: 0;
+	padding: 0;
+}
+.dk_open .dk_options.dk_hover .dk_option_current a {
+	color: #7D706C;
+	border-left: 1px solid #e1e1e1;
+	border-right: 1px solid #e1e1e1;
+	background-color: #fff;
+}
+/*.dk_touch .dk_options {
+	max-height: 240px;
+}*/
+.dk_container {
+	display: none;
+	position: relative;
+	vertical-align: middle;
+}
+.dk_container.dk_shown {
+	display: inline-block;
+	zoom: 1;
+	*display: inline;
+}
+.dk_container[class*="span"] {
+	float: none;
+	margin-left: 0;
+}
+.dk_toggle {
+	display: block;
+	position: relative;
+}
+.dk_open {
+	position: relative;
+}
+.dk_open .dk_options {
+	margin-top: -1px;
+	opacity: 1;
+	z-index: 10;
+	display: block\9;
+}
+.dk_open .dk_label {
+	color: inherit;
+	min-width: 40px;
+}
+.dk_options {
+	margin-top: -21px;
+	position: absolute;
+	left: 0;
+	opacity: 0;
+	width: 100%;
+	z-index: -100;
+	display: none\9;
+	-webkit-transition: 0.3s ease-out;
+	-moz-transition: 0.3s ease-out;
+	-o-transition: 0.3s ease-out;
+	transition: 0.3s ease-out;
+	-webkit-backface-visibility: hidden;
+}
+.select-right .dk_options {
+	left: auto;
+	right: 0;
+}
+.dk_options a {
+	display: block;
+}
+.dk_options_inner {
+	overflow: auto;
+	outline: none;
+	position: relative;
+}
+.dk_touch .dk_options {
+	overflow: hidden;
+}

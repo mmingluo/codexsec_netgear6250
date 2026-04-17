@@ -1,0 +1,23 @@
+<% start_netscan() %>
+
+<% http_head("wireless_head") %>
+<body class="wifiSettings postSetup twoColumns">
+<!--meta http-equiv="refresh" content="6; url=wifiSettings.htm"-->
+<% top_bar() %>
+<form id="refreshWaitForm" action="#" autocomplete="off">
+<div class="container sliderWrap">
+<% cur_menus("wifiSettings") %>
+<div id="slider">
+<div class="main clearfix">
+	<h1>$$wireless_head</h1>
+	<div class="container">
+		<div class="loadingMessage roundCorners">$$wizard_pls_wait</div>
+	</div>
+</div> <!-- end main -->
+<% page_footer() %>
+</div>
+</div> <!-- end container -->
+
+</form>
+</body>
+</html>

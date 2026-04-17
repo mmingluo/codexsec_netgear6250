@@ -1,0 +1,14 @@
+#!/bin/sh
+
+module_id="$(/sbin/artmtd -r board_model_id | cut -f 2 -d ":")"
+
+if [ "$module_id" = "EX6200v2" ]; then
+    /usr/sbin/killall ap-led
+    /sbin/ledcontrol -n router_2g_link -c amber -s off  >/dev/console
+    /sbin/ledcontrol -n router_5g_link -c amber -s off  >/dev/console
+    /sbin/ledcontrol -n client_link -c amber -s off  >/dev/console
+	/sbin/ledcontrol -n upgrade -c amber -s on  >/dev/console
+else # ex6100v2 ex7300 ex7300v2
+	/sbin/ledcontrol -n upgrade -c amber -s on  >/dev/console
+fi
+

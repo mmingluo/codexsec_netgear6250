@@ -1,0 +1,64 @@
+<html>
+<head>
+<script>
+var browser_lang = "<% get_browser_language() %>";
+var GUI_Region = "<% cfg_get("GUI_Region") %>";
+var hijack_status="<% cfg_get("hijack_process") %>";
+if(hijack_status != "3") {
+	if( browser_lang=="French"){
+		location.href="BRS_tos_eufr.html";
+	}else if( browser_lang=="German"){
+		location.href="BRS_tos_eude.html";
+	}else if( browser_lang =="Italian"){
+		location.href="BRS_tos_euit.html";
+	}else if( browser_lang =="Chinese"){
+		location.href="BRS_tos_euscn.html";
+	}else if( browser_lang =="Spanish"){
+		location.href="BRS_tos_eues.html";
+	}else if( browser_lang =="Korean"){
+		location.href="BRS_tos_eukr.html";
+	}else if( browser_lang =="Swedish"){
+		location.href="BRS_tos_euse.html";
+	}else if( browser_lang =="Dutch"){
+		location.href="BRS_tos_eunl.html";
+	}else if( browser_lang =="Polish"){
+		location.href="BRS_tos_eupl.html";
+	}else if( browser_lang =="Portuguese"){
+		location.href="BRS_tos_eupt.html";
+	}else if( browser_lang =="Japanese"){
+		location.href="BRS_tos_eujp.html";
+	}else{
+		location.href="BRS_tos.html";
+	}
+} else {
+	if( GUI_Region=="French"){
+		location.href="BRS_tos_eufr.html";
+	}else if( GUI_Region=="German"){
+		location.href="BRS_tos_eude.html";
+	}else if( GUI_Region =="Italian"){
+		location.href="BRS_tos_euit.html";
+	}else if( GUI_Region =="Chinese"){
+		location.href="BRS_tos_euscn.html";
+	}else if( GUI_Region =="Spanish"){
+		location.href="BRS_tos_eues.html";
+	}else if( GUI_Region =="Korean"){
+		location.href="BRS_tos_eukr.html";
+	}else if( GUI_Region =="Swedish"){
+		location.href="BRS_tos_euse.html";
+	}else if( GUI_Region =="Dutch"){
+		location.href="BRS_tos_eunl.html";
+	}else if( GUI_Region =="Polish"){
+		location.href="BRS_tos_eupl.html";
+	}else if( GUI_Region =="Portuguese"){
+		location.href="BRS_tos_eupt.html";
+	}else if( GUI_Region =="Japanese"){
+		location.href="BRS_tos_eujp.html";
+	}else{
+		location.href="BRS_tos.html";
+	}
+}
+</script>
+</head>
+<body>
+</body>
+</HTML>

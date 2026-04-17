@@ -1,0 +1,152 @@
+#!/bin/sh
+
+. /lib/wifi/wpa_supplicant.sh 
+
+if [ "$(/bin/config get wl_conf_mode)" = "2" ];then
+	if [ "x$(/bin/config get fastlane_surfing_type)" = "x0" ];then
+		if [ ! -f "/var/run/wpa_supplicant-global.pid" ] || [ $(ps -www | grep "wpa_supplicant-global.pid" | grep -v grep | wc -l) -eq 0 ]; then
+			echo "wpa_supplicant restart" > /dev/console
+			wpa_supplicant -g /var/run/wpa_supplicantglobal -B -P /var/run/wpa_supplicant-global.pid
+			sleep 1 # wait wpa_supplicant init
+			for ifname in ath01 ath11; do
+				[ -f "/var/run/wpa_supplicant-$ifname.lock" ] &&
+					rm /var/run/wpa_supplicant-$ifname.lock
+				wpa_cli -g /var/run/wpa_supplicantglobal interface_add  $ifname /var/run/wpa_supplicant-$ifname.conf athr /var/run/wpa_supplicant-$ifname "" br-lan
+				touch /var/run/wpa_supplicant-$ifname.lock
+			done
+		fi
+	fi
+	return 0
+fi
+
+# wpa_supplicant default conf
+macaddr=$(cat /sys/class/net/br-lan/address)
+uuid_tmp=$(echo "$macaddr" | sed 's/://g')
+uuid="uuid=87654321-9abc-def0-1234-$uuid_tmp"
+
+ls /var/run/wpa_supplicant-ath01.conf
+if [ $? = 1 ]; then
+	cat > /var/run/wpa_supplicant-ath01.conf << EOF
+	ctrl_interface=/var/run/wpa_supplicant-ath01
+	config_methods=virtual_display virtual_push_button physical_push_button
+	wps_cred_processing=2
+	update_config=1
+	$uuid
+	network={
+
+	scan_ssid=1
+	ssid="12345678NETGEAR"
+
+	key_mgmt=NONE
+
+	}
+EOF
+fi
+
+ls /var/run/wpa_supplicant-ath11.conf
+if [ $? = 1 ]; then
+		cat > /var/run/wpa_supplicant-ath11.conf << EOF
+		ctrl_interface=/var/run/wpa_supplicant-ath11
+		config_methods=virtual_display virtual_push_button physical_push_button
+		wps_cred_processing=2
+		update_config=1
+		$uuid
+		network={
+
+		scan_ssid=1
+		ssid="12345678NETGEAR-5G"
+
+		key_mgmt=NONE
+
+	}
+EOF
+fi
+
+#for vif in wlg_rptsta wla_rptsta; do
+#	if eval "type wpa_supplicant_setup_vif" 2>/dev/null >/dev/null; then
+#		wpa_supplicant_setup_vif "$vif" athr
+#		#echo "enable_qcawifi($device): Failed to set up wpa_supplicant for interface $ifname" >&2
+#		#ifconfig "$ifname" down
+#		#wlanconfig "$ifname" destroy
+#		#continue
+#	fi
+#done
+
+# create sta interface;  
+# and sta interface should be down and destroyed after wps on ap mode
+ifconfig ath01 |grep HWaddr
+if [ $? = 1 ]; then
+	#wpa_supplicant_setup_vif "wlg_rptsta" athr
+	/usr/sbin/wlanconfig ath01 create wlandev wifi0 wlanmode sta nosbeacon;
+	echo ethernet backhaul create ath01 > /dev/console
+	ifconfig ath01 up
+	# setup sta as extap mode 
+	# fix 2G wps fail on ap mode
+	/usr/sbin/iwpriv ath01 mode 11NGHT40
+	/usr/sbin/iwpriv ath01 hide_ssid 0
+	/usr/sbin/iwpriv ath01 shortgi 1
+	/usr/sbin/iwpriv ath01 disablecoext 0
+	/usr/sbin/iwpriv ath01 extbusythres 10
+	/usr/sbin/iwpriv ath01 wds 0
+	/usr/sbin/iwpriv ath01 dni_vlan_pri -1
+	/usr/sbin/iwpriv ath01 uapsd 1
+	/usr/sbin/iwpriv ath01 extap 1
+	/usr/sbin/iwpriv ath01 scanband 1
+	/usr/sbin/iwpriv ath01 periodicScan 180000
+	/usr/sbin/iwpriv ath01 shpreamble 1
+	/usr/sbin/iwpriv ath01 stafwd 0
+	/usr/sbin/iwpriv ath01 athnewind 1
+fi
+ifconfig ath11 |grep HWaddr
+if [ $? = 1 ]; then
+	#wpa_supplicant_setup_vif "wla_rptsta" athr
+	/usr/sbin/wlanconfig ath11 create wlandev wifi1 wlanmode sta nosbeacon;
+	echo ethernet backhaul create ath11 > /dev/console
+	ifconfig ath11 up
+	# setup sta as extap mode 
+	/usr/sbin/iwpriv ath11 mode 11ACVHT80
+	/usr/sbin/iwpriv ath11 hide_ssid 0
+	/usr/sbin/iwpriv ath11 shortgi 1
+	/usr/sbin/iwpriv ath11 extbusythres 10
+	/usr/sbin/iwpriv ath11 wds 0
+	/usr/sbin/iwpriv ath11 dni_vlan_pri -1
+	/usr/sbin/iwpriv ath11 uapsd 1
+	/usr/sbin/iwpriv ath11 extap 1
+	/usr/sbin/iwpriv ath11 scanband 1
+	/usr/sbin/iwpriv ath11 periodicScan 180000
+	/usr/sbin/iwpriv ath11 shpreamble 1
+	/usr/sbin/iwpriv ath11 stafwd 0
+	/usr/sbin/iwpriv ath11 vhtsubfee 1
+	/usr/sbin/iwpriv ath11 vhtmubfee 1
+	/usr/sbin/iwpriv ath11 vhtsubfer 1
+	/usr/sbin/iwpriv ath11 vhtmubfer 1
+	/usr/sbin/iwpriv ath11 implicitbf 1
+	/usr/sbin/iwpriv ath11 athnewind 1
+fi
+
+
+ps |grep wpa_supplicant |grep global
+if [ $? = 1 ]; then
+	wpa_supplicant -g /var/run/wpa_supplicantglobal -B -P /var/run/wpa_supplicant-global.pid
+fi
+
+#wpa_cli -g /var/run/hostapd/global raw ADD bss_config=ath0:/var/run/hostapd-ath0.conf
+wpa_cli -g /var/run/wpa_supplicantglobal interface_add ath01 /var/run/wpa_supplicant-ath01.conf athr /var/run/wpa_supplicant-ath01  br-lan
+wpa_cli -g /var/run/wpa_supplicantglobal interface_add ath11 /var/run/wpa_supplicant-ath11.conf athr /var/run/wpa_supplicant-ath11  br-lan
+
+# wpa_supplicant process
+#ps |grep wpa_supplicant |grep ath01;
+#if [ $? = 1 ]; then
+#	wpa_supplicant -b br-lan -B -P /var/run/wifi-ath01.pid -D athr -i ath01 -c /var/run/wpa_supplicant-ath01.conf;
+#fi
+#
+#ps |grep wpa_supplicant |grep ath11;
+#if [ $? = 1 ]; then
+#	wpa_supplicant -b br-lan -B -P /var/run/wifi-ath11.pid -D athr -i ath11 -c /var/run/wpa_supplicant-ath11.conf;
+#fi
+
+
+
+
+
+

@@ -1,0 +1,135 @@
+#!/bin/sh
+
+### Button status defination
+FREE=0	# Button is pop up
+PUSH=1	# Button is pressed
+HOLD=2	# Button is pressed and hold on a moment
+
+### Free button pressed state
+free_pushbut=10
+free_wifibut=20
+free_resetbut=30
+
+### Tool
+CONFIG=/bin/config
+
+file=/proc/simple_config/button_state
+buttonstate=
+pushbutton=${FREE}
+wifibutton=${FREE}
+resetbutton=${FREE}
+init=0
+
+while [ 1 ]
+do
+	if [ -f /tmp/button_test_mode ];then
+		/bin/sleep 1
+		continue
+	fi	
+	#get states of buttons
+	buttonstate=$(/bin/cat ${file})
+	wifibutton_last=${wifibutton}
+	pushbutton=$(/bin/echo ${buttonstate} | cut -c 2)
+	wifibutton=$(/bin/echo ${buttonstate} | cut -c 4)
+	resetbutton=$(/bin/echo ${buttonstate} | cut -c 6)
+
+	if [ ${PUSH} -eq ${pushbutton} ]; then
+		if [ "$(${CONFIG} get endis_wl_radio)" = "1" -a "$(${CONFIG} get endis_wl_wps)" = "0" ] ||
+		[ "$(${CONFIG} get endis_wla_radio)" = "1" -a "$(${CONFIG} get endis_wla_wps)" = "0" ]
+		then
+			# WPS is disabled, WPS LED will be controlled by kernel to blinking
+			echo 1 > /proc/simple_config/diswps
+			if [ `config get wl_sectype` = "1" ]; then
+				sleep 6 && ledcontrol -n wps -c green -s off &
+			fi
+#		elif [ "$(${CONFIG} get endis_wl_radio)" != "0" -o "$(${CONFIG} get endis_wla_radio)" != "0" ]; then
+        else
+				# WPS is enabled
+				echo "HW_WPS" > /tmp/wps_flag
+				/bin/rm /tmp/link_mac_2g_new
+				/bin/rm /tmp/link_mac_5g_new
+				/bin/rm /tmp/wps_link_2g
+				/bin/rm /tmp/wps_link_5g
+				/bin/killall rm_wps_link
+				/sbin/rm_wps_link &
+				/bin/rm /tmp/wps_success
+
+				# fix ap wps can not run
+				sh /sbin/backhaul_wps_config
+
+				if [ "$(/bin/cat /tmp/link_status)" = "1" ]; then
+				    echo 1 > /tmp/wps_link_2g
+				    wlanconfig ath01 list sta |sed -n '2p'|cut -d " " -f 1 > /tmp/link_mac_2g
+				fi
+				if [ "$(/bin/cat /tmp/link_status_5g)" = "1" ]; then
+				    echo 1 > /tmp/wps_link_5g
+				    wlanconfig ath11 list sta |sed -n '2p'|cut -d " " -f 1 > /tmp/link_mac_5g
+				fi
+				iwpriv ath01 pause_scan 0
+				iwpriv ath11 pause_scan 0
+				echo 0 > /proc/simple_config/diswps
+				if [ -d /var/run/wpa_supplicant-ath01 -o -d /var/run/wpa_supplicant-ath11 ]; then
+					iwpriv ath01 wps_process 1
+					iwpriv ath11 wps_process 1
+					touch /tmp/client_wps_pbc
+				fi
+
+                killall repeater_wps
+				# with ethernet backhaul new spec that backhaul should also run wps process to clone ssid on ap mode
+				# so we should config sta before wps running on ap mode
+				/sbin/repeater_wps &
+#                if [ "$(${CONFIG} get wl_conf_mode)" = "2" ]; then # Repeater Mode
+#                    /sbin/repeater_wps &
+#                else                                               # Ap MOde
+#                   echo "start" > /tmp/wps_process_state
+#                   wlan wps --pbc_start 
+#                fi
+		fi
+		echo ${free_pushbut} > ${file}
+	fi
+	
+	if [ ${wifibutton_last} -ne ${wifibutton} ]; then
+		old_support_seamless_roaming=`${CONFIG} get support_seamless_roaming`
+		if [ ${wifibutton} -eq ${PUSH} ]; then
+			${CONFIG} set wl_conf_mode=0
+			${CONFIG} set support_seamless_roaming=0
+			if [ "$(${CONFIG} get first_smart_setup)" != "1" ];then
+				${CONFIG} set endis_wla_radio=1
+			fi
+			echo "slide button status change to APMODE" > /dev/console
+		else
+			${CONFIG} set wl_conf_mode=2
+			${CONFIG} set support_seamless_roaming=$old_support_seamless_roaming
+			${CONFIG} set config_timestamp=145678922
+			if [ "$(${CONFIG} get first_smart_setup)" != "1" ];then
+				${CONFIG} set endis_wla_radio=0
+			fi
+			echo "slide button status change to EXTENDER" > /dev/console
+		fi
+		${CONFIG} commit
+		if [ ! -f /tmp/boot_status ]; then
+			wlan updateconf;wlan down;wlan up
+		fi
+	elif [ "$init" == "0" ];then
+		${CONFIG} set wl_conf_mode=2
+		echo "slide button status change to EXTENDER" > /dev/console
+		${CONFIG} commit
+		/bin/rm /tmp/init_buttondetect
+	fi
+
+	if [ ${PUSH} -eq ${resetbutton} ]; then
+		/bin/config set lastRebootReason=2
+		/bin/config commit
+		/sbin/reboot
+		echo ${free_resetbut} > ${file}
+	elif [ ${HOLD} -eq ${resetbutton} ]; then
+		/bin/config default
+		/bin/config set lastRebootReason=3
+		/bin/config commit
+		/sbin/reboot
+		echo ${free_resetbut} > ${file}
+	fi
+
+	init=1
+	/bin/sleep 1
+done

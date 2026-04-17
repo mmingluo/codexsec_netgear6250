@@ -1,0 +1,28 @@
+<div class="recommendation">
+<script type="text/javascript">
+var ntgr_router = "<% cfg_get("ntgr_router") %>";
+var link_status = "<% cat_file("/tmp/link_status") %>";
+var link_status_5g = "<% cat_file("/tmp/link_status_5g") %>";
+var confMode = "<% cfg_get("wl_conf_mode") %>";
+
+if( confMode == "2" && ntgr_router == "1" && (link_status == "1" || link_status_5g == "1") ){
+	document.getElementById("sync_info").style.display="block";
+}
+if( confMode == "0" ){
+	document.getElementById("one_info").style.display="none";
+}
+</script>
+    <div id="one_info">
+	<h2>$$enable_one</h2>
+	<p>$$one_yes</p>
+    </div>
+    <div>
+	<h2>Smart Connect</h2>
+	<p>$$intel_select</p>
+    </div>
+    <div id="sync_info" hidden="">
+	<h2>$$sync_settings</h2>
+	<p>$$auto_sync</p>
+    </div>
+	<a class='btn primary close'>$$EXT_STR0249</a>
+</div>

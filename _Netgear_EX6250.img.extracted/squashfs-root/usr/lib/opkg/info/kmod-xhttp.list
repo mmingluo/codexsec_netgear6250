@@ -1,0 +1,2 @@
+/etc/modules.d/46-xhttp
+/lib/modules/3.3.8/ipt_xhttp.ko

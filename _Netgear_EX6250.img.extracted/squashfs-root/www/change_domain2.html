@@ -1,0 +1,16 @@
+<html>
+<head>
+</head>
+<script>
+var lan_ip = "<% cfg_sed_xss("lan_ipaddr") %>";
+var lan_ip_ipv6 = "<% cfg_get("lan_ipaddr_ipv6") %>";
+var ipv6_addr="<% cat_file("/tmp/get_ipv6_addr") %>";
+if(ipv6_addr){
+	top.location.href="http://"+lan_ip_ipv6;
+}else{
+	top.location.href="http://"+lan_ip;
+}
+</script>
+<body>
+</body>
+</html>

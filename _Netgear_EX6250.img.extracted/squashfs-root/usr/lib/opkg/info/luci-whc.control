@@ -1,0 +1,13 @@
+Package: luci-whc
+Version: 1
+Depends: libc, luci, luci-mod-admin-core, luci-mod-admin-full
+Provides: 
+Source: qca/feeds/whc/qca-whc-luci
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros
+Architecture: ar71xx
+Installed-Size: 596
+Description:  Luci WebUI for Whole Home Coverage

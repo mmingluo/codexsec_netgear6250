@@ -1,0 +1,277 @@
+#!/bin/sh
+
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+wired_file=/tmp/connected_wired_tmp
+wired_file_final=/tmp/connected_wired
+wireless_file=/tmp/connected_wireless_tmp
+wireless_file_final=/tmp/connected_wireless
+netscan_file=/tmp/netscan/attach_device
+connectDeviceDetailsfile=/tmp/connected_dev_detail_info
+black_file=/tmp/wireless_dev_blacklist
+
+gen_wireless_device(){
+	
+	rm -f $wireless_file
+	noise_floor5=$(athstats -i wifi1 | grep noise |head -1 | awk '{print $NF}')
+	channel5=$(iwlist ath1 chan | awk '$1 ~ /Current/ {print $NF}' | sed -r 's/[^0-9]//g')
+	wlanconfig ath1 list | \
+	awk -v nf=${noise_floor5} -v ch=${channel5} \
+		'$1 ~ /^([a-zA-z0-9]{2}:){5}[a-zA-z0-9]{2}/ { printf "5G %s %s %s %s\n", $1, ch, $6 + nf, $4}' >> $wireless_file 
+	[ ! -f $wireless_file ] && touch $wireless_file
+	client5gnum=$(awk 'END{print NR}' $wireless_file)
+	config set wireless_5g_devices_num=$client5gnum
+	noise_floor2=$(athstats -i wifi0 | grep Noise |head -1 | awk '{print $1}')
+	channel2=$(iwlist ath0 chan | awk '$1 ~ /Current/ {print $NF}' | sed -r 's/[^0-9]//g')
+	wlanconfig ath0 list | \
+	awk -v nf=${noise_floor2} -v ch=${channel2} \
+		'$1 ~ /^([a-zA-z0-9]{2}:){5}[a-zA-z0-9]{2}/ { printf "2.4G %s %s %s %s\n", $1, ch, $6 + nf, $4}' >> $wireless_file 
+	clientnum=$(awk 'END{print NR}' $wireless_file)
+	[ -z $client5gnum ] && client5gnum=0
+	[ -z $clientnum ] && clientnum=0
+	client2gnum=$((clientnum - client5gnum))
+	config set wireless_2g_devices_num=$client2gnum
+}
+
+add_more_info_to_wireless(){
+	local _input_file=$1
+	local _output_file=$2
+	local _wired_file=$3
+	local netscan_exist=0
+
+	#5G bc:3d:85:2d:70:70 153 -59 433M
+	while read class mac channel rssi rate
+	do 
+		while read ip_ mac_ name_ rest_
+		do
+			if [ "x$mac_" = "x$(echo $mac | tr 'a-z' 'A-Z')" ]; then
+				# 5G 192.168.1.8 BC:3D:85:2D:70:70 unknown 153 -58 130
+				netscan_exist=1
+				echo "$class $ip_ $mac_ $name_ $channel $rssi $rate" >> $_output_file
+			fi
+		done < $netscan_file
+		[ $netscan_exist -eq 0 ] && echo "$class $ip_ $mac_ unknown $channel $rssi $rate" >> $_output_file
+		mac=$(echo $mac | tr 'a-z' 'A-Z')
+		eval "sed -i \"/$mac/d\" $wired_file"
+	done < $_input_file
+
+	
+}
+
+add_more_info_to_wired(){
+	local _input_file=$1
+	local _output_file=$2
+	local _eth_rate
+
+	_eth_rate=$(cat /sys/class/net/eth0/speed)
+
+	# 192.168.1.5 6C:B3:11:0F:30:5F CNXMNDNIPC051 @#$&*!
+	while read ip_ mac_ name_ rest_
+	do
+		# wired 192.168.1.5 6C:B3:11:0F:30:5F CNXMNDNIPC051 1000 @#$&*!
+		echo "wired $ip_ $mac_ $name_ $_eth_rate $rest_ " > $_output_file
+	done < $_input_file
+}
+
+gen_aws_iot_connectDeviceDetail(){
+	brctl showmacs br-lan > /tmp/br0_macinfo
+	killall -SIGUSR1 net-scan  >/dev/console
+
+	rm -f $wired_file $wireless_file $wireless_file_final $connectDeviceDetailsfile $black_file
+
+	#generate wireless device file
+	gen_wireless_device
+
+	sleep 5 # wait /tmp/netscan/attach_device
+
+	if [ -f $netscan_file ]; then
+		cp -f $netscan_file $wired_file
+		sed -i 's/&lt;unknown&gt;/unknown/g' $wired_file
+		if [ -f $wired_file -a -f $wireless_file ]; then
+			add_more_info_to_wireless $wireless_file $wireless_file_final $netscan_file
+		fi
+
+		[ ! -f $wireless_file_final ] && touch $wireless_file_final
+		[ ! -f $wired_file ] && touch $wired_file
+
+		wirelessnum=$(awk 'END{print NR}' $wireless_file_final)
+		wirednum=$(awk 'END{print NR}' $wired_file)
+		config set wireless_devices_num=$wirelessdnum
+		config set wired_devices_num=$wirednum
+
+		if [ "x$wirednum" != "x0" ]; then
+			add_more_info_to_wired $wired_file $wired_file_final
+			wiredexist=1
+		fi
+	fi
+
+	totalnum=$((wirednum + wirelessnum))
+
+	if [ "x$(config get wl_acl_enable)" = "x1" ]; then
+		# GUI can not unset wlaclist* variable
+		config show | grep wlaclist | grep -vE "wlaclist[0-9]{1,}=$"> $black_file
+		[ -f $black_file ] && blocknum=$(awk 'END{print NR}' /tmp/wireless_dev_blacklist)
+		[ "x$blocknum" = "x" ] && wirelessnum=0
+	else
+		blocknum=0
+	fi
+	echo "$totalnum $blocknum" > $connectDeviceDetailsfile
+	[ "x$wiredexist" != "x0" ] && cat $wired_file_final >> $connectDeviceDetailsfile
+	[ "x$wirelessexist" != "x0" ] && cat $wireless_file_final >> $connectDeviceDetailsfile
+	config commit
+
+}
+
+get_wlan_sec(){
+    local prefix
+    local code
+    local prefix=$1
+    code=$(config get ${prefix}_sectype)
+    if [ "x$code" = "x7" ]; then
+        echo "WPA-PSK[TKIP]+WPA2-PSK[AES]"
+    elif [ "x$code" = "x6" ]; then
+        echo "WPA2-PSK[AES]"
+    elif [ "x$code" = "x2" ]; then
+        keyLength=$(config get ${prefix}_key_length)
+        if [ "x$keyLength" = "x5" ]; then
+            echo "WEP64"
+        else
+            echo "WEP128"
+        fi
+    else
+        echo "None"
+    fi
+}
+
+get_5g_sta_band(){
+    local band=2
+    # note: low_or_high_band is not be set in datalib, it will be set when DUT 5G connect rootap
+    # so if it is not be set, set the band to 2 , 5g_sta default config value is 2.
+    if [ "$(config get low_or_high_band)" = "1" ];then
+       band=1 
+    fi
+    echo $band
+} 
+
+get_channel(){
+    local pre
+    local chan
+    pre=${1%_*}
+    if [ "$pre" = "wlg" ];then
+        pre=wl
+    fi
+    chan=$(config get ${pre}_hidden_channel)
+    echo $chan
+}
+
+get_rate(){
+	local __rate
+	local __vap
+	local __bssid
+	local __ratefile
+	local TXRATE
+	local RXRATE
+
+	__vap=$1
+	__bssid=$2
+
+	if [ "x$__vap" = "xath01" ]; then
+		__ratefile="/tmp/rate_2g"
+	else
+		__ratefile="/tmp/rate_5g"
+	fi
+	if [ -f $__ratefile ]; then
+		__rate=$(cat $__ratefile)
+	else
+		TXRATE=$(wlanconfig $__vap list |grep $(echo $__bssid | tr A-Z a-z) |awk '{print $4}')
+		TXRATE=$(echo $TXRATE | sed 's/M//')
+		RXRATE=$(wlanconfig $__vap list |grep $(echo $__bssid | tr A-Z a-z) |awk '{print $5}')
+		RXRATE=$(echo $RXRATE | sed 's/M//')
+		[ $TXRATE -gt $RXRATE ] && __rate=$TXRATE || __rate=$RXRATE
+	fi
+
+	echo $__rate
+}
+
+gen_routAP_connected_status(){
+    rm -f /tmp/connected_rootap_status_pre
+    rm -f /tmp/connected_rootap_status
+
+	# list sta vaps according to DUT mode
+	[ "$(config get wl_conf_mode)" = "2" ] && extender_mode="enable"
+	[ "$(config get wl_conf_mode)" = "0" ] && ap_mode="enable"
+	[ "$(config get fastlane_surfing_type)" = "1" ] && fastlane_mode="enable"
+
+
+	if [ "x$extender_mode" = "xenable" ]; then
+		if [ "x$fastlane_mode" = "xenable"  ]; then
+			[ "$(config get furfing_mode_type)" = "2.4G" ] && vaps="ath01"
+			[ "$(config get furfing_mode_type)" = "5G" ] && vaps="ath11"
+			sta_num=1
+		else
+			vaps="ath01 ath11"
+			sta_num=2
+		fi
+	else
+		if [ "x$ap_mode" = "xenable" ]; then
+			vaps=""
+			sta_num=0
+		fi
+	fi
+
+    for var in $vaps
+    do
+        case $var in
+            ath01)
+                prefix=wl
+                dev=wifi0
+                band="2G"
+                ;;
+            ath11)
+                prefix=wla
+                dev=wifi1
+                band="5G"
+                ;;
+        esac
+
+        bssid=$(iwconfig  $var |grep 'Access Point' | awk '{print $NF}')
+
+        if [ "$bssid" = "Not-Associated" ]; then
+            rate="0"
+            rssi="0"
+        else
+            [ "x${dev}" = "xwifi0" ] && strength_wifi=$(athstats -i wifi0 | grep Noise |head -1 | awk '{print $1}')
+            [ "x${dev}" = "xwifi1" ] && strength_wifi=$(athstats -i wifi1 | grep noise |head -1 | awk '{print $NF}')
+            RSSI_pre=$(wlanconfig $var list |grep $(echo $bssid | tr A-Z a-z) |awk '{print $6}')
+            rssi=$((strength_wifi +  $RSSI_pre))
+			rate=$(get_rate $var $bssid)
+        fi
+        ssid=$(config get sta_${prefix}_ssid)
+        # deal ssid include whitespace and some special character
+        ssid=$(echo $ssid | sed -e 's/\\\\/\\/g')                       
+        ssid=$(echo $ssid | sed -e 's/\\`/`/g')
+        ssid=$(eval "/usr/sbin/convert -e \"$ssid\"")
+        channel=$(get_channel ${prefix})
+        secType=$(get_wlan_sec $prefix)
+
+        echo "$band $ssid $bssid $channel $secType ${rate}Mbps $rssi"
+        echo "$band $ssid $bssid $channel $secType ${rate}Mbps $rssi" >> /tmp/connected_rootap_status_pre
+    done
+
+    echo $sta_num > /tmp/connected_rootap_status
+    cat /tmp/connected_rootap_status_pre >> /tmp/connected_rootap_status
+}
+
+excute_device_scan(){
+  /usr/sbin/get_wifi_attach_device.sh
+}
+
+main(){
+    if [ "x$1" = "xdevice" ]; then
+		excute_device_scan
+    elif [ "x$1" = "xstatus" ]; then
+        gen_routAP_connected_status
+    fi
+}
+
+main $1

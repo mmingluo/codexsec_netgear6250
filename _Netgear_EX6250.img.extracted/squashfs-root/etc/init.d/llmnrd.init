@@ -1,0 +1,15 @@
+#!/bin/sh /etc/rc.common
+
+START=78
+
+lan_ifname=$(/bin/config get lan_ifname)
+device_name=$(/bin/config get device_name)
+boot() {
+
+    #/usr/sbin/llmnrd -H "$device_name" -i "$lan_ifname" -p 5355 -6 -d 
+    #/usr/sbin/llmnrd -H "$device_name" -i "$lan_ifname" -p 5355 -d 
+    /usr/sbin/llmnrd -H mywifiext -i "$lan_ifname" -p 5355 -6 -d 
+    /usr/sbin/llmnrd -H mywifiext -i "$lan_ifname" -p 5355 -d 
+ 
+}
+

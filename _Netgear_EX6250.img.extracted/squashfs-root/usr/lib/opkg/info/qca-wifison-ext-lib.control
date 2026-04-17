@@ -1,0 +1,13 @@
+Package: qca-wifison-ext-lib
+Version: g3d82806-1
+Depends: libc, libnl
+Provides: 
+Source: qca/feeds/qca-lib/qca-wifison-ext-lib
+Section: QCA
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: Qualcomm Atheros, Inc.
+Architecture: ar71xx
+Installed-Size: 11018
+Description:  This Package contains the Wifison Event Functionality Library

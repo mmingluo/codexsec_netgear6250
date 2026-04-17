@@ -1,0 +1,509 @@
+#!/bin/sh
+# udhcpc script edited by Tim Riker <Tim@Rikers.org>
+DEBUG_DHCP=1
+export PATH="/bin:/sbin:/usr/bin:/usr/sbin"
+
+[ "$1" = "reconfig" -a "x`/bin/cat /tmp/link_status`" = "x0" ] && exit 0
+NVRAM="/bin/config"
+ECHO="/bin/echo"
+IFCONFIG="/sbin/ifconfig"
+ROUTE="/sbin/route"
+LEDCTL="/sbin/ledcontrol"
+LAN_DNS_ASSIGN=$($NVRAM get lan_ether_dns_assign)
+#ap_client_enabled=$($NVRAM get ap_client)
+#blanks_state=$($NVRAM get dns_hijack)
+#ap_mode_enabled=$($NVRAM get ap_mode)
+dhcpd_internal=$($NVRAM get enable_dhcpd)
+STATUS_FILE=/proc/sys/net/ath0/status
+GET_IP=/tmp/.get_ip
+
+print_dhcpd_conf(){
+    cat <<EOF
+pidfile /var/run/udhcpd.pid
+start $2
+end $3
+interface $1
+remaining yes
+auto_time 5
+lease_file /tmp/udhcpd.leases
+option subnet $4
+option router $5
+option dns $6
+option lease $7
+EOF
+}
+
+print_dhcpd_conf_success(){
+    cat <<EOF
+pidfile /var/run/udhcpd.pid
+start $2
+end $3
+interface $1
+remaining yes
+auto_time 5
+lease_file /tmp/udhcpd.leases
+option subnet $4
+option router $5
+option dns $6 $7 $8
+option lease $9
+EOF
+}
+
+update_start_end_ip(){
+net_mask=$($NVRAM get lan_netmask)
+net_mask_3rd=$(echo $net_mask | awk -F "." '{print $3}')
+lan_ip=$($NVRAM get lan_ipaddr)
+a=$(echo $lan_ip | awk -F "." '{print $1"."$2"."$3}')
+start_ip_mannual=$($NVRAM get dhcp_start)
+end_ip_mannual=$($NVRAM get dhcp_end)
+d=$(echo $start_ip_mannual | awk -F "." '{print $4}')
+e=$(echo $end_ip_mannual | awk -F "." '{print $4}')
+
+if [ "$net_mask_3rd" -lt "255" ];then
+    start_real=$d
+    end_real=$e
+else
+    calIP $($NVRAM get lan_ipaddr) $($NVRAM get lan_netmask)
+    start_ip=$(cat /tmp/start_ip)
+    end_ip=$(cat /tmp/end_ip)
+
+    b=$(echo $start_ip | awk -F "." '{print $4}')
+    c=$(echo $end_ip | awk -F "." '{print $4}')
+    start_real=$b
+    end_real=$c
+    [ "$d" -gt "$b" -a "$d" -lt "$c" ] && start_real=$d
+    [ "$e" -gt "$b" -a "$e" -lt "$c" ] && end_real=$e
+fi
+start_ip_new="$a.$start_real"
+$NVRAM set dhcp_start=$start_ip_new
+end_ip_new="$a.$end_real"
+$NVRAM set dhcp_end=$end_ip_new
+}
+
+start_dhcpd() {
+    [ ! -f /tmp/udhcpd.leases ] && touch /tmp/udhcpd.leases
+    #now if DUT ip change ,the dhcpd will change its ip pool
+    start_ip="`$NVRAM get lan_ipaddr|cut -d '.' -f 1-3`.128"
+    end_ip="`$NVRAM get lan_ipaddr|cut -d '.' -f 1-3`.254"
+    if [ "$dhcpd_internal" = "1" ];then
+		start_ip_internal=$($NVRAM get dhcp_start)
+		end_ip_internal=$($NVRAM get dhcp_end)
+		a=$(echo $start_ip | awk -F "." '{print $1"."$2"."$3}')
+		b=$(echo $start_ip_internal | awk -F "." '{print $4}')
+		c=$(echo $end_ip_internal | awk -F "." '{print $4}')
+		start_ip="$a.$b"
+		end_ip="$a.$c"
+		$NVRAM set dhcp_start=$start_ip
+		$NVRAM set dhcp_end=$end_ip
+	fi
+	lan_ip=$($NVRAM get lan_ipaddr)
+    server_lease_time=$($NVRAM get dhcpc_lease_time)
+    [ "x$server_lease_time" = "x" ] && server_lease_time=3600
+    $NVRAM set lan_ipaddr_early=$lan_ip
+    if [ "x$1" = "xclone" ];then
+        start_ip="`$NVRAM get lan_ipaddr|cut -d '.' -f 1-3`.200"
+        lan_gateway=$(/bin/config get lan_gateway)
+        print_dhcpd_conf "br-lan" "$start_ip" "$end_ip" "$($NVRAM get lan_netmask)" "$lan_gateway" "$lan_gateway" "$server_lease_time" > /tmp/udhcpd.conf
+    else
+        print_dhcpd_conf "br-lan" "$start_ip" "$end_ip" "$($NVRAM get lan_netmask)" "$lan_ip" "$lan_ip" "$server_lease_time" > /tmp/udhcpd.conf
+    fi
+    /sbin/udhcpd /tmp/udhcpd.conf
+}
+
+start_dhcpd_success() {
+    [ ! -f /tmp/udhcpd.leases ] && touch /tmp/udhcpd.leases
+    update_start_end_ip
+    start_ip=$($NVRAM get dhcp_start)
+    end_ip=$($NVRAM get dhcp_end)
+    lan_ip=$($NVRAM get lan_ipaddr)
+    lan_gateway=$($NVRAM get lan_gateway)
+    lan_netmask=$($NVRAM get lan_netmask)
+    lan_dns1=$($NVRAM get lan_dns1)
+    lan_dns2=$($NVRAM get lan_dns2)
+    $NVRAM set lan_ipaddr_early=$lan_ip
+    $NVRAM set lan_gateway_early=$lan_gateway
+    $NVRAM set lan_dns1_early=$lan_dns1
+    print_dhcpd_conf_success "br-lan" "$start_ip" "$end_ip" "$lan_netmask" "$lan_gateway" "$lan_dns1" "$lan_dns2" "$lan_ip" "3600" > /tmp/udhcpd.conf
+
+    /sbin/udhcpd /tmp/udhcpd.conf
+}
+
+guest_ebt_mod(){
+	[ "x`$NVRAM get wl_conf_mode`" = "x1" -o "x`$NVRAM get wlg1_endis_guestNet`" = "x0" -o "x`$NVRAM get wlg1_endis_allow_guest`" = "x1" ] && return
+
+	old_ip=$($NVRAM get lan_ipaddr)
+	if [ $old_ip != $1 ]; then
+		ebtables -D INPUT -i ath1 -p IPv4 --ip-dst $old_ip -j DROP
+		ebtables -A INPUT -i ath1 -p IPv4 --ip-dst $1 -j DROP
+	fi
+	
+}
+
+restart_mDNS_daemon(){
+	until [ "x$($IFCONFIG br-lan | grep -o UP)" = "xUP" ]
+	do 
+		sleep 1
+	done
+	sleep 1
+
+	echo "============= restart mdns avahi-daemon ========" > /dev/console
+	/etc/init.d/avahi-daemon restart
+
+	until [ "x$(ps -ww | grep avahi | grep -o running)" = "xrunning" ]
+	do
+		sleep 1
+	done
+
+	pidlist=$(pidof llmnrd)
+	for j in $pidlist
+	do
+		kill -9 $j
+	done
+	/usr/sbin/llmnrd -H mywifiext -i br-lan -p 5355 -d
+}
+
+#force the AP disassociate with the spacified STA, so wireless client could reconnect DUT and renew IP
+kickmac(){
+
+    echo "=========== kickmac to let wired/wireless client renew IP ==========" >/dev/console
+    echo -n 5 > /proc/switch_phy && echo "===in kickmac eth_handle eth_handle be excuted==="  > /dev/console
+
+	AP_VAPS="ath0 ath1"
+    for AP_VAP in $AP_VAPS
+    do
+        wlanconfig "$AP_VAP" list sta | sed '1d' | awk '{print $1}' | while read mac
+        do
+            iwpriv "$AP_VAP" kickmac "$mac"
+        done
+    done
+}
+
+        #FOR NETGEAR requirement that not response arp request  5 sec
+drop_arp_request()
+{
+    if [ "x`$NVRAM get wl_conf_mode`" = "x0" ];then
+    
+        mac_br_lan=`config get bridge_mac`
+        ebtables -A OUTPUT -p arp  -o eth0 -s $mac_br_lan -j DROP
+        sleep 5
+        ebtables -D OUTPUT -p arp  -o eth0 -s $mac_br_lan -j DROP
+    else
+        mac_br_lan=`config get bridge_mac`
+        ebtables -A OUTPUT -p arp  -o ath01 -s $mac_br_lan -j DROP
+        ebtables -A OUTPUT -p arp  -o ath11 -s $mac_br_lan -j DROP
+        sleep 5
+        ebtables -D OUTPUT -p arp  -o ath01 -s $mac_br_lan -j DROP
+        ebtables -D OUTPUT -p arp  -o ath11 -s $mac_br_lan -j DROP
+    fi
+}
+
+
+update_gateway_arp()
+{
+
+	ip="$1"
+	/usr/bin/arping "$ip" -I br-lan -f  -c 10 > /tmp/update_gateway_arp.tmp
+	gateway_mac=$(cat /tmp/update_gateway_arp.tmp | grep "Unicast reply" | awk -F [ '{print $2}' | awk -F ] '{print $1}')
+	[ "x$gateway_mac" = "x" -o "x$gateway_mac" = "x00:00:00:00:00:00" ] && return
+
+        for vap in ath1 ath0 eth0
+        do
+            if [ "x$vap" != "xeth0" ];then
+                   iwconfig $vap | grep  Not-Associated >/dev/null
+                    [ $? -eq 0 ] && continue
+            fi 
+           vap_mac=$(/sbin/ifconfig $vap | grep HWaddr | awk '{print $NF}')
+           /usr/sbin/send_arp -i "$vap" -t 1 -s "$ip" -d "$ip" -e "$vap_mac" -r "$gateway_mac" -n 3 &
+            echo udhcpc============connected /usr/sbin/send_arp -i "$vap" -t 1 -s "$ip" -d "$ip" -e "$vap_mac" -r "$gateway_mac" -n 3 ======= > /dev/console
+        done
+
+}
+
+if [ "$LAN_DNS_ASSIGN" = "1" ]; then
+	RESOLV_CONF="/tmp/dhcpc_resolv.conf"
+else
+	RESOLV_CONF="/tmp/resolv.conf"
+fi
+
+[ -z "$1" ] && $ECHO "Error: should be called from udhcpc" && exit 1
+[ -n "$broadcast" ] && BROADCAST="broadcast $broadcast"
+[ -n "$subnet" ] && NETMASK="netmask $subnet"
+
+case "$1" in
+	deconfig)
+		$ECHO '##### udhcpc deconfig' > /dev/console
+		if [ "x`$NVRAM get wl_conf_mode`" = "x2" ]; then
+		    if [ "x$(cat /tmp/wps_link_2g)" == "x1" -o "x$(cat /tmp/wps_link_5g)" == "x1" ];then
+			$ECHO "#####wps running and link status is 1,shoule not defconfig ip#####" > /dev/console
+			exit 0
+		    fi
+		fi
+
+		if [ "$dhcpd_internal" = "0" ];then
+			[ `ps | grep [u]dhcpd | wc -l` -eq 1 ] && {
+				$ECHO "#####renew##### killall udhcpd" > /dev/console
+				killall udhcpd
+			}
+		fi
+
+        #if [ "x`$NVRAM get wl_conf_mode`" = "x2" ]; then
+        #    kickmac 
+        #fi
+
+		if [ "x`$NVRAM get lan_dhcp`" = "x1" ]; then
+            if [ "x`$NVRAM get lan_ipaddr`" = "x" ]
+            then
+			    $IFCONFIG $interface "192.168.1.250"
+            else
+			    $IFCONFIG $interface "`$NVRAM get lan_ipaddr`"
+            fi
+		fi
+		$ECHO 0 >/tmp/ip_status
+		;;
+	reconfig)
+		if [ "x`/bin/cat /tmp/link_status`" = "x1" -a "x`$NVRAM get lan_dhcp`" = "x1" ]; then
+            if [ "x`$NVRAM get lan_ipaddr`" = "x" ]
+            then
+			    $IFCONFIG $interface "192.168.1.250"
+            else
+			    $IFCONFIG $interface "`$NVRAM get lan_ipaddr`"
+            fi
+		fi
+		$ECHO 0 >/tmp/ip_status
+		;;
+	renew|bound)
+         [ "x$1" = "xbound"  ] && rm -rf /tmp/br0_macinfo /tmp/macmap_list /tmp/virtual_macmap /tmp/netscan/attach_device
+		if [ "$dhcpd_internal" = "0" ];then
+			[ `ps -ww | grep "/sbin/udhcpd" | grep -v grep | wc -l` -eq 1 ] && {
+				$ECHO "#####renew##### killall udhcpd" > /dev/console
+				killall udhcpd
+			}
+		fi
+
+		[ "x`$NVRAM get lan_dhcp`" = "x0" ] && killall udhcpc && exit 0
+                if  [ "x`$NVRAM get lan_dhcp`" = "x1" ]; then
+                        eval "ifconfig br-lan:0 $($NVRAM get lan_ipaddr) down"
+                fi
+
+        $ECHO -n > $RESOLV_CONF
+        [ -n "$domain" ] && $ECHO search $domain >> $RESOLV_CONF
+        old_dns=$($NVRAM get lan_dns1)
+        num=0
+        for i in $dns ; do
+            num=$(($num+1))
+            $ECHO adding dns $i
+            $ECHO nameserver $i >> $RESOLV_CONF
+            $NVRAM set lan_dns$num=$i
+        done
+        [ "$num" = "1" ] && $NVRAM set lan_dns2=""
+
+
+        #now $ip is new ip and lan_ipaddr is old ip
+        old_ipaddr="`$NVRAM get lan_ipaddr`"
+        old_netmask="`$NVRAM get lan_netmask`"
+        new_lan_gateway=$(echo $router | sed 's/^[ ]*//g' | sed 's/[ ]*$//g') # NOTE: router value has a tailing whitespace
+        if [ "x$DEBUG_DHCP" = "x1" ]; then
+            echo "===old dns==$old_dns==" > /dev/console
+            echo "===new dns==$($NVRAM get lan_dns1)==" > /dev/console
+            echo "===old gateway==$($NVRAM get lan_gateway)==" > /dev/console
+            echo "===new gateway==$new_lan_gateway==" > /dev/console
+            echo "===old subnet==$(ipcalc.sh $old_ipaddr $old_netmask |grep NETWORK)==" > /dev/console
+            echo "===new subnet==$(ipcalc.sh $ip $subnet |grep NETWORK)==" > /dev/console
+        fi
+        
+		restart_interface_flag=0
+		if [ "x$old_dns" != "x$($NVRAM get lan_dns1)" ] || [ "x$new_lan_gateway" != "x`$NVRAM get lan_gateway`" ] || [ "x`ipcalc.sh $ip $subnet |grep NETWORK`" != "x`ipcalc.sh $old_ipaddr $old_netmask |grep NETWORK`" ]
+        then
+            echo "===udhcpc renew section excute kickmac==="  > /dev/console
+			restart_interface_flag=1
+            kickmac
+        fi
+
+        #set interface and config value
+		$IFCONFIG $interface $ip $BROADCAST $NETMASK
+
+		restart_mDNS_daemon &
+
+		$NVRAM set lan_broadcast=$broadcast 
+		$NVRAM set lan_netmask=$subnet
+		$NVRAM set lan_ipaddr=$ip
+
+
+		[ -n "$lease" ] && $NVRAM set dhcpc_lease_time=$lease
+#		[ -f /tmp/client_wps_pbc ] && rm -rf /tmp/client_wps_pbc
+		[ -f /tmp/client_wps_succ ] && rm -rf /tmp/client_wps_succ
+		if [ "$dhcpd_internal" = "1" ];then
+			lan_ip=$($NVRAM get lan_ipaddr)
+			lan_gateway=$($NVRAM get lan_gateway)
+			lan_dns1=$($NVRAM get lan_dns1)
+			lan_ip_early=$($NVRAM get lan_ipaddr_early)
+			lan_gateway_early=$($NVRAM get lan_gateway_early)
+			lan_dns1_early=$($NVRAM get lan_dns1_early)
+
+            if [ "x$DEBUG_DHCP" = "x1" ]; then
+                echo "===old ip==$lan_ip_early==" > /dev/console
+                echo "===new ip==$lan_ip==" > /dev/console
+                echo "===old gateway==$($NVRAM get lan_gateway_early)==" > /dev/console
+                echo "===new gateway==$($NVRAM get lan_gateway)==" > /dev/console
+                echo "===dhcp num==$(ps -ww | grep "/sbin/udhcpd" | grep -v grep | wc -l)==" > /dev/console
+            fi
+			if [ "$lan_ip" != "$lan_ip_early" -o "$lan_gateway" != "$lan_gateway_early" -o "$lan_dns1" != "$lan_dns1_early" -o `ps | grep [u]dhcpd | wc -l` -eq 0 ];then
+				$ECHO "#####renew end##### killall udhcpd" > /dev/console
+				killall udhcpd
+				start_dhcpd_success
+                kickmac
+			fi
+		fi
+        
+                sleep 1 # wait for ifconfig command done
+                if [ -n "$router" ] ; then
+                        $ECHO "deleting routers"
+                        while $ROUTE del default gw 0.0.0.0 dev $interface >&- 2>&-; do
+                                :
+                        done
+
+                        for i in $router ; do
+                                $ECHO "adding router $i"
+                                $ROUTE add default gw $i dev $interface
+                                $ROUTE -n  > /dev/console # echo route table to confirm add default route rule correctly
+                        done
+                        $NVRAM set lan_gateway_early=$($NVRAM get lan_gateway)
+                        $NVRAM set lan_gateway=$router
+                fi
+		update_gateway_arp $($NVRAM get lan_gateway) &
+                sleep 1
+                /usr/sbin/updateservice -uo 2>/dev/null &
+
+		if [ "x$($NVRAM get enable_telnet)" = "x1" ]; then
+		    killall utelnetd
+		    /usr/sbin/utelnetd -d -i br-lan
+		fi
+
+		if [ "x`$NVRAM get wl_conf_mode`" = "x0" ]; then
+		    $ECHO 1 >/tmp/ip_status
+		    /sbin/ledcontrol -n link -c green -s on
+		    echo 0 > /proc/sys/net/ipv4/dns_hijack && config set dns_hijack=0
+		    #pull down wireless
+			vap_radio=1
+			vap_radio_5g=1
+		    if [ ! -f /tmp/client_wps_pbc -a ! -f /tmp/client_wps_succ ]; then
+		    	vap_status=`ifconfig  | grep ath0[\ ]`
+			if [ "x$vap_status" != "x" -a "x$restart_interface_flag" = "x1" ]; then
+				$ECHO "#####renew restart 2.4G interface" > /dev/console
+				ifconfig ath0 down 2> /dev/null
+				vap_radio=0
+			fi
+			vap_status_5g=`ifconfig  | grep ath1[\ ]`
+			if [ "x$vap_status_5g" != "x" -a "x$restart_interface_flag" = "x1" ]; then
+				$ECHO "#####renew restart 5G interface" > /dev/console
+				ifconfig ath1 down 2> /dev/null
+				vap_radio_5g=0
+			fi
+		    fi
+		    # pull up wireless
+		    if [ "x$vap_radio" = "x0" ]; then
+			ifconfig ath0 up 2> /dev/null
+		    fi
+		    if [ "x$vap_radio_5g" = "x0" ]; then
+			ifconfig ath1 up 2> /dev/null
+		    fi
+		fi	
+		if [ "x$($NVRAM get conf_time)" = "x0" ]; then
+			killall ntpclient
+			/usr/sbin/ntpclient
+		fi
+
+        #usb_state=$(cat /tmp/usb_state)
+        #media_server_enable=$($NVRAM get upnp_enableMedia)
+        #if [ "x$usb_state" = "x1" -a "x$media_server_enable" = "x1" ];then
+        #    echo ========== renew IP should restart DLNA =========== > /dev/console
+        #    /sbin/cmddlna restart &
+        #fi
+
+        #echo "============= restart miniupnp ========" > /dev/console
+        #/sbin/cmdupnp restart &
+        if [ $(/bin/config get wl_conf_mode) -eq 2 ];then
+            #if [ $(/bin/config get wl_sectype) -eq 2 -a $(/bin/config get sta_wl_sectype) -eq 2 ] \
+            #    || [ $(/bin/config get wla_sectype) -eq 2 -a $(/bin/config get sta_wla_sectype) -eq 2  ];then
+            if [ $(/bin/config get wl_sectype) -eq 2 ] \
+                || [ $(/bin/config get wla_sectype) -eq 2 ];then
+                echo 3 > /proc/sys/net/ipv4/block_dhcp
+                start_dhcpd clone
+            fi
+        fi
+
+
+        #add count to reduce the risk that always sending discover make client can not use static ip to internet
+        rm -f /tmp/.dhcp_arp_block
+        #append own record to mdns_result
+        append_own_hijack_record &
+		;;
+
+	leasefail)
+
+		if [ "x`$NVRAM get wl_conf_mode`" = "x0" ]; then
+		   if [ "$(cat /tmp/LAN4_status)" = "Link down" ]; then
+		       /sbin/ledcontrol -n link -c green -s off
+		       /sbin/ledcontrol -n link -c red -s off
+		       #echo 1 > /proc/sys/net/ipv4/dns_hijack
+		    else
+		        /sbin/ledcontrol -n link -c red -s on
+		     fi
+		else
+		   if [ "x$(cat /tmp/wps_link_2g)" == "x1" -o "x$(cat /tmp/wps_link_5g)" == "x1" ];then
+		   	$ECHO "#####wps running and link status is 1,shoule not release ip#####" > /dev/console
+			exit 0
+		   fi
+		fi
+
+		[ "x`$NVRAM get lan_dhcp`" = "x0" ] && {
+		killall udhcpc
+		exit 0
+		}
+		
+		if [ `ps | grep "/sbin/udhcpd" | grep -v grep | wc -l` -eq 1 -a "$dhcpd_internal" = "1" ];then
+			lan_ip=$($NVRAM get lan_ipaddr)
+			$IFCONFIG $interface $lan_ip  netmask "$($NVRAM get lan_netmask)"
+		else
+                        if [ "x`$NVRAM get wl_conf_mode`" = "x0" -a `ps | grep "/sbin/udhcpd" | grep -v grep | wc -l` -eq 0 ]; then
+                                # per requirement , set br0 ip to 192.168.1.250 when disconnect to rootap in ap mode
+                                $IFCONFIG $interface 192.168.1.250 broadcast 192.255.255.255 
+                                $NVRAM set lan_ipaddr=192.168.1.250 
+                                $NVRAM set lan_netmask=255.255.255.0 
+                                $NVRAM set lan_gateway=0.0.0.0 
+                                $NVRAM set lan_dns1=0.0.0.0 
+                                $NVRAM set lan_dns2=0.0.0.0 
+                                $NVRAM set wan_dhcp_server="" 
+                                [ -f $RESOLV_CONF ] && rm -f $RESOLV_CONF
+                                $ECHO 0 >/tmp/ip_status
+                                start_dhcpd
+                                kickmac # force all client (lan and wireless)  to renew ip to access ex8000 normally
+                                [ -f /tmp/client_wps_succ ] && rm -rf /tmp/client_wps_succ
+                        fi
+		fi
+		;;
+    blockarp)
+        #mac_br_lan=`config get bridge_mac`
+        block_count=/tmp/.dhcp_arp_block
+        #echo $$ > $block_file
+        
+        #add count to reduce the risk that always sending discover make client can not use static ip to internet
+        if [ ! -f $block_count ] 
+        then
+            echo 1 > $block_count
+            drop_arp_request &
+        else
+            if [ `cat $block_count` -lt 4 ]
+            then
+            block_time=$((`cat $block_count`+1))
+            echo $block_time > $block_count 
+            drop_arp_request &
+            fi
+        fi
+        ;;
+
+esac
+
+#$NVRAM commit
+
+exit 0

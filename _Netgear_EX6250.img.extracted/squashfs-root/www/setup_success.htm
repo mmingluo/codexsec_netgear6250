@@ -1,0 +1,138 @@
+<% http_head("wps_add_success", "js/setup.js") %>
+<body class="setup success">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% conn_flag_set() %>
+<% conf_set("first_smart_setup", "1") %>
+<script>
+var rootOption = "<% cfg_get("rootap_link_status_2g") %>";
+var clientSSID = "<% cfg_sed_ssid_js("wl_ssid") %>";
+var clientSecType = "<% cfg_get("wl_sectype") %>";
+var clientPassword = "<% passphrase_js("wl_") %>";
+var clientKeyNum = "<% cfg_sed_passphrase_js("wl_key") %>";
+var clientKey1 = "<% cfg_sed("wl_key1") %>";
+var clientKey2 = "<% cfg_sed("wl_key2") %>";
+var clientKey3 = "<% cfg_sed("wl_key3") %>";
+var clientKey4 = "<% cfg_sed("wl_key4") %>";
+
+var root5gOption = "<% cfg_get("rootap_link_status_5g") %>";
+var client5gSSID = "<% cfg_sed_ssid_js("wla_ssid") %>";
+var client5gSecType = "<% cfg_get("wla_sectype") %>";
+var client5gPassword = "<% passphrase_js("wla_") %>";
+var client5gKeyNum = "<% cfg_sed_passphrase_js("wla_key") %>";
+var client5gKey1 = "<% cfg_sed("wla_key1") %>";
+var client5gKey2 = "<% cfg_sed("wla_key2") %>";
+var client5gKey3 = "<% cfg_sed("wla_key3") %>";
+var client5gKey4 = "<% cfg_sed("wla_key4") %>";
+
+<% status_icon("5") %>
+var client_2g_on = 1;
+var client_5g_on = 1;
+var rootap_2g_on = 1;
+var rootap_5g_on = 1;
+
+var have_reg="<% cfg_get("have_reg_info") %>";
+var serialNumber="<% cat_file("/tmp/Seria_Number") %>";
+var registerUrl = "<% access_file("/tmp/demo") %>" == "1" ? registerUrl1 : registerUrl2;
+var moduleName = "<% cat_file("/hardware_version") %>";
+var register_flag = "<% cfg_get("register_flag") %>";
+if ( typeof(diff_product) != "undefined" && typeof(host_name) != "undefined" && diff_product == 1) {
+	document.write("<img class='hide' src='img/"+host_name+"/product.png' />");
+}
+
+var fastlane_type = "<% cfg_get("fastlane_surfing_type") %>";
+var furfing_mode_type = "<% cfg_get("furfing_mode_type") %>";
+var confMode = "<% cfg_get("wl_conf_mode") %>";
+</script>
+<% form_admin("successForm", "status.htm", "finish") %>
+<% save_timestamp("finish", "reg_info") %>
+<div id='content'>
+	<div class="container">
+		<div class="main clearfix">
+			<div class="title <% status_icon("0") %> <% status_icon("7") %>">
+			<h1 class="extender success">$$extender_connected</h1>
+			<h1 class="extender failed">$$EXT_STR0701</h1>
+			<h1 class="accesspoint success">$$EXT_STR0287</h1>
+			<h1 class="accesspoint failed">$$EXT_STR0290</h1>
+			<p class="instruction success">$$EXT_STR0323</p>
+			<p class="instruction extender failed">$$select_again_ext</p>
+			<p class="instruction accesspoint failed">$$EXT_STR0291</p>
+			</div>
+
+			<div class="column first">
+	          <div class="confirmDivParent">
+	            <div id="cc_location1" class=""></div>
+	            <div id="cc_location4"  class=""></div> 
+	            <div id="cc_location2" class=""></div>
+	            <div id="cc_location3" class=""></div>
+	            <div class="currentConnections longLineInconfirm"></div>
+				<div class="productOne">
+					<img class="size" src="img/product.png" alt="device" />
+				</div>
+	            <div id="cc_blackshade" class=""></div>
+	            <div id="cc_icon1" class=""></div> 
+	            <div id="cc_icon2" class=""></div>
+	            <div id="cc_icon3" class=""></div>
+	            <div id="cc_icon4" class=""></div> 
+	            <div id="cc_text1" class=""></div>
+	            <div id="cc_text2" class=""></div>
+	          </div>
+	        </div>
+			<div class="column networkStatus <% status_icon("0") %> <% status_icon("1") %>">
+				<div class="first networkStatus_2g">
+					<h2 class="extender">$$EXT_STR0318 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+					<h2 class="accesspoint">$$EXT_STR0288 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+					<ul>
+						<li>$$network_name_ssid<strong></strong></li>
+						<li>$$wlan_ap_security <strong></strong></li>
+						<li>$$password_key <strong></strong></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="column networkStatus <% status_icon("0") %> <% status_icon("1") %>">
+				<div class="second networkStatus_5g">
+					<h2 class="extender">$$EXT_STR0321 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+					<h2 class="accesspoint">$$EXT_STR0289 &nbsp;<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+					<ul>
+						<li>$$network_name_ssid<strong></strong></li>
+						<li>$$wlan_ap_security <strong></strong></li>
+						<li>$$password_key <strong></strong></li>
+					</ul>
+				</div>
+			</div>
+
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+
+<div id="fixedFooter">
+	<div class="container">
+	<footer>
+		<div class="centerButtons">
+		<div class="processButtons">
+			<a id="backStep" class="btn secondary" href="#">$$EXT_STR0247</a>
+			<a id="nextStep" class="btn primary" href="#">$$EXT_STR0248</a>
+		</div>
+		</div>	    
+	</footer>
+	</div>
+</div><!-- end fixed footer -->
+</form>
+<script>
+var wl_conf_mode = "<% cfg_get("wl_conf_mode") %>",
+link_status = "<% cat_file("/tmp/link_status") %>",
+ip_status = "<% cat_file("/tmp/ip_status") %>",
+link_status_5g = "<% cat_file("/tmp/link_status_5g") %>",
+ip_status_5g = "<% cat_file("/tmp/ip_status_5g") %>";
+if ( wl_conf_mode == "2" && ( (rootOption == "1" && root5gOption == "0" && (link_status == "0" || link_status == "")) || ( rootOption == "0" && root5gOption == "1" && (link_status_5g == "0" || link_status_5g == "") ) || ( rootOption == "1" && root5gOption == "1" && (link_status == "0" || link_status == "" || link_status_5g == "0" || link_status_5g == "") )) ) {
+	$('body').remove();
+	top.location.href = "ca_extender_continue.htm" + location.search;
+}
+if ( wl_conf_mode == "0" && (ip_status == "0" || ip_status == "" ) ) {
+	$('body').remove();
+	top.location.href = "ca_access_continue.htm" + location.search;
+}
+</script>
+</body>
+</html>

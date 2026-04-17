@@ -1,0 +1,13 @@
+Package: kmod-shortcut-fe
+Version: 3.3.8+g3d82806-1
+Depends: kernel (=3.3.8-1-54820676a31532249fdcd76f4d2df7cd)
+Provides: 
+Source: qca/feeds/shortcut-fe/shortcut-fe
+Section: kernel
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 19997
+Description:  Kernel driver for SFE

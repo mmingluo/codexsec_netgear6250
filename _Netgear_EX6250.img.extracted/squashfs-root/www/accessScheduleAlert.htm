@@ -1,0 +1,23 @@
+<% http_head("Access Schedule Alert","js/schedule.js") %>
+<body class="home setup">
+<% top_bar() %>
+<% login_timestamp() %>
+<% form_admin("accessScheduleAlertForm", "accessSchedule.htm", "schedule_alert") %>
+<div id="content">
+	<div class="container">
+		<div class="main simpleChoiceWrapper">
+			<h1 class="margin_bottom_50">$$off_acc_schedule</h1>
+			<input type="hidden" name="schedule_off" id="scheduleOff" value="0" />
+			<div class="column simpleChoice first">
+				<a class="btn wide primary" id="alertBt"><i class="dndnintg-range-extender" aria-hidden="true"><span></span></i>$$yes_mark</a>
+			</div>
+			<div class="column simpleChoice">
+				<a class="btn wide primary" href="status.htm"><i class="dndnintg-range-extender" aria-hidden="true"><span></span></i>$$no_mark</a>
+			</div>
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+
+</form>
+</body>
+</html>

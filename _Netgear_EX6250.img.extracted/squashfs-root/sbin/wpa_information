@@ -1,0 +1,63 @@
+#!/bin/sh
+
+
+ssid_save(){
+	#This script use to save the sta SSID,MAC for compare
+
+	out_put_file=$1
+	interface1_conf_file=/var/run/wpa_supplicant-ath01.conf
+	interface2_conf_file=/var/run/wpa_supplicant-ath11.conf
+	interface3_conf_file=/var/run/wpa_supplicant-ath21.conf
+
+	ssid1=`grep -m1 "ssid=" $interface1_conf_file | cut -d '=' -f 2`
+	ssid2=`grep -m1 "ssid=" $interface2_conf_file | cut -d '=' -f 2`
+	ssid3=`grep -m1 "ssid=" $interface3_conf_file | cut -d '=' -f 2`
+
+	echo "ath01-$ssid1" > $out_put_file
+	echo "ath11-$ssid2" >> $out_put_file
+	echo "ath21-$ssid3" >> $out_put_file
+sed -i "s/\"//g" $out_put_file
+
+}
+
+ssid_compare(){
+	#this script use to compare two file create by ssid_save()
+	#it will out put a list of interface that their ssid is the same
+	#input $1 is file1 $2 is file2 
+	#output list is /tmp/wps_nochange_interface.list
+
+	out_put_file=/tmp/wps_nochange_interface.list
+	rm -f $out_put_file
+
+
+	while read line
+	do 
+		grep $line $2 && echo $line |cut -d '-' -f 1 >> $out_put_file
+	done < $1
+
+
+	rm -f $1
+	rm -f $2
+}
+show_usage(){
+    cat <<EOF
+Usage: wpa_information <command> [<arguments>]
+
+Command:
+    save            :save sta interface SSID
+    compare         :compare SSID&interface of two file and return a list /tmp/wps_nochange_interface.list
+
+Example:
+    wpa_information save /tmp/file1  
+    wpa_information compare /tmp/file1 /tmp/file2
+
+ 
+EOF
+}
+
+case "$1" in 
+	save)shift;ssid_save "$@";;
+	compare)shift;ssid_compare "$@";;
+    *)show_usage;;
+esac
+

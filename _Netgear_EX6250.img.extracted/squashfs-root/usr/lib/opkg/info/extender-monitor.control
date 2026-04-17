@@ -1,0 +1,13 @@
+Package: extender-monitor
+Version: 1
+Depends: libc, datalib
+Provides: 
+Source: package/extender-monitor
+Section: utils
+Status: unknown ok not-installed
+Essential: no
+Priority: optional
+Maintainer: OpenWrt Developers Team <openwrt-devel@openwrt.org>
+Architecture: ar71xx
+Installed-Size: 28556
+Description:  Update utility for LED control

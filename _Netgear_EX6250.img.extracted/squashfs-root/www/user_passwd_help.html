@@ -1,0 +1,66 @@
+<% http_head("Select your network","js/jquery.base64.js", "js/login.js") %>
+<% use_browser_language() %>
+<body class="login">
+
+<img src="img/loading-on-white.gif" style="display:none;" />
+<div id="fixedHeader">
+	<div class="mask">
+		<div class="container">
+			<header>
+				<div id="passtitle" align="center">$$user_passwd_help</div>
+			</header>
+		</div>
+	</div>
+</div>
+
+<% form_register("pwdHelpForm", "login.html", "pwd_help") %>
+<div id="content">    
+	<div class="container">
+		<div class="main">
+			<ul class="formElements">
+				<li>
+				<ul class="formElements quesElements">
+					<li>
+						<label><% help_question("1") %></label>
+						<input type="text" class="answer" name="answer1" id="answer1" placeholder="$$answer" maxlength="64" />
+					</li>
+					<li>
+						<label><% help_question("2") %></label>
+						<input type="text" class="answer" name="answer2" id="answer2" placeholder="$$answer" maxlength="64" />
+					</li>
+				</ul>
+				</li>
+				<li>
+				<ul class="formElements answerElements">
+					<li>
+						<label class="showTitle">$$show_email_pwd</label>
+					</li>
+					<li>
+						<span class="showLikeInput" name="email" id="email"></span>
+						<span class="showLikeInput" name="password" id="password"></span>
+					</li>
+				</ul>
+				</li>
+			</ul>
+		</div>
+	</div><!-- end main -->
+</div>
+
+<!-- end container -->
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+			<div class="centerButtons">
+				<div class="processButtons">
+					<a class="btn secondary" href="login.html" id="backStep">$$EXT_STR0247</a>
+					<input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0248" disabled/>
+				</div>
+			</div>
+		</footer>
+	</div>
+</div>
+<!-- end fixed footer -->
+</form>
+</body>
+
+</html>

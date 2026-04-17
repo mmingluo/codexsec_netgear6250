@@ -1,0 +1,26 @@
+<% http_head("EXT_STR0252","js/apmode.js") %>
+<% checking_network() %>
+<% login_timestamp2() %>
+<body class='accesspoint setup checkingConnect'>
+<% top_bar_no_lang() %>
+<form id="apCheckingForm" action="#" autocomplete="off">
+	  <div id='content'>
+	    <div class="container">
+	    <div id="checking" class="main">
+	    	
+	    	<div class="loadingMessage roundCorners">$$EXT_STR0261</div>
+	    		
+	    </div> <!-- end main -->
+	  </div> <!-- end container -->
+	  </div>
+</form>
+
+</body>
+<script>
+var lan_status="<% cat_file("/tmp/eth_link") %>";
+if(lan_status == "0") {
+	$('body').remove();
+	top.location.href = "ca_access_no_connect.htm" + location.search;;
+}
+</script>
+</html>

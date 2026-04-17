@@ -1,0 +1,159 @@
+<% http_head("passwd", "js/passwd.js", "js/jquery.base64.js", "js/jquery.dropkick-1.0.0.js","css/select.css") %>
+<body class="pwdSettings postSetup twoColumns">
+<% top_bar() %>
+<% login_timestamp() %>
+<script>
+	if( navigator.platform == "iPhone"){
+		$(document).ready(function() {
+			$("select.pwdQuestion").removeClass("pwdQuestion");
+			$("select").dropkick();
+		});
+	}
+</script>
+<div class="container sliderWrap">
+<% cur_menus("pwdSettings") %>
+<div id="slider">
+	<div class="main clearfix">
+		<h1>$$passwd</h1>
+			<p>$$EXT_STR0614</p>
+			<% form_admin("pwdSettingsForm", "pwdSettings.htm", "passwd") %>
+				<input type="hidden" name="hid_answer1_change" id="hid_answer1_change" />
+				<input type="hidden" name="hid_answer2_change" id="hid_answer2_change" />
+				<ul class="formElements">
+					<li><hr /></li>
+					<li class="elementsInline">
+						<label><input type="radio" id="pwdOn" name="onoff" value="1" <% radio_checked("disable_pwd", "0") %> <% radio_checked("disable_pwd", "") %> />$$EXT_STR0615</label>
+						<label><input type="radio" id="pwdOff" name="onoff" value="0" <% radio_checked("disable_pwd", "1") %> />$$EXT_STR0616</label>
+					</li>
+					<li><hr /></li>
+				</ul>      
+				<ul class="formElements pwdSettingsOptions">
+					<li>
+						<label for="newUsername">$$EXT_STR0617:</label>
+						<input type="email" id="newUserName" name="new_username" value="." autocomplete="off" maxlength="255" style="color:#FFFFFF"/>
+					</li>
+					<li>
+						<label for="newPwd">$$EXT_STR0618</label>
+						<input type="password" id="newPwd" name="new_pwd" class="primaryPwd" autocomplete="off" maxlength="32"/>
+					</li>
+					<li id="passwd_hint" class="top0" style="display:none;">
+						<div id="passwd_hint_content" style="max-width:500px;">
+						<ul style="padding-left: 0px;">
+							<li>
+                                                                <span>$$passwd_condition</span>
+                                                        </li>
+                                                        <li>
+                                                                <ul style="padding-left:35px;">
+                                                                        <li>
+                                                                                <img id="pwd_len" src="">
+                                                                                <span>$$password_reset_conditions5_1</span>
+                                                                        </li>
+                                                                        <li>
+                                                                                <img id="pwd_identical" src="">
+                                                                                <span>$$password_reset_conditions6</span>
+                                                                        </li>
+                                                               </ul>
+                                                         </li>
+                                                         <li>
+                                                               <img id="pwd_complex" src="">
+                                                               <span style="white-space: normal;">$$password_reset_tip3</span>
+                                                         </li>
+                                                         <li>
+                                                               <ul style="padding-left:35px;">
+                                                                       <li>
+                                                                               <img id="pwd_complex1" src="">
+                                                                               <span>$$password_reset_conditions1</span>
+                                                                       </li>
+                                                                       <li>
+                                                                               <img id="pwd_complex2" src="">
+                                                                               <span>$$password_reset_conditions2</span>
+                                                                       </li>
+                                                                       <li>
+                                                                               <img id="pwd_complex3" src="">
+                                                                               <span>$$password_reset_conditions3</span>
+                                                                       </li>
+                                                                       <li>
+                                                                               <img id="pwd_complex4" src="">
+                                                                               <span>$$password_reset_conditions4</span>
+                                                                       </li>
+                                                               </ul>
+                                                        </li>
+                                                </ul>
+						</div>
+						</td>
+					</li>
+					<li>
+						<label for="newPwdVerify">$$EXT_STR0305</label>
+						<input type="password" id="newPwdVerify" name="verify_pwd" class="verifyPwd" autocomplete="off" maxlength="32" disabled />
+					</li>
+				</ul>
+				<ul class="formElements recoveryPwd">
+				<li>
+					<span>$$pwd_recovery</span>
+				</li>
+				<li><hr /></li>
+				</ul>
+				<ul class="formElements recoveryPwdOptions">
+				<li>
+					<label>$$security_question_1*:</label>
+					<select id="question1" name="question1" class="pwdQuestion">
+						<option value="0">$$select_a_question</option>
+						<option value="1" <% option_selected("PWD_question1", "1") %>>$$quest1_1</option>
+						<option value="2" <% option_selected("PWD_question1", "2") %>>$$quest1_2</option>
+						<option value="3" <% option_selected("PWD_question1", "3") %>>$$quest1_3</option>
+						<option value="4" <% option_selected("PWD_question1", "4") %>>$$quest1_4</option>
+						<option value="5" <% option_selected("PWD_question1", "5") %>>$$quest1_5</option>
+						<option value="6" <% option_selected("PWD_question1", "6") %>>$$quest1_6</option>
+						<option value="7" <% option_selected("PWD_question1", "7") %>>$$quest1_7</option>
+						<option value="8" <% option_selected("PWD_question1", "8") %>>$$quest1_8</option>
+						<option value="9" <% option_selected("PWD_question1", "9") %>>$$quest1_9</option>
+					</select>
+				</li>
+				<li>
+					<label>$$answer*:</label>
+					<input type="text" autocomplete="off" maxLength="64" size="30" id="answer1" name="answer1" onFocus="this.select();" value="***" />
+				</li>
+				<li>
+					<label>$$security_question_2*:</label>
+					<select  id="question2" name="question2" class="pwdQuestion">
+						<option value="0">$$select_a_question</option>
+						<option value="1" <% option_selected("PWD_question2", "1") %>>$$quest2_1</option>
+						<option value="2" <% option_selected("PWD_question2", "2") %>>$$quest2_2</option>
+						<option value="3" <% option_selected("PWD_question2", "3") %>>$$quest2_3</option>
+						<option value="4" <% option_selected("PWD_question2", "4") %>>$$quest2_4</option>
+						<option value="5" <% option_selected("PWD_question2", "5") %>>$$quest2_5</option>
+						<option value="6" <% option_selected("PWD_question2", "6") %>>$$quest2_6</option>
+						<option value="7" <% option_selected("PWD_question2", "7") %>>$$quest2_7</option>
+						<option value="8" <% option_selected("PWD_question2", "8") %>>$$quest2_8</option>
+					</select>
+				</li>
+				<li>
+					<label>$$answer*:</label>
+					<input type="text" autocomplete="off" maxLength="64" size="30" id="answer2" name="answer2" onFocus="this.select();" value="***" />
+				</li>
+				<li>
+					<label>$$required_information</label>
+				</li>
+				</ul>
+				<ul class="formElements recoveryPwdOptions recoveredTime">
+				<li>
+					<label>$$last_time_password_was_recovered<b>&nbsp<% time_format1("password_recovered_timestamp") %></b></label>
+				</li>
+				</ul>
+				<div class="formButtons bottom">
+					<div class="mobileFooter">
+						<div class="mobileCenterButtons">
+							<div>
+								<input class="btn primary" type="button" id="saveBt" name="save_bt" value="$$EXT_STR0245" />
+								<input class="btn secondary" type="button" id="resetBt" name="reset_bt" value="$$EXT_STR0246" />
+							</div>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div> <!-- end main -->
+	<% page_footer() %>
+	</div> <!-- end slider -->
+</div> <!-- end container -->
+</body>
+</html>

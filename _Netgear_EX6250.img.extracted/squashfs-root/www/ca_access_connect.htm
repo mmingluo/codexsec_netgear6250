@@ -1,0 +1,332 @@
+<% http_head("EXT_STR0252", "js/apmode.js") %>
+<body class="accesspoint setup enterAccessPointSettings enterPwd">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("accessPointForm", "ca_welcome.htm", "ca_wlan_setting") %>
+<input type="hidden" name="smartConnect" id="smartConnect" value="" />
+<input type="hidden" name="clientMode" id="clientMode" value="6">
+<input type="hidden" name="client2GHzSSID" id="client2GHzSSID" value="" />
+<input type="hidden" name="client2GHzSecurity" id="client2GHzSecurity" value="1" />
+<input type="hidden" name="client2GHzAuthType" id="client2GHzAuthType" value="1" />
+<input type="hidden" name="client2GHzEncrLen" id="client2GHzEncrLen" value="5" />
+<input type="hidden" name="client2GHzKeyNum" id="client2GHzKeyNum" value="" />
+<input type="hidden" name="client2GHzKey1" id="client2GHzKey1" value="" />
+<input type="hidden" name="client2GHzKey2" id="client2GHzKey2" value="" />
+<input type="hidden" name="client2GHzKey3" id="client2GHzKey3" value="" />
+<input type="hidden" name="client2GHzKey4" id="client2GHzKey4" value="" />
+<input type="hidden" name="client2GHzPassword" id="client2GHzPassword" value="" />
+<input type="hidden" name="wifiChannel" id="wifiChannel" value="1" />
+<input type="hidden" name="confMode" id="confMode" value="0" />
+<input type="hidden" name="client2GHzSameSec" id="client2GHzSameSec" value="0" />
+
+<input type="hidden" name="clientMode5g" id="clientMode5g" value="6">
+<input type="hidden" name="client5GHzSSID" id="client5GHzSSID" value="" />
+<input type="hidden" name="client5GHzSecurity" id="client5GHzSecurity" value="1" />
+<input type="hidden" name="client5GHzAuthType" id="client5GHzAuthType" value="1" />
+<input type="hidden" name="client5GHzEncrLen" id="client5GHzEncrLen" value="5" />
+<input type="hidden" name="client5GHzKeyNum" id="client5GHzKeyNum" value="" />
+<input type="hidden" name="client5GHzKey1" id="client5GHzKey1" value="" />
+<input type="hidden" name="client5GHzKey2" id="client5GHzKey2" value="" />
+<input type="hidden" name="client5GHzKey3" id="client5GHzKey3" value="" />
+<input type="hidden" name="client5GHzKey4" id="client5GHzKey4" value="" />
+<input type="hidden" name="client5GHzPassword" id="client5GHzPassword" value="" />
+<input type="hidden" name="wifiChannel5g" id="wifiChannel5g" value="1" />
+<input type="hidden" name="client5GHzSameSec" id="client5GHzSameSec" value="0" />
+<img src="img/iconSprite2x.png" alt="" class="hide" />
+<img src="img/iconSprite.png" alt="" class="hide" />
+
+<script>
+<% show_5gchannel_list() %>
+<% show_region_support() %>
+<% all_mode_strings() %>
+<% show_wlan_variable() %>
+var wl_ssid = $.xss_replace("<% cfg_sed_ssid_js("wl_ssid") %>");
+var get_channel = "<% cfg_sed("wl_hidden_channel") %>";
+var mode = "<% cfg_get("wl_simple_mode") %>";
+var wl_country = "<% cfg_get("wl_country") %>";
+
+var wl_sectype = "<% cfg_get("wl_sectype") %>";
+var keyno = "<% cfg_get("wl_key") %>";
+var key_length = "<% cfg_get("wl_key_length") %>";
+var authType = "<% cfg_get("wl_auth") %>";
+var ap_wl_key1 = $.xss_replace("<% cfg_sed_passphrase_js("wl_key1") %>");
+var ap_wl_key2 = $.xss_replace("<% cfg_sed_passphrase_js("wl_key2") %>");
+var ap_wl_key3 = $.xss_replace("<% cfg_sed_passphrase_js("wl_key3") %>");
+var ap_wl_key4 = $.xss_replace("<% cfg_sed_passphrase_js("wl_key4") %>");
+var ap_wl_password = $.xss_replace("<% passphrase_js("wl_") %>");
+
+var wla_ssid = $.xss_replace("<% cfg_sed_ssid_js("wla_ssid") %>");
+var get_channel_5g = "<% cfg_sed("wla_hidden_channel") %>";
+var mode5g = "<% cfg_get("wla_simple_mode") %>";
+
+var wla_sectype = "<% cfg_get("wla_sectype") %>";
+var keyno5g = "<% cfg_get("wla_key") %>";
+var key_length_5g = "<% cfg_get("wla_key_length") %>";
+var authType5g = "<% cfg_get("wla_auth") %>";
+var ap_wla_key1 = $.xss_replace("<% cfg_sed_passphrase_js("wla_key1") %>");
+var ap_wla_key2 = $.xss_replace("<% cfg_sed_passphrase_js("wla_key2") %>");
+var ap_wla_key3 = $.xss_replace("<% cfg_sed_passphrase_js("wla_key3") %>");
+var ap_wla_key4 = $.xss_replace("<% cfg_sed_passphrase_js("wla_key4") %>");
+var ap_wla_password = $.xss_replace("<% passphrase_js("wla_") %>");
+</script>
+
+<div id="content"> 
+	<div class="container" id="accessPointDiv">
+	<p class="instruction">$$EXT_STR0281<a id="learnMore" href="ca_securitySettingsNote.htm" class="modal">$$EXT_STR0299</a></p>
+	<div class="smartConnect" id="smart" style="margin-left:35px;"><label for="">$$enable_smart_connect </label>
+                        <input id="smart_connect_yes" type="radio" name="smart_connect" style="margin-left:3px;" value="2.4G" <% radio_checked("smart_connect", "1") %> />
+                        <label for="ethernetBand">$$yes_mark</label>
+                        <input id="smart_connect_no" type="radio" name="smart_connect" value="5G" style="margin-left:3px;" <% radio_checked("smart_connect", "0") %> />
+                        <label for="ethernetBand5g">$$no_mark</label>
+        </div></br>
+	<div class="main">
+		<div class="column first access">
+		<h2>$$EXT_STR0288</h2>
+		<div class="networkInput roundCorners">
+			<ul class="formElements">
+				<li>
+					<label for="ssid">$$EXT_STR0647:</label>
+					<input type="text" id="ssid" name="ssid" class="networkName" value="" maxlength="32" />
+				</li>
+				<li>
+					<label for="channel">$$wifi_channel</label>
+					<select class="w_channel" id="channel" name="channel" size="1">
+						<option value="0">$$auto_mark</option>
+						<option value="1" selected>01</option>
+						<option value="2">02</option>
+						<option value="3">03</option>
+						<option value="4">04</option>
+						<option value="5">05</option>
+						<option value="6">06</option>
+						<option value="7">07</option>
+						<option value="8">08</option>
+						<option value="9">09</option>
+						<option value="10">10</option>
+						<option value="11">11</option>
+						<option value="12">12</option>
+						<option value="13">13</option>
+					</select>
+				</li>
+				<li>
+					<label for="opmode">$$wifi_speed</label>
+					<select class="opmode" id="opmode" name="opmode"  size="1" onchange="$.apWEPShowHidden()">
+						<option value="1"></option>
+						<option value="2"></option>
+						<option value="3" selected></option>
+					</select>
+				</li>
+				<li class="securityOptionsSelect">
+					<label for="securityOptions">$$ca_15_sec</label>
+					<select class="manual2GHzSecurity" id="securityOptions" name="sec_opt" onchange="$.apModeShowHidden()">
+						<option value="0">$$sec_type</option>
+						<option value="1">$$sec_off</option>
+						<option value="2">$$sec_wep</option>
+						<option value="6">$$sec_wpa2</option>
+						<option value="7">$$sec_wpas</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepAuth">$$sec_auth:</label>
+					<select id="wepAuth" name="wep_auth">
+						<option value="1">$$sec_share</option>
+						<option value="2" selected>$$sec_auto</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepEnc">$$sec_enc:</label>
+					<select id="wepEnc" name="wep_enc" onchange="$.selectWepEncrAccess(this.id)" />
+						<option value="5" selected>$$sec_64</option>
+						<option value="13">$$sec_128</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo1">
+						<input type="radio" name="wep_key_no" id="wepKeyNo1" value="1" checked />
+						$$sec_key1:
+					</label>
+					<input type="text" class="key" id="key1" name="key1" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo2">
+						<input type="radio" name="wep_key_no" id="wepKeyNo2" value="2" />
+						$$sec_key2:
+					</label>
+					<input type="text" class="key" id="key2" name="key2" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo3">
+						<input type="radio" name="wep_key_no" id="wepKeyNo3" value="3" />
+						$$sec_key3:
+					</label>
+					<input type="text" class="key" id="key3" name="key3" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo4">
+						<input type="radio" name="wep_key_no" id="wepKeyNo4" value="4" />
+						$$sec_key4:
+					</label>
+					<input type="text" class="key" id="key4" name="key4" value="" style="color: #FFFFFF;" maxlength="10" />
+				</li>
+				<li class="pwdInput wpa">
+					<label for="pwd">$$EXT_STR0304</label>
+					<input type="password" id="pwd" name="passphrase" class="primaryPwd" maxlength="64" autocomplete="off" />
+				</li>
+				<li class="pwdInput wpa checkboxRow">
+					<input id="showPwdManual" name="show_pwd_manual" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual"></label>
+					<label class="checkBoxLabel" for="showPwdManual">$$EXT_STR0315</label>
+				</li>
+				<li class="pwdInput wpa">
+					<label for="verifyPwd">$$EXT_STR0305</label>
+					<input type="password" id="verifyPwd" name="verify_pwd" class="verifyPwd" maxlength="64" autocomplete="off" disabled />
+				</li>
+			</ul>
+		</div>
+		</div>
+
+		<div class="column second access">
+		<h2>$$EXT_STR0289</h2>
+		<div class="networkInput roundCorners">
+			<ul class="formElements">
+				<li>
+					<label for="ssid5g">$$EXT_STR0647:</label>
+					<input type="text" id="ssid5g" name="ssid5g" class="networkName" value="" maxlength="32" />
+				</li>
+				<li>
+					<label for="channel5g">$$wifi_channel</label>
+					<select class="w_channel" id="channel5g" name="channel5g" size="1">
+						<option value="36">36</option>
+						<option value="40">40</option>
+						<option value="44">44</option>
+						<option value="48">48</option>
+						<option value="149">149</option>
+						<option value="153">153</option>
+						<option value="157">157</option>
+						<option value="161">161</option>
+						<option value="165">165</option>
+					</select>
+				</li>
+				<li>
+					<label for="opmode5g">$$wifi_speed</label>
+					<select class="opmode" id="opmode5g" name="opmode5g"  size="1" onchange="$.apWEPShowHidden5g()">
+						<option value="1"></option>
+						<option value="7"></option>
+						<option value="8" selected></option>
+						<option value="9"></option>
+					</select>
+				</li>
+				<li class="securityOptionsSelect">
+					<label for="securityOptions5g">$$ca_15_sec</label>
+					<select class="manual2GHzSecurity" id="securityOptions5g" name="sec_opt_5g" onchange="$.apModeShowHidden5g()">
+						<option value="0">$$sec_type</option>
+						<option value="1">$$sec_off</option>
+						<option value="2">$$sec_wep</option>
+						<option value="6">$$sec_wpa2</option>
+						<option value="7">$$sec_wpas</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepAuth5g">$$sec_auth:</label>
+					<select id="wepAuth5g" name="wep_auth_5g">
+						<option value="1">$$sec_share</option>
+						<option value="2" selected>$$sec_auto</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepEnc5g">$$sec_enc:</label>
+					<select id="wepEnc5g" name="wep_enc_5g" onchange="$.selectWepEncrAccess5g(this.id)" />
+						<option value="5" selected>$$sec_64</option>
+						<option value="13">$$sec_128</option>
+					</select>
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo5g1">
+						<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g1" value="1" checked />
+						$$sec_key1:
+					</label>
+					<input type="text" class="key" id="key5g1" name="key5g1" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo5g2">
+						<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g2" value="2" />
+						$$sec_key2:
+					</label>
+					<input type="text" class="key" id="key5g2" name="key5g2" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo5g3">
+						<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g3" value="3" />
+						$$sec_key3:
+					</label>
+					<input type="text" class="key" id="key5g3" name="key5g3" value="" maxlength="10" />
+				</li>
+				<li class="pwdInput wep">
+					<label for="wepKeyNo5g4">
+						<input type="radio" name="wep_key_no_5g" id="wepKeyNo5g4" value="4" />
+						$$sec_key4:
+					</label>
+					<input type="text" class="key" id="key5g4" name="key5g4" value="" style="color: #FFFFFF;" maxlength="10" />
+				</li>
+				<li class="pwdInput wpa">
+					<label for="pwd">$$EXT_STR0304</label>
+					<input type="password" id="pwd5g" name="passphrase5g" class="primaryPwd" maxlength="64" autocomplete="off" />
+				</li>
+				<li class="pwdInput wpa checkboxRow">
+					<input id="showPwdManual5g" name="show_pwd_manual_5g" type="checkbox" class="showPwd" value="showPwd"><label for="showPwdManual5g"></label>
+					<label class="checkBoxLabel" for="showPwdManual5g">$$EXT_STR0315</label>
+				</li>
+				<li class="pwdInput wpa">
+					<label for="verifyPwd">$$EXT_STR0305</label>
+					<input type="password" id="verifyPwd5g" name="verify_pwd_5g" class="verifyPwd" maxlength="64" autocomplete="off" disabled />
+				</li>
+			</ul>
+		</div>
+		</div>
+
+	</div><!-- end main -->
+
+	</div><!-- end container -->
+
+    <div id="continue" class="hide container">
+      <p class="instruction">$$EXT_STR0323</p>
+	  <div class="main">
+
+		<div class="column first continue">
+			<h2 class="extender">$$EXT_STR0288<i class="signalStrength <% status_signal("wl_txpower") %>"></i></h2>
+		
+			<ul class="formElements">
+			  <li>$$network_name_ssid<strong></strong></li>
+			  <li>$$wlan_ap_security <strong></strong></li>
+			  <li>$$password_key <strong></strong></li>
+			</ul>
+		</div>
+
+		<div class="column second continue">
+			<h2 class="extender">$$EXT_STR0289<i class="signalStrength <% status_signal("wla_txpower") %>"></i></h2>
+		
+			<ul class="formElements">
+			  <li>$$network_name_ssid<strong></strong></li>
+			  <li>$$wlan_ap_security <strong></strong></li>
+			  <li>$$password_key <strong></strong></li>
+			</ul>
+		</div>
+	</div>
+	<p class="continueTip"><input type="checkbox" id="checkConnected" name="check_connected"><label for="checkConnected"></label><label class="checkBoxLabel" for="checkConnected"><b>$$connected_ok_next</b></label></p>
+</div>
+</div>
+      
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+		<div class='centerButtons'>
+			<div class="processButtons">
+				<a id="backStep" class="btn secondary" href="ca_welcome.htm">$$EXT_STR0247</a>
+				<input id="nextStep" name="next" class="btn primary" type="button" value="$$EXT_STR0248">
+				<input id="continueBt" name="continue" class="btn primary" type="button" disabled="disabled" value="$$continue_mark" style="display:none;" />
+			</div>
+		</div>
+		</footer>
+	</div>
+</div><!-- end fixed footer -->
+</form>
+</body>
+</html>

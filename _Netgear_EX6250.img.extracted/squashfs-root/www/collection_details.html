@@ -1,0 +1,35 @@
+<% http_head("Data Collection Details", "js/lang.js") %>
+	<style>
+		.delete_bt{width:120px; height: 32px; color: #f2f2f2; font-family: Arial; font-weight: Bold; font-size: 14px; background-color: #aaa; border: none; cursor: pointer; padding-bottom: 2px;}
+		.button_line{text-align:center;}
+		.contents{border: 1px solid; margin: 5px 10px 50px 10px; padding: 5px; 10px 5px 10px;}
+	</style>
+</head>
+<script>
+function click_close() {
+	window.close();
+}
+
+if(top.location.href.indexOf("definedLanguage") != -1) {
+	tnc_collect_1 = "$$tnc_collect_1";
+	tnc_collect_2 = "$$tnc_collect_2";
+	tnc_collect_3 = "$$tnc_collect_3";
+	tnc_collect_4 = "$$tnc_collect_4";
+	//close_win_mark = "$$close_win_mark";
+}
+</script>
+<body>
+	<div class="contents">
+		<script>
+			document.write("<p>" + tnc_collect_1 + "</p>");
+			document.write("<p>" + tnc_collect_2 + "</p>");
+			document.write("<p>" + tnc_collect_3 + "</p>");
+			document.write("<p>" + tnc_collect_4 + "</p>");
+		</script>
+	</div>
+	<script>
+		document.write('<div class="button_line"><input type="button" class="delete_bt btn primary" name="Close" id="close" value="Close" onclick="click_close()"></div>');
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+#!/bin/sh /etc/rc.common
+START=80
+boot() {
+       if [ "$(/bin/config get factory_mode)" = "1" ];then
+           /bin/config set endis_wl_radio=0
+           /bin/config set endis_wla_radio=0
+           /bin/config commit
+       fi
+
+	   # create lbd config file --- /tmp/lbd.conf
+	   /bin/sh /etc/init.d/lbd boot
+	   sed -i "s/WlanInterfaces=*/WlanInterfaces=wifi0:ath0,wifi1:ath1/g"  /tmp/lbd.conf
+
+	   # PSV-2016-0096: DUT still get ipv6 address when DUT disconnect from ipv6 server, 
+	   # extender global ipv6 addr is needless, so disable ipv6 global addr directly
+	   echo 0 > /proc/sys/net/ipv6/conf/all/accept_ra
+	   echo 0 > /proc/sys/net/ipv6/conf/br-lan/accept_ra
+
+
+	   /bin/config set hop_count_2g=0
+	   /bin/config set hop_count_5g=0
+	   hop_count_2g=$(/bin/config get hop_count_2g)
+	   hop_count_5g=$(/bin/config get hop_count_5g)
+	   echo $hop_count_2g > /tmp/hop_count_2g
+	   echo $hop_count_5g > /tmp/hop_count_5g
+
+	   echo $(/bin/config get enable_loop_prevent) > /tmp/loop_prevent
+
+
+	   if [ "x$(/bin/config get factory_mode)" = "x1" ];then
+		   if [ "x$(/bin/config get cal)" = "x0" ];then
+			   echo "================ calibration mode ========== " > /dev/console
+			   wlan updateconf
+			   mv /lib/firmware/QCA9984/hw.1/otp.bin /lib/firmware/QCA9984/hw.1/otp_org.bin
+			   sync
+			   /etc/init.d/qcmbr stop
+			   /etc/init.d/qcmbr start
+			   sleep 2
+			   /etc/init.d/art start
+		   else
+			   wlan updateconf
+			   wlan down
+			   wlan up
+		   fi 
+	   else
+		   wlan updateconf
+		   wlan down
+		   wlan up
+	   fi 
+}

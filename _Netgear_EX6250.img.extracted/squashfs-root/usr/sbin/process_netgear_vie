@@ -1,0 +1,277 @@
+#!/bin/sh
+
+[ $(/bin/config get factory_mode) -eq 1 ] && return
+
+action=$1
+vap=$2
+CONFIG=/bin/config
+
+vie_2g=""
+vie_5g=""
+have_vie=0
+hop_count_2g=""
+hop_count_5g=""
+
+debugmode=0
+
+generate_netgear_router_list()        
+{                                                                                                                                                                                            
+        [ -f /tmp/scan_result_2.4G ] && cat /tmp/scan_result_2.4G  | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' > /tmp/netgear_router_list.tmp                               
+        [ -f /tmp/scan_result_5G ] && cat /tmp/scan_result_5G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        [ -f /tmp/current_scan_result_2G ] && cat /tmp/current_scan_result_2G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        [ -f /tmp/current_scan_result_5G ] && cat /tmp/current_scan_result_5G | grep -v none_ntgr_ie | awk -F '&*#=' '{print $2}' |awk -F '#&' '{print $1"#&"$2"#&"$6"#&"$7}' >> /tmp/netgear_router_list.tmp                                  
+        cat  /tmp/netgear_router_list.tmp | sort -u | uniq  > /tmp/netgear_router_list                                                                                                                      
+        rm -rf /tmp/netgear_router_list.tmp                                                                                                                                                  
+}                                                                                                                                                                                            
+
+update_vie()
+{
+        same_ssid=$1
+        available=$2
+        hop_count=$3
+        
+        if [ $(/bin/config get wl_conf_mode) -eq 2 ];then   
+            product_id=1
+        elif [ $(/bin/config get wl_conf_mode) -eq 0 ];then
+            product_id=2
+        fi
+
+        [ $(config get lock_update_vie) -eq 1 ] && return
+        if [ $hop_count -lt 10 ];then
+            hop_count=$(($hop_count + 1))
+        else
+            hop_count=$(($hop_count + 1))
+            echo "obase=16;$hop_count"| bc > /tmp/.count
+            hop_count=$(cat /tmp/.count)
+        fi
+        
+        [ $hop_count -eq 0  ] && hop_count=$(/bin/config get hop_count_2g)
+
+        /bin/config set hop_count_2g=$hop_count
+        echo $hop_count > /tmp/hop_count_2g
+        /bin/config commit
+
+        #echo same_ssid_2g $same_ssid available_2g $available hop_count_2g $hop_count > /dev/console
+
+        if [ "x$(config get wl_conf_mode)" = "x0" ];then
+            same_ssid=0
+            available=1
+            hop_count=0
+        fi
+
+		echo $same_ssid > /tmp/same_ssid_2
+		echo $product_id > /tmp/product_id_2
+		echo $available > /tmp/available_2
+		echo $hop_count > /tmp/hop_count_2
+
+		wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 00  > /dev/null
+		wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 01  > /dev/null
+		wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 02  > /dev/null
+		wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 08  > /dev/null
+		# update DUT VIE info
+		wlanconfig ath0 vendorie add len 11 oui 00146c pcap_data 0${same_ssid}020${product_id}01${available}${hop_count}000000 ftype_map 18 > /dev/null
+}
+
+update_vie_5g()
+{
+        same_ssid=$1
+        available=$2
+        hop_count=$3
+        
+        if [ $(/bin/config get wl_conf_mode) -eq 2 ];then   
+            product_id=1
+        elif [ $(/bin/config get wl_conf_mode) -eq 0 ];then
+            product_id=2
+        fi
+
+        [ $(config get lock_update_vie) -eq 1 ] && return
+        if [ $hop_count -lt 10 ];then
+            hop_count=$(($hop_count + 1))
+        else
+            hop_count=$(($hop_count + 1))
+            echo "obase=16;$hop_count"| bc > /tmp/.count
+            hop_count=$(cat /tmp/.count)
+        fi
+        
+        [ $hop_count -eq 0  ] && hop_count=$(/bin/config get hop_count_5g)
+
+        /bin/config set hop_count_5g=$hop_count
+        echo $hop_count > /tmp/hop_count_5g
+        /bin/config commit
+
+        #echo same_ssid_5g $same_ssid available_5g $available hop_count_5g $hop_count > /dev/console
+
+        if [ "x$(config get wl_conf_mode)" = "x0" ];then
+            same_ssid=0
+            available=1
+            hop_count=0
+        fi
+
+		echo $same_ssid > /tmp/same_ssid_5
+		echo $product_id > /tmp/product_id_5
+		echo $available > /tmp/available_5
+		echo $hop_count > /tmp/hop_count_5
+
+		wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 00  > /dev/null
+		wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 01  > /dev/null
+		wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 02  > /dev/null
+		wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 08  > /dev/null
+		# update DUT VIE info
+		wlanconfig ath1 vendorie add len 11 oui 00146c pcap_data 0${same_ssid}020${product_id}01${available}${hop_count}000000 ftype_map 18 > /dev/null
+}
+                                                                                                                                                                                             
+
+set_ap_interface_vie()                                                                                                                                                                       
+{                                                                                                                                                                                            
+        local link_2g=$(cat /tmp/link_status)                                                                                                                                                      
+        local link_5g=$(cat /tmp/link_status_5g)                                                                                                                                                   
+        bssid_2g="####"
+        available=1
+        config set lock_update_vie=0
+         
+        if [ "x$link_2g" = "x1" ]; then 
+                bssid_2g=$(iwconfig ath01 | grep "Access Point" | awk '{print $NF}' | sed 's/^.//')   
+                #vie_2g=$(grep -i "$bssid_2g" /tmp/netgear_router_list | awk -F'#&' '{print $NF}')
+                [ "$bssid_2g" != "ot-Associated" ] && vie_2g=$(grep -i "$bssid_2g" /tmp/netgear_router_list | awk -F'#&' '{print $NF}' | head -1)
+                [ "x$vie_2g" != "x" ] && have_vie=1
+        else        
+            config set lock_update_vie=0
+            vie_2g=
+            available=0
+        fi                                                                                                                                                                                   
+
+        [ "$debugmode" = "1" ] && [ ! -n "$vie_2g" ] && echo "vie_2g is not null"
+        [ "$debugmode" = "1" ] && [ -n "$vie_2g" ] && echo "===vie_2g=$vie_2g===="
+
+        config set rootap_vie_2g="$vie_2g"
+        config  commit
+
+        same_ssid_2g=$(echo "$vie_2g" | awk -F 'info:' '{print $2}' | awk '{print $1}' | cut -c2)
+        hop_count_2g=$(echo "$vie_2g" | awk -F 'info:' '{print $2}' | awk '{print $5}' | cut -c2)
+
+
+        if [ "x$same_ssid_2g" = "x" -o "x$hop_count_2g" = "x"  ];then
+            same_ssid_2g=0
+            [ "x$(config get wl_conf_mode)" = "x2" -a $available -eq 0 ] && hop_count_2g=-1
+            [ "x$(config get wl_conf_mode)" = "x2" -a $available -eq 1 ] && hop_count_2g=0
+            [ "x$(config get wl_conf_mode)" = "x0" ] && available=1
+            [ "x$(config get wl_conf_mode)" = "x0" ] && hop_count_2g=-1
+        fi
+                                                                                                                                                                                            
+        update_vie $same_ssid_2g $available $hop_count_2g 
+
+} 
+
+set_ap_interface_vie_5g()                                                                                                                                                                       
+{                                                                                                                                                                                            
+        local link_2g=$(cat /tmp/link_status)                                                                                                                                                      
+        local link_5g=$(cat /tmp/link_status_5g)                                                                                                                                                   
+        bssid_5g1="####"
+        available=1
+        config set lock_update_vie=0
+         
+        if [ "x$link_5g" = "x1" ];then
+                bssid_5g1=$(iwconfig ath11 | grep "Access Point" | awk '{print $NF}' | sed 's/^.//')                 
+                [ "$bssid_5g1" != "ot-Associated" ] && vie_5g=$(grep -i "$bssid_5g1" /tmp/netgear_router_list | awk -F'#&' '{print $NF}' | head -1)
+                [ "x$vie_5g" != "x" ] && have_vie=2
+        else        
+            config set lock_update_vie=0
+            vie_5g=
+            available=0
+        fi                                                                                                                                                                                   
+
+        [ "$debugmode" = "1" ] && [ ! -n "$vie_5g" ] && echo "vie_5g is not null"
+        [ "$debugmode" = "1" ] && [ -n "$vie_5g" ] && echo "===vie_5g=$vie_5g===="
+
+        config set rootap_vie_5g="$vie_5g"
+        config  commit
+
+        same_ssid_5g=$(echo "$vie_5g" | awk -F 'info:' '{print $2}' | awk '{print $1}' | cut -c2)
+        hop_count_5g=$(echo "$vie_5g" | awk -F 'info:' '{print $2}' | awk '{print $5}' | cut -c2)
+
+        if [ "x$same_ssid_5g" = "x" -o "x$hop_count_5g" = "x"  ];then
+            same_ssid_5g=0
+            [ "x$(config get wl_conf_mode)" = "x2" -a $available -eq 0 ] && hop_count_5g=-1
+            [ "x$(config get wl_conf_mode)" = "x2" -a $available -eq 1 ] && hop_count_5g=0
+            [ "x$(config get wl_conf_mode)" = "x0" ] && available=1
+            [ "x$(config get wl_conf_mode)" = "x0" ] && hop_count_5g=-1
+        fi
+                                                                                                                                                                                            
+
+        [ "x$(cat /proc/sys/net/ipv4/dns_hijack)" = "x0" ] && config set dns_hijack=0 
+        update_vie_5g $same_ssid_5g $available $hop_count_5g 
+} 
+
+
+main()
+{
+        [ "$debugmode" = "1" ] && echo "===enter process_netgear_vie===" > /dev/console
+        [ "$debugmode" = "1" ] && echo "======support_seamless_roaming=$(/bin/config get support_seamless_roaming)======" > /dev/console
+        [ "$debugmode" = "1" ] && echo "======ntgr_router=$(/bin/config get ntgr_router)======" > /dev/console
+        [ "$debugmode" = "1" ] && echo "======mdns_joined=$(/bin/config get mdns_joined)======" > /dev/console
+
+        local link_2g=$(cat /tmp/link_status)                                                                                                                                       
+        local link_5g=$(cat /tmp/link_status_5g)                                                                                                                                     
+
+        generate_netgear_router_list
+        set_ap_interface_vie
+		set_ap_interface_vie_5g                                                                                                                                                                       
+		if [ "x$(config get wl_conf_mode)" = "x2" ];then
+			# if only 2G backhaul connected to router, then 5G should follow 2G
+			if [ "x$link_2g" = "x1" -a  "x$link_5g" = "x0"  ];then
+				local same_ssid=`cat /tmp/same_ssid_2`
+				local product_id=`cat /tmp/product_id_2`
+				local available=`cat /tmp/available_2`
+				local hop_count=`cat /tmp/hop_count_2`
+				wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 00  > /dev/null
+				wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 01  > /dev/null
+				wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 02  > /dev/null
+				wlanconfig ath1 vendorie remove len 4 oui 00146c pcap_data 08  > /dev/null
+				wlanconfig ath1 vendorie add len 11 oui 00146c pcap_data 0${same_ssid}020${product_id}01${available}${hop_count}000000 ftype_map 18 > /dev/null
+			fi
+			# if only 5G backhaul connected to router, then 2G should follow 5G
+			if [ "x$link_2g" = "x0" -a  "x$link_5g" = "x1"  ];then
+				local same_ssid=`cat /tmp/same_ssid_5`
+				local product_id=`cat /tmp/product_id_5`
+				local available=`cat /tmp/available_5`
+				local hop_count=`cat /tmp/hop_count_5`
+				wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 00  > /dev/null
+				wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 01  > /dev/null
+				wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 02  > /dev/null
+				wlanconfig ath0 vendorie remove len 4 oui 00146c pcap_data 08  > /dev/null
+				wlanconfig ath0 vendorie add len 11 oui 00146c pcap_data 0${same_ssid}020${product_id}01${available}${hop_count}000000 ftype_map 18 > /dev/null
+			fi
+		fi
+
+        if [ -n "$vie_2g" ] && [ $same_ssid_2g -eq 8 ] && [ "x$(config get support_seamless_roaming)" != "x0" ];then
+                [ "x$(config get wl_conf_mode)" = "x2" ] && touch /tmp/is_netgear_router
+                roaming_flag=1
+        elif [ -n "$vie_5g" ] && [ $same_ssid_5g -eq 8 ] && [ "x$(config get support_seamless_roaming)" != "x0" ];then
+                [ "x$(config get wl_conf_mode)" = "x2" ] && touch /tmp/is_netgear_router
+                roaming_flag=1
+        else
+                rm -rf /tmp/is_netgear_router
+                config set connect_netgear_router=0
+                roaming_flag=0
+        fi
+        #if [ "x$same_ssid" = "x" -o "x$hop_count" = "x" ] || [ "x$(config get support_seamless_roaming)" = "x0" ] || [ "x$(config get wl_conf_mode)" = "x0" ];then
+        if [ "x$(config get support_seamless_roaming)" = "x0" ] || [ "x$(config get wl_conf_mode)" = "x0" ];then
+            rm -rf /tmp/is_netgear_router
+            config set rootap_vie=""
+        fi
+
+        [ "x$(cat /proc/sys/net/ipv4/dns_hijack)" = "x0" ] && config set dns_hijack=0 
+
+        # netgear request should use the first connected STA to lock hop count
+        [ $(config get enable_loop_prevent) -eq 0 ] && return
+        if [ "x$link_5g" = "x1" -a "x$have_vie" = "x2" ];then
+            config set lock_update_vie=1
+            [ "x$link_2g" != "x1" ] &&  wpa_cli -i ath01 -p /var/run/wpa_supplicant-ath01 reconfigure
+        elif [ "x$link_2g" = "x1" -a "x$have_vie" = "x1" ]; then 
+            config set lock_update_vie=1
+            [ "x$link_5g" != "x1" ] && wpa_cli -i ath11 -p /var/run/wpa_supplicant-ath11 reconfigure
+        fi                                                                                                                                                                                   
+}
+
+main
+

@@ -1,0 +1,61 @@
+<% http_head("country_region", "js/setup.js") %>
+<body class="home setup enterPwd">
+<% top_bar_no_lang() %>
+<% login_timestamp2() %>
+<% form_admin("countryForm", "ca_welcome.htm", "ca_configure") %>
+<div id="content">
+	<div class="container">
+		<p class="instruction">$$country_region</p>
+		<div class="main regionSet">
+			<ul class="formElements">
+				<li>
+					<label for="wRegion"><strong>$$EXT_STR0598</strong></label>
+					<select name="w_region" id="wRegion" size="1">
+						<option value="0">$$coun_af</option>
+						<option value="1">$$coun_as</option>
+						<option value="2">$$coun_au</option>
+						<option value="3">$$coun_ca</option>
+						<option value="11">$$china</option>
+						<option value="4">$$coun_eu</option>
+						<option value="12">$$india</option>
+						<option value="5">$$coun_is</option>
+						<option value="6">$$coun_jp</option>
+						<option value="7">$$coun_ko</option>
+						<option value="13">$$malaysia</option>
+						<option value="8">$$coun_mx</option>
+						<option value="16">$$EXT_STR0554</option>
+                                                <option value="17">$$EXT_STR0522</option>
+                                                <option value="18">$$EXT_STR0560</option>
+						<option value="19">$$coun_ru</option>
+						<option value="20">$$singapore</option>
+						<option value="9">$$coun_sa</option>
+						<option value="21">$$EXT_STR0544</option>
+						<option value="10">$$coun_us</option>
+					</select>
+				</li>
+			</ul>
+		</div> <!-- end main -->
+	</div> <!-- end container -->
+</div>
+<div id="fixedFooter">
+	<div class="container">
+		<footer>
+			<div class="centerButtons">
+				<div class="processButtons">
+					<input id="nextStep" name="next" class="btn primary" type="button" value="$$continue_mark">
+				</div>	
+			</div>		    
+		</footer>
+	</div>
+</div><!-- end fixed footer -->
+
+</form>
+<script>
+var wlan_get_country="<% cfg_get("wl_country") %>";
+if ( "<% cfg_get("first_time_login") %>" == "1" || "<% fw_region() %>" != "WW" ) {
+	$('body').remove();
+        top.location.href = "ca_welcome.htm" + location.search;
+}
+</script>
+</body>
+</html>

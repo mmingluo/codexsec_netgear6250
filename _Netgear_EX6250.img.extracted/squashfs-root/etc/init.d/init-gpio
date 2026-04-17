@@ -1,0 +1,24 @@
+#!/bin/sh /etc/rc.common
+START=20
+
+start() {
+
+    devmem2 0x18040030 w 0x7300
+    devmem2 0x18040000 w 0x3481DE
+    devmem2 0x1804006c w 0x82
+
+	if [ "$(/sbin/artmtd -r ssid | awk -F ':' '{print $2}')" = "GPIO20" ]; then
+		# for old board 
+		insmod atherosgpio-GPIO20
+		mknod /dev/atherosgpio c 240 0
+	else
+		insmod atherosgpio
+		mknod /dev/atherosgpio c 240 0
+
+	fi
+
+	if [ "$(/bin/config get led_on)" = "0" ]; then
+		sh /usr/sbin/led_all_action off
+	fi
+
+}
